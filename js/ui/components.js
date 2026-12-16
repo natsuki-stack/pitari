@@ -28,6 +28,8 @@ const PATHS = {
   minus: '<path d="M5 12h14"/>',
   poster: '<path d="M5 3h14v18H5zM8 7h8M8 17h5"/><path d="M8 10h8v4H8z"/>',
   bag: '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+  body: '<circle cx="12" cy="4.8" r="2.2"/><path d="M8 21v-8.5C8 9.9 9.6 8.6 12 8.6s4 1.3 4 3.9V21M8 13l-2.6 5M16 13l2.6 5M12 15v6"/>',
+  scan: '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9.5h8M8 12.5h8M8 15.5h5"/>',
 };
 export const icon = (name, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${PATHS[name] || ''}</svg>`;
 

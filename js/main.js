@@ -14,11 +14,13 @@ import * as fit from './ui/fit.js';
 import * as history from './ui/history.js';
 import * as me from './ui/me.js';
 
-const routes = { home, onboarding, wardrobe, ref, check, confirm, result, fit, history, me };
-const TAB = { home: 'home', wardrobe: 'wardrobe', ref: 'wardrobe', check: 'check', confirm: 'check', result: 'history', fit: 'history', history: 'history', me: 'me' };
+// 基準の服の着用イメージ（#wear-<服のid>）は、着用イメージの画面を基準の服で開く
+const wear = { render: (root, p) => fit.render(root, { ...p, wear: true }) };
+const routes = { home, onboarding, wardrobe, ref, check, confirm, result, fit, wear, history, me };
+const TAB = { home: 'home', wardrobe: 'wardrobe', ref: 'wardrobe', check: 'check', confirm: 'check', result: 'history', fit: 'history', wear: 'wardrobe', history: 'history', me: 'me' };
 const TITLES = {
   home: 'PITARI', onboarding: 'はじめに', wardrobe: '基準の服', ref: '基準の服を登録', check: 'サイズ表を貼る', confirm: '読み取り結果を確認',
-  result: '判定結果', fit: '着用イメージ', history: '判定の記録', me: 'マイページ',
+  result: '判定結果', fit: '着用イメージ', wear: '着用イメージ', history: '判定の記録', me: 'マイページ',
 };
 
 // 「本文へ移動」：アドレス（#…）を変えずに、画面の本文へ移る
@@ -50,8 +52,9 @@ async function route() {
   view.className = 'view enter';
   old.replaceWith(view);
 
-  document.body.classList.toggle('theme-night', page === 'fit');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', page === 'fit' ? '#121110' : '#F1EEE8');
+  const night = page === 'fit' || page === 'wear';
+  document.body.classList.toggle('theme-night', night);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', night ? '#121110' : '#F1EEE8');
   const tabbar = document.getElementById('tabbar');
   tabbar.classList.toggle('hide', page === 'onboarding');
   tabbar.toggleAttribute('inert', page === 'onboarding');

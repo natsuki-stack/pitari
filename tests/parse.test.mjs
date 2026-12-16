@@ -1,7 +1,7 @@
 // サイズ表の読み取りのテスト（設計書 7章）：node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseChart, toggleConversion, emptyChart, chartShape, num, partOf } from '../js/parse.js';
+import { parseChart, toggleConversion, emptyChart, chartShape, num, partOf, mentionsPart, normalize } from '../js/parse.js';
 
 const T = (text, kind = 'shirt') => parseChart(text, kind);
 
@@ -193,4 +193,95 @@ test('小さな部品', () => {
   assert.equal(partOf('丈', 'skirt').key, 'total');
   assert.equal(partOf('ウエスト（平置き）', 'pants').flat, true);
   assert.equal(partOf('サイズ', 'shirt'), null);
+});
+
+
+// ---- 写真の文字認識（スクショ）から読む（機能一覧 2-9） ---------------------------------------
+// ZOZOTOWN の商品ページのスクショを、端末の中の文字認識（Tesseract.js・日本語）で読んだ文字そのもの
+const ZOZO_OCR = `ブル ー
+
+ms 還 間 天 間 D ーー-
+> Elanque
+Slim Wave Puffer Jacket / スリ ムウ ェ ー ブ パフ ジャ
+ケッ ト
+\\21,670 世
+
+ZOZOCARD な ら 5% 呈 元 985pt 詳細
+
+ツケ 払い な ら お 支払 い は 2 月 17 日 まで 詳細
+
+即日 配送 な ら 本 日 中 に お 届け
+アイ テム 説明
+アイ テム サイ ズ
+MEDIUM (上 昌 $
+身幅 ・ 60 / 肩幅 :・ 46.5 / 着丈 : 64 / そ で 丈 : 68.5
+LARGE (上 昌 $
+身幅 ・ 62.5 / 肩幅 ・ 49.5 / 着丈 : 67 / そ で 丈 : 69.5
+以前 購入 し た アイ テム
+
+ッ SAMPLE BRAND
+
+M (時
+! 身幅 :・ 55 / 肩幅 : 44 / 着丈 : 60 / そ で 丈 : 57
+も っ と 見 る ン
+ロロ カー ト に 入れ る
+543`;
+
+test('K1 サイズごとの「部位：数値」（ZOZOTOWN のスクショを文字認識したもの）', () => {
+  const r = T(ZOZO_OCR, 'jacket');
+  assert.equal(r.ok, true);
+  assert.equal(r.format, 'K');
+  assert.deepEqual(r.sizes, ['M', 'L'], 'MEDIUM → M、LARGE → L');
+  assert.deepEqual(r.rows.width, [60, 62.5]);
+  assert.deepEqual(r.rows.shoulder, [46.5, 49.5]);
+  assert.deepEqual(r.rows.length, [64, 67]);
+  assert.deepEqual(r.rows.sleeve, [68.5, 69.5], '「そ で 丈」（文字の間に空白）も袖丈として読む');
+  // 「以前購入したアイテム」の数値（55 / 44 / 60 / 57）は、この商品のサイズに入れない
+  assert.ok(!r.rows.width.includes(55));
+  assert.ok(r.notes.some((n) => n.text.includes('以前購入したアイテム')));
+});
+
+test('K2 文字認識が言葉の間の空白を消したときも同じに読む', () => {
+  const text = 'MEDIUM (上昌    $\n身幅・ 60 / 肩幅:・ 46.5 / 着丈: 64 / そで丈: 68.5\nLARGE (上昌    $\n身幅・ 62.5 / 肩幅・ 49.5 / 着丈 : 67 / そで丈: 69.5\n以前購入したアイテム\n!  身幅:・ 55 / 肩幅: 44 / 着丈: 60 / そで丈 : 57';
+  const r = T(text, 'jacket');
+  assert.deepEqual(r.sizes, ['M', 'L']);
+  assert.deepEqual(r.rows.sleeve, [68.5, 69.5]);
+});
+
+test('K3 見出しが読めなくても、同じサイズ名がもう一度出たら別の表とみなす', () => {
+  const r = T('M\n身幅：60 / 着丈：64\nL\n身幅：62 / 着丈：66\nSAMPLE BRAND\nM (Mサイズ相当)\n身幅：55 / 着丈：60', 'tshirt');
+  assert.deepEqual(r.sizes, ['M', 'L']);
+  assert.deepEqual(r.rows.width, [60, 62]);
+  assert.ok(r.notes.some((n) => n.text.includes('同じサイズ名')));
+});
+
+test('K4 いろいろな書き方：【M】・Sサイズ：・数字のサイズ・X-LARGE', () => {
+  let r = T('【M】\n着丈 70 / 身幅 52\n【L】\n着丈 72 / 身幅 54', 'tshirt');
+  assert.deepEqual([r.format, r.sizes, r.rows.length], ['K', ['M', 'L'], [70, 72]]);
+  r = T('1 (Sサイズ相当)\n身幅:52 / 着丈:68\n2 (Mサイズ相当)\n身幅:54 / 着丈:70\n12:45', 'tshirt');
+  assert.deepEqual(r.sizes, ['1', '2'], '時刻（12:45）はサイズにしない');
+  r = T('X-LARGE\n身幅:63 / 着丈:76\nXX-LARGE\n身幅:66 / 着丈:78', 'tshirt');
+  assert.deepEqual(r.sizes, ['XL', 'XXL']);
+});
+
+test('K5 小数点を読み落とした数値を直し、ありえない数値は使わない', () => {
+  const r = T('MEDIUM\n身幅：60 / 肩幅：465 / 着丈：64 / 袖丈：2\nLARGE\n身幅：62 / 肩幅：48 / 着丈：66 / 袖丈：61', 'shirt');
+  assert.deepEqual(r.rows.shoulder, [46.5, 48]);
+  assert.deepEqual(r.rows.sleeve, [null, 61], '袖丈 2cm（読み間違い）は空にする');
+});
+
+test('K6 部位の名前をまたいで数値を拾わない', () => {
+  const r = T('M\n着丈 / 身幅 52 / 肩幅 45', 'tshirt');
+  assert.equal(r.rows.length, undefined, '着丈には数値がない');
+  assert.deepEqual(r.rows.width, [52]);
+});
+
+test('K7 ひらがな・カタカナの部位名と、読まなかった行の見分け', () => {
+  assert.equal(partOf('そで丈', 'shirt').key, 'sleeve');
+  assert.equal(partOf('ワタリ幅', 'pants').key, 'thigh');
+  assert.equal(partOf('すそ幅', 'pants').key, 'hem');
+  assert.equal(normalize('サイ ズ 着丈 そ で 丈'), 'サイズ 着丈 そで丈');
+  assert.equal(normalize('着丈 身幅'), '着丈 身幅', '別々の部位はつながない');
+  assert.equal(mentionsPart('! 身幅 :・ 55 / 肩幅 : 44', 'shirt'), true);
+  assert.equal(mentionsPart('¥21,670 税込', 'shirt'), false);
 });

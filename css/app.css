@@ -305,6 +305,14 @@ textarea.uline { resize: vertical; min-height: 72px; line-height: 1.7; }
 }
 .pastebox textarea::placeholder { color: var(--stone); white-space: pre; }
 .pastebox-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--rule); padding: 4px 8px 4px 14px; }
+.pastebox-acts { display: flex; align-items: center; gap: 2px; flex: none; }
+/* 写真の読み取りの進み具合 */
+.ocr-prog { display: grid; gap: 10px; padding: 4px 0 6px; }
+.ocr-step { margin: 0; font-weight: 700; font-size: 14px; }
+.ocr-bar { height: 4px; background: var(--rule); overflow: hidden; }
+.ocr-bar i { display: block; height: 100%; background: var(--ink); transition: width .25s ease; }
+.ocr-note { margin: 0; }
+#fc-ocr:not(:empty) { margin-top: 12px; }
 .detect { min-height: 44px; display: flex; align-items: center; gap: 8px; font: 500 12px/1.4 var(--f-mono); letter-spacing: .04em; }
 .detect.ok::before { content: ''; width: 8px; height: 8px; background: var(--ink); }
 .detect.ng { color: var(--ink-2); }
@@ -446,12 +454,31 @@ body.theme-night { background: var(--night); color: var(--night-ink); }
 .legend i.dash { border-top-style: dashed; }
 .legend i.dot { border-top-style: dotted; border-top-width: 2px; opacity: .7; }
 .legend i.y { border-color: var(--yellow); }
-.fit-ctrl { margin-top: 18px; display: grid; gap: 16px; }
+.fit-ctrl { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .fit-ctrl .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .linechips { display: flex; gap: 6px; }
 .linechips button { min-width: 44px; min-height: 44px; border: 1px solid rgba(236, 231, 223, .4); font: 400 20px/1 var(--f-display); }
 .linechips button[aria-pressed='true'] { background: var(--night-ink); color: var(--ink); border-color: var(--night-ink); }
 .fit-note { font-size: 13px; color: rgba(236, 231, 223, .75); line-height: 1.65; }
+/* 基準の服に着せかえるボタン（サイズの並びの右端） */
+.fit-sizes .wear-ref { font: 700 15px/1 var(--f-jp); letter-spacing: .04em; padding: 0 10px 6px; margin-left: 6px; border-left: 1px solid rgba(236, 231, 223, .22); color: rgba(236, 231, 223, .74); }
+.fit-sizes .wear-ref .best { color: rgba(236, 231, 223, .74); }
+.fit-sizes .wear-ref[aria-pressed='true'] .best { color: var(--yellow); }
+/* 基準の服の着用イメージ：サイズ表記 */
+.fit-refline { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 14px 0 0; }
+.fit-refline b { font: 400 36px/1 var(--f-display); }
+.fit-refline span { font: 500 11px var(--f-mono); letter-spacing: .1em; color: rgba(236, 231, 223, .62); }
+/* 合わせる服などの選択（横にすべらせて選ぶ） */
+.fit-ctrl > * { min-width: 0; }
+.fit-ctrl .row.col { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; }
+.pchips { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) 4px; scrollbar-width: none; }
+.pchips::-webkit-scrollbar { display: none; }
+.pchip { flex: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; min-height: 48px; max-width: 220px; padding: 7px 12px; border: 1px solid rgba(236, 231, 223, .35); text-align: left; }
+.pchip span { font-size: 13px; font-weight: 600; max-width: 196px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pchip small { font: 500 10px/1 var(--f-mono); letter-spacing: .06em; color: rgba(236, 231, 223, .6); }
+.pchip[aria-pressed='true'] { background: var(--night-ink); color: var(--ink); border-color: var(--night-ink); }
+.pchip[aria-pressed='true'] small { color: rgba(20, 20, 20, .62); }
+.legend i.pt { border-top-color: rgba(236, 231, 223, .62); border-top-width: 1.3px; }
 .switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; }
 .switch input { width: 40px; height: 24px; appearance: none; -webkit-appearance: none; background: rgba(236, 231, 223, .25); border-radius: 12px; position: relative; transition: background .2s; }
 .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--night-ink); transition: transform .2s var(--ease); }
@@ -529,6 +556,10 @@ body.theme-night { background: var(--night); color: var(--night-ink); }
 .f2-cand { fill: rgba(236, 231, 223, .09); stroke: var(--night-ink); stroke-width: 1.6; stroke-linejoin: round; }
 .f2-det { fill: none; stroke: rgba(236, 231, 223, .55); stroke-width: 1; }
 .f2-target { fill: none; stroke: rgba(236, 231, 223, .8); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.f2-part { fill: rgba(236, 231, 223, .05); stroke: rgba(236, 231, 223, .62); stroke-width: 1.3; stroke-linejoin: round; }
+/* 上下を重ねたとき：下にある線が透けないよう、服を塗りつぶす */
+.layered .f2-cand { fill: #262422; }
+.layered .f2-part { fill: #1C1A19; }
 .f2-ghost { fill: none; stroke: rgba(236, 231, 223, .32); stroke-width: 1.4; stroke-dasharray: 1.5 3.5; stroke-linecap: round; }
 .f2-call { fill: none; stroke: var(--yellow); stroke-width: 1.1; }
 .f2-dot { fill: var(--yellow); }
@@ -537,3 +568,7 @@ body.theme-night { background: var(--night); color: var(--night-ink); }
 
 /* 画面には出さず、読み上げにだけ伝える */
 .vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 基準の服：着用イメージを開くボタン */
+.wear-link { margin-top: 16px; gap: 8px; }
+.wear-link .i { width: 18px; height: 18px; }

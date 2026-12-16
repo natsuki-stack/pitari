@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { bodyModel } from '../js/figure2d.js';
 import { body3D, bodyRing, garmentShape, perimeter, targetRings, NT } from '../js/shape3d.js';
+import { groupOf } from '../js/parts.js';
 import { judge } from '../js/match.js';
 import { parseChart } from '../js/parse.js';
 
@@ -130,4 +131,85 @@ test('判定：基準の服がなくても、身長と体重があれば推定�
   assert.ok(est.notes.some((n) => n.text.includes('身長・体重から推定')));
   const measured = judge({ chart, kind: 'skirt', refs: [], profile: { gender: 'women', height: 160, waist: 66, hip: 92, shoulder: 38, bust: 82, inseam: 72 } });
   assert.equal(measured.estimatedBody, false);
+});
+
+// ---- 上下を一緒に着せる（重ね着） -------------------------------------------------------
+import { outfitShapes, outerRingOf } from '../js/shape3d.js';
+import { renderFit2D } from '../js/figure2d.js';
+
+const SIN = (j) => Math.sin((j / NT) * Math.PI * 2);
+// 外側の服の断面が、内側の服の外側（ベルトの厚み込み）より常に外にあるか。いちばん小さいすき間を返す
+function minGap(outerShells, inner, yLo, yHi) {
+  let worst = Infinity;
+  for (const sh of outerShells) {
+    if (sh.y < yLo || sh.y > yHi) continue;
+    const u = outerRingOf(inner, sh.y);
+    if (!u) continue;
+    for (let j = 0; j < NT; j++) worst = Math.min(worst, sh.r[j] - (u.r[j] + (u.cz - sh.cz) * SIN(j)));
+  }
+  return worst;
+}
+const OUTFITS = [
+  ['shirt', { length: 75, width: 56, shoulder: 46, sleeve: 60 }, 'pants', { waist: 78, hip: 98, rise: 28, inseam: 72, thigh: 31, hem: 18 }],
+  ['tshirt', { length: 68, width: 52, shoulder: 45, sleeve: 20 }, 'skirt', { waist: 66, hip: 96, total: 70 }],
+  ['coat', { length: 105, width: 60, shoulder: 47, sleeve: 61 }, 'pants', { waist: 78, hip: 104, rise: 29, inseam: 72, thigh: 33.5, hem: 23 }],
+  ['knit', { length: 62, width: 50, shoulder: 42, sleeve: 58 }, 'skirt', { waist: 66, hip: 100, total: 75 }],
+];
+
+for (const p of PROFILES.slice(0, 2)) {
+  test(`上下を一緒に着せる：裾を出すと、トップスが下の服の外側にある（${JSON.stringify(p)}）`, () => {
+    const B = bodyModel(p);
+    const S = body3D(B);
+    for (const [tk, tm, bk, bm] of OUTFITS) {
+      const o = outfitShapes({ kind: tk, m: tm, line: null }, { kind: bk, m: bm, line: null }, { tuck: false }, B, S, {});
+      assert.equal(o.tucked, false);
+      assert.equal(o.main.group, 'tops', `${tk}+${bk}：main はトップスのまま`);
+      assert.equal(o.partner.group, groupOf(bk));
+      const gap = minGap(o.main.shells, o.partner, o.main.hemY, o.partner.waistY + 1);
+      assert.ok(gap >= 0.5, `${tk}+${bk}：めり込み（すき間 ${gap.toFixed(2)}cm）`);
+    }
+  });
+
+  test(`上下を一緒に着せる：裾を入れると、下の服がトップスの裾を包む（${JSON.stringify(p)}）`, () => {
+    const B = bodyModel(p);
+    const S = body3D(B);
+    for (const [tk, tm, bk, bm] of OUTFITS) {
+      // 下の服を「着せる服」、トップスを「合わせる服」にしても同じ形になる
+      const o = outfitShapes({ kind: bk, m: bm, line: null }, { kind: tk, m: tm, line: null }, { tuck: true }, B, S, {});
+      const top = o.partner;
+      const bottom = o.main;
+      if (tk === 'coat') {
+        assert.equal(o.tucked, false, 'コートは裾を入れない');
+        continue;
+      }
+      assert.equal(o.tucked, true, `${tk}+${bk}`);
+      assert.ok(top.hemY < bottom.waistY && top.tucked, '裾はウエストより下（下の服の中）');
+      const gap = minGap(bottom.shells, top, top.hemY, top.tuckY + 0.4);
+      assert.ok(gap >= 0.5, `${tk}+${bk}：入れた裾が下の服から出ている（すき間 ${gap.toFixed(2)}cm）`);
+    }
+  });
+}
+
+test('上下を一緒に着せる：組み合わせられない服（ワンピース・トップス同士）は1着だけ', () => {
+  const B = bodyModel({ gender: 'women', height: 160 });
+  const S = body3D(B);
+  const dress = outfitShapes({ kind: 'onepiece', m: { length: 110, width: 50 }, line: null }, { kind: 'pants', m: {}, line: null }, {}, B, S, {});
+  assert.equal(dress.partner, null);
+  const tops = outfitShapes({ kind: 'shirt', m: {}, line: null }, { kind: 'coat', m: {}, line: null }, {}, B, S, {});
+  assert.equal(tops.partner, null);
+});
+
+test('2D：上下を重ねると服を塗りつぶし、裾を入れたときは下の服をあとに描く', () => {
+  const base = { profile: { gender: 'men', height: 172 }, kind: 'shirt', measures: { length: 75, width: 56, shoulder: 46, sleeve: 60 }, line: null };
+  const partner = { kind: 'pants', measures: { waist: 78, hip: 98, rise: 28, inseam: 72 }, line: null };
+  const order = (svg) => [...svg.matchAll(/class="(f2-cand|f2-part)"/g)].map((m) => m[1]);
+  const out = renderFit2D({ ...base, partner, tuck: false });
+  assert.match(out, /class="layered"/);
+  assert.deepEqual(order(out), ['f2-part', 'f2-cand'], '裾を出す：パンツ → シャツ');
+  const tucked = renderFit2D({ ...base, partner, tuck: true });
+  assert.deepEqual(order(tucked), ['f2-cand', 'f2-part'], '裾を入れる：シャツ → パンツ');
+  const single = renderFit2D(base);
+  assert.doesNotMatch(single, /layered/);
+  // 名前に記号が入っていても、図の説明（aria-label）が壊れない
+  assert.match(renderFit2D({ ...base, label: '"A"<b>' }), /aria-label="&quot;A&quot;&lt;b&gt;"/);
 });

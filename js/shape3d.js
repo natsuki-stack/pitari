@@ -6,7 +6,7 @@
 // 服：高さごとに「体の断面」「上から垂れた布の断面（重力）」「服の一周の長さ（実寸）」から断面を決める。
 //     服が体より小さい → 体に沿う。少し大きい → 垂れた形との間。もっと大きい → 余った布がひだになる。
 import { garmentGeometry } from './figure2d.js';
-import { KINDS, groupOf } from './parts.js';
+import { KINDS, groupOf, TUCKABLE } from './parts.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -170,9 +170,25 @@ export function body3D(B) {
     [ankleY, thighR * 0.37], [kneeY - H * 0.14, thighR * 0.5], [kneeY - H * 0.055, thighR * 0.68], [kneeY, thighR * 0.63],
     [kneeTop, thighR * 0.66], [midThigh, thighR * 0.86], [y.crotch, thighR * 0.99], [legTop, thighR],
   ]);
+  // 脚の付け根：股から上へ行くほど、胴体（お尻）の外へはみ出さないよう内側へ寄せて少し細くする
+  // （脚の筒の上の端が腰の横に段になって見えないように。股のあたりは脚が体の外形のまま）
+  const sideAt = (yy) => sectionInto(ring(), params(yy), K)[0];
+  const topFix = [];
+  for (let yy = y.crotch; yy <= legTop + 0.01; yy += 0.5) {
+    const over = legX(yy) + legR(yy) - (sideAt(yy) - 0.8);
+    topFix.push([yy, Math.max(0, over) * smooth((yy - y.crotch) / Math.max(1, legTop - y.crotch))]);
+  }
+  const fixAt = (q) => {
+    if (q <= y.crotch || !topFix.length) return 0;
+    const i = Math.min(topFix.length - 1, Math.floor((q - y.crotch) / 0.5));
+    const [y0, f0] = topFix[i];
+    const [y1, f1] = topFix[Math.min(topFix.length - 1, i + 1)];
+    return y1 === y0 ? f0 : f0 + ((f1 - f0) * (q - y0)) / (y1 - y0);
+  };
   const leg = (yy) => {
     const q = clamp(yy, ankleY, legTop);
-    return { x: legX(q), z: legZ(q), r: legR(q) };
+    const f = fixAt(q);
+    return { x: legX(q) - f * 0.55, z: legZ(q), r: legR(q) - f * 0.45 };
   };
 
   // 腕：肩の関節 → ひじ → 手首 → 手先。少し体から離した自然な立ち姿
@@ -235,7 +251,8 @@ export function body3D(B) {
 // 高さ yy での体の断面（胴体、股より下は両脚をまとめた形）を、中心 (0, cz) からの距離で返す。
 // hull が true のときは、両脚を外から包んだなめらかな形（スカートやコートは脚の間に入らないため）
 export function bodyRing(S, yy, hull = false) {
-  const legsHere = yy < S.torsoBottom + 3;
+  // 脚の付け根（legTop）までは脚も含める（太ももの上の外側が胴体より張り出すところで、服がめり込まないように）
+  const legsHere = yy < S.legTop;
   const torsoHere = yy >= S.torsoBottom;
   let out = null;
   if (torsoHere) out = S.torso(yy);
@@ -387,11 +404,12 @@ function smoothShells(shells, passes = 3) {
   return shells;
 }
 
-// 上から下へ順に断面を決める。C(y) は服の一周の長さ。support より上は体に沿わせる（垂れない）
+// 上から下へ順に断面を決める。C(y, rb) は服の一周の長さ。support より上は体に沿わせる（垂れない）
+// clampBelow：この高さより下は体（＋すき間）にぴったり沿わせる（下の服に入れた裾）
 function hangShell(S, ys, C, opt) {
   const ext = new Float64Array(NT).fill(-Infinity);
   const out = [];
-  const { folds, ph0, supportY, hemY, gap = GAP, side = SIDE_TOPS, rbOf = null, foldScale = 1 } = opt;
+  const { folds, ph0, supportY, hemY, gap = GAP, side = SIDE_TOPS, rbOf = null, foldScale = 1, clampBelow = null } = opt;
   for (const yy of ys) {
     const body = rbOf ? rbOf(yy) : bodyRing(S, yy, true);
     const rb = ring();
@@ -405,14 +423,127 @@ function hangShell(S, ys, C, opt) {
     const w = smooth((supportY - yy) / Math.max(8, (supportY - hemY) * 0.45)) * foldScale;
     // ひだは縦にまっすぐ落ちる（高さで位相を変えると横じまに見えるため、ごくゆっくりだけ変える）
     const ph = ph0 + 0.12 * Math.sin(yy * 0.015);
-    const c = C(yy);
+    const c = C(yy, rb);
     const res = solveRing(rb, rh, c, { folds, w, ph, side });
     out.push({ y: yy, cz: body.cz, r: res.r, rb, state: res.state, C: c });
   }
   smoothShells(out);
   // ならしたあとも、ゆとりのある断面は一周の長さを実寸に合わせ直す
   for (const sh of out) if (sh.state !== 'tight') matchPerimeter(sh.r, sh.rb, sh.C);
+  if (clampBelow != null) {
+    for (const sh of out) {
+      if (sh.y < clampBelow) {
+        sh.r.set(sh.rb);
+        sh.state = 'tight';
+      }
+    }
+  }
   return out;
+}
+
+// ---- 重ね着（上下を一緒に着せる） ---------------------------------------------------
+
+// 体の断面に、下に着た服の断面を足す（どちらか大きいほう）。b は別の中心のこともある
+export function unionRing(a, b) {
+  if (!b) return a;
+  const r = Float64Array.from(a.r);
+  const dz = b.cz - a.cz;
+  for (let j = 0; j < NT; j++) r[j] = Math.max(r[j], b.r[j] + dz * SIN[j]);
+  return { cz: a.cz, r };
+}
+
+// 断面の並び（高さの昇順・降順どちらでもよい）から、高さ yy の断面を上下の断面で補間する。範囲の外なら null
+function shellAt(shells, yy, tol = 0.6) {
+  if (!shells || !shells.length) return null;
+  let lo = null;
+  let hi = null;
+  for (const s of shells) {
+    if (s.y <= yy && (!lo || s.y > lo.y)) lo = s;
+    if (s.y >= yy && (!hi || s.y < hi.y)) hi = s;
+  }
+  if (!lo && hi && hi.y - yy <= tol) lo = hi;
+  if (!hi && lo && yy - lo.y <= tol) hi = lo;
+  if (!lo || !hi) return null;
+  const t = hi.y === lo.y ? 0 : (yy - lo.y) / (hi.y - lo.y);
+  const r = ring();
+  for (let j = 0; j < NT; j++) r[j] = lo.r[j] + (hi.r[j] - lo.r[j]) * t;
+  return { cz: lo.cz + (hi.cz - lo.cz) * t, cx: (lo.cx || 0) + ((hi.cx || 0) - (lo.cx || 0)) * t, r };
+}
+
+// 中心から見た向き j に、その断面がどこまで張り出しているか（支持関数）
+function supportOf(r, j) {
+  let best = -Infinity;
+  for (let k = 0; k < NT; k++) {
+    const v = r[k] * COS[(k - j + NT) % NT];
+    if (v > best) best = v;
+  }
+  return best;
+}
+
+// 服の外側の断面（高さ yy）。上に重ねる服は、体とこれの両方を外から包む。ベルトやふちの厚みも足す
+export function outerRingOf(shape, yy) {
+  if (!shape) return null;
+  const parts = [];
+  if (shape.group === 'pants') {
+    const h = shellAt(shape.shells, yy);
+    if (h) parts.push(h);
+    for (const lg of shape.legs) {
+      const s = shellAt(lg.shells, yy);
+      if (s) parts.push(s);
+    }
+  } else {
+    const s = shellAt(shape.shells, yy);
+    if (s) parts.push(s);
+  }
+  if (!parts.length) return null;
+  const main = parts.find((p) => !p.cx);
+  const cz = main ? main.cz : parts.reduce((a, p) => a + p.cz, 0) / parts.length;
+  const out = ring(0);
+  for (const p of parts) {
+    const dx = p.cx || 0;
+    const dz = p.cz - cz;
+    for (let j = 0; j < NT; j++) {
+      const v = dx ? dx * COS[j] + dz * SIN[j] + supportOf(p.r, j) : p.r[j] + dz * SIN[j];
+      if (v > out[j]) out[j] = v;
+    }
+  }
+  // ウエストのベルト・スカートの上端のふち
+  let band = 0;
+  if (shape.group === 'pants' && yy >= shape.waistY - 4.2 && yy <= shape.waistY + 0.7) band = 0.75;
+  if (shape.group === 'skirt' && yy >= shape.waistY - 1.6 && yy <= shape.waistY + 0.8) band = 0.75;
+  if (band) for (let j = 0; j < NT; j++) out[j] += band;
+  return { cz, r: out };
+}
+
+/**
+ * 上下を一緒に着せたときの形。main と partner は { kind, m, line }。
+ * 裾を出すとき：下の服を先に作り、上の服はそれも包む。裾を入れるとき：上の服を先に作り、下の服がそれを包む。
+ * 返す main / partner は、渡したものと同じ並び。組み合わせられないときは partner を null にする。
+ */
+export function outfitShapes(main, partner, { tuck = false } = {}, B, S, env = {}) {
+  const single = () => ({ main: garmentShape(main.kind, main.m, B, S, main.line, env), partner: null, tucked: false });
+  if (!partner) return single();
+  const gm = groupOf(main.kind);
+  const gp = groupOf(partner.kind);
+  const isBottom = (g) => g === 'pants' || g === 'skirt';
+  let top;
+  let bottom;
+  if (gm === 'tops' && isBottom(gp)) [top, bottom] = [main, partner];
+  else if (isBottom(gm) && gp === 'tops') [top, bottom] = [partner, main];
+  else return single();
+  let ts = null;
+  let bs = null;
+  if (tuck && TUCKABLE.has(top.kind)) {
+    const waistY = garmentGeometry(bottom.kind, bottom.m, B, bottom.line).waistY;
+    ts = garmentShape(top.kind, top.m, B, S, top.line, { ...env, tuckY: waistY });
+    if (ts.tucked) bs = garmentShape(bottom.kind, bottom.m, B, S, bottom.line, { ...env, under: (yy) => outerRingOf(ts, yy) });
+  }
+  if (!bs) {
+    bs = garmentShape(bottom.kind, bottom.m, B, S, bottom.line, env);
+    ts = garmentShape(top.kind, top.m, B, S, top.line, { ...env, under: (yy) => outerRingOf(bs, yy) });
+  }
+  const tucked = !!ts.tucked;
+  return top === main ? { main: ts, partner: bs, tucked } : { main: bs, partner: ts, tucked };
 }
 
 function topsShape(kind, m, B, S, geo, opt) {
@@ -423,22 +554,33 @@ function topsShape(kind, m, B, S, geo, opt) {
   // 身幅が分かれば実寸のまま（体より小さい服は、体に沿ってのびた形になる）
   const Cchest = isNum(m.width) ? m.width * 2 : geo.chestHalf * 5.8;
   const rib = kind === 'hoodie' || kind === 'knit';
-  const hemY = Math.max(geo.hemY, (opt.floor ?? 0) + 1);
+  // 裾を下の服に入れる：下の服のウエストより 3cm 下で終わり、その少し上から体に沿わせる（丈が足りなければ入れない）
+  const tuckY = !onepiece && isNum(opt.tuckY) && geo.hemY < opt.tuckY - 1 ? opt.tuckY : null;
+  const hemY = tuckY != null ? tuckY - 3 : Math.max(geo.hemY, (opt.floor ?? 0) + 1);
   const yPit = S.y.armpit;
   const Cw = onepiece ? (isNum(m.waist) ? Math.max(m.waist, B.waist + 2) : Cchest) : Cchest;
   const Chip = onepiece ? Math.max(Cw, B.hip + 6, Cchest * 0.95) : Cchest;
   const Chem = onepiece ? Math.max(Cchest, B.hip + 10) * 1.25 : Cchest * (kind === 'coat' ? 1.06 : 1);
-  const C = (yy) => {
+  const Cfree = (yy) => {
     if (onepiece) {
       if (yy >= B.y.waist) return Cchest;
       if (yy >= B.y.hip) return lerp(Cw, Chip, smooth((B.y.waist - yy) / (B.y.waist - B.y.hip)));
       return lerp(Chip, Chem, smooth(((B.y.hip - yy) / Math.max(1, B.y.hip - hemY)) * 1.6) * 0.75 + ((B.y.hip - yy) / Math.max(1, B.y.hip - hemY)) * 0.25);
     }
-    if (rib && yy < hemY + 5.5) return Math.max(Cchest * 0.86, perimeter(bodyRing(S, yy, true).r) + 6);
+    if (rib && tuckY == null && yy < hemY + 5.5) return Math.max(Cchest * 0.86, perimeter(bodyRing(S, yy, true).r) + 6);
     return lerp(Cchest, Chem, smooth((hemY + 12 - yy) / 12));
   };
+  // 入れた裾：ウエストの少し上でふんわりたまり、ベルトの位置では体に沿う
+  const C = tuckY == null ? Cfree : (yy, rb) => {
+    if (yy <= tuckY + 0.5) return 0;
+    const t = smooth((yy - (tuckY + 0.5)) / 6);
+    const blouse = 1 + 0.06 * Math.exp(-(((yy - (tuckY + 2.5)) / 2) ** 2));
+    return lerp(perimeter(rb), Cfree(yy) * blouse, t);
+  };
+  // 下に着た服があれば、体とその服の両方を包む
+  const rbOf = opt.under ? (yy) => unionRing(bodyRing(S, yy, true), opt.under(yy)) : null;
   // 胸より下：重力で垂れる部分
-  const lower = hangShell(S, levels(yPit, hemY, 1), C, { folds, ph0, supportY: yPit, hemY });
+  const lower = hangShell(S, levels(yPit, hemY, 1), C, { folds, ph0, supportY: yPit, hemY, rbOf, clampBelow: tuckY != null ? tuckY + 0.5 : null });
   // 胸より上：肩に沿う部分（脇のゆとりから肩のすき間へなめらかに）
   const pit = lower[0];
   const pitEase = mean(pit.r) - mean(pit.rb) + GAP;
@@ -521,6 +663,7 @@ function topsShape(kind, m, B, S, geo, opt) {
     group: onepiece ? 'onepiece' : 'tops', kind, shells, rings, sleeves, geo,
     hemY, neck: { y: shTop, ring: upper.length ? upper[upper.length - 1] : shells[shells.length - 1] },
     C: { chest: Cchest, hem: Chem },
+    tucked: tuckY != null, tuckY,
   };
 }
 
@@ -584,9 +727,11 @@ function pantsShape(kind, m, B, S, geo, opt) {
     if (yy >= B.y.hip) return lerp(Cw, Ch, (yW - yy) / Math.max(1, yW - B.y.hip));
     return lerp(Ch, Math.max(Ch, unionPerimeter), clamp((B.y.hip - yy) / Math.max(1, B.y.hip - (yC + 1)), 0, 1));
   };
-  const hipShells = hangShell(S, levels(yW, yC - 4, 1), Chip, { folds: 12, ph0, supportY: B.y.hip, hemY: yC, side: SIDE_LEG, foldScale: 0, rbOf: (yy) => bodyRing(S, yy) });
+  // 裾を入れたトップスがあれば、体とその布の両方を包む
+  const hipBody = (yy) => unionRing(bodyRing(S, yy), opt.under ? opt.under(yy) : null);
+  const hipShells = hangShell(S, levels(yW, yC - 4, 1), Chip, { folds: 12, ph0, supportY: B.y.hip, hemY: yC, side: SIDE_LEG, foldScale: 0, rbOf: hipBody });
   // ウエストが体より大きいときは、ベルトで絞ったギャザーにする
-  const wExcess = Cw - perimeter(bodyRing(S, yW).r);
+  const wExcess = Cw - perimeter(hipBody(yW).r);
   // 股の上 6cm から下へ、腰まわりの形を「両脚の輪をまとめた形」へなめらかに移して、脚とつなぐ
   const legAt = (lg, yy) => lg.shells.reduce((a, b) => (Math.abs(b.y - yy) < Math.abs(a.y - yy) ? b : a));
   // 股の縫い目が布を引き寄せるので、お尻の高さから下は少しずつ脚の形へ近づける
@@ -631,7 +776,8 @@ function skirtShape(kind, m, B, S, geo, opt, line) {
     if (yy < B.y.crotch) c = Math.max(c, perimeter(bodyRing(S, yy, true).r) + 8);
     return c;
   };
-  const shells = hangShell(S, levels(yW, hemY, 1), C, { folds, ph0, supportY: B.y.hip, hemY });
+  const rbOf = opt.under ? (yy) => unionRing(bodyRing(S, yy, true), opt.under(yy)) : null;
+  const shells = hangShell(S, levels(yW, hemY, 1), C, { folds, ph0, supportY: B.y.hip, hemY, rbOf });
   const rings = shells.slice().reverse().map((s) => ringPoints(s.y, s.cz, s.r));
   return { group: 'skirt', kind, shells, rings, hemY, waistY: yW, C: { waist: Cw, hip: Ch, hem: Ch * flare } };
 }
@@ -655,7 +801,8 @@ export function targetRings(shape, B) {
   if (shape.group === 'tops' || shape.group === 'onepiece') {
     add(pick(shape.shells, Math.min(B.y.bust, shape.shells[shape.shells.length - 1].y)));
     if (shape.group === 'onepiece') add(pick(shape.shells, B.y.waist));
-    add(pick(shape.shells, shape.hemY + 0.6));
+    // 裾を入れたときは、裾が下の服の中に隠れるので出さない
+    if (!shape.tucked) add(pick(shape.shells, shape.hemY + 0.6));
   } else if (shape.group === 'pants') {
     add(pick(shape.shells, shape.waistY));
     add(pick(shape.shells, B.y.hip));

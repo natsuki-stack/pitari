@@ -1,7 +1,7 @@
 // 02 読み取り結果の確認（直せる表）
 import { store, setDraft, saveSettings } from '../store.js';
 import { PARTS, KINDS, KIND_KEYS, GROUPS, groupOf, partsOf, fmt } from '../parts.js';
-import { parseChart, toggleConversion, chartShape, FORMAT_NAMES, normSize } from '../parse.js';
+import { parseChart, toggleConversion, chartShape, FORMAT_NAMES, normSize, mentionsPart } from '../parse.js';
 import { esc, icon, toast } from './components.js';
 import { openSheet } from './sheet.js';
 import { createCheck } from '../actions.js';
@@ -48,6 +48,8 @@ export function render(root) {
     const g = groupOf(kind);
     const suggest = chart.suggestedGroup && chart.suggestedGroup !== g ? chart.suggestedGroup : null;
     const convs = (chart.notes || []).filter((n) => n.type === 'conv');
+    // 写真から読んだときは、値段や日付などの行は出さず、部位の名前がある行だけ見せる
+    const skipped = (chart.skipped || []).filter((l) => d.source !== 'photo' || mentionsPart(l, kind));
     const others = (chart.notes || []).filter((n) => n.type !== 'conv');
 
     root.innerHTML = `
@@ -95,7 +97,7 @@ export function render(root) {
     ${convs.length ? `<div class="convs">${convs.map((n) => `<div class="conv"><span>${esc(n.applied ? n.text : `${PARTS[n.key].name}は、表の数字のまま使っています。`)}</span>
       <button class="btn-text" data-conv="${n.key}">${n.applied ? '元に戻す' : 'そろえ直す'}</button></div>`).join('')}</div>` : ''}
     ${others.map((n) => `<div class="note ${n.type === 'warn' ? 'warn' : ''}">${esc(n.text)}</div>`).join('')}
-    ${chart.skipped?.length ? `<div class="skipped"><p class="meta" style="margin:0 0 4px">読まなかった行 ${chart.skipped.length}</p>${chart.skipped.map((l) => `<code>${esc(l)}</code>`).join('')}</div>` : ''}
+    ${skipped.length ? `<div class="skipped"><p class="meta" style="margin:0 0 4px">読まなかった行 ${skipped.length}</p>${skipped.map((l) => `<code>${esc(l)}</code>`).join('')}</div>` : ''}
 
     <div class="actionbar">
       <button class="btn btn-red" data-act="judge"><span class="btn-label"><span class="meta">Judge</span>この表で判定する</span><span class="arr">→</span></button>

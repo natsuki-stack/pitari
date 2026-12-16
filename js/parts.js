@@ -72,6 +72,8 @@ export const KINDS = {
 };
 
 export const KIND_KEYS = Object.keys(KINDS);
+// 裾を下の服に入れられるトップス（着用イメージの重ね着）
+export const TUCKABLE = new Set(['shirt', 'tshirt', 'knit']);
 export const groupOf = (kind) => KINDS[kind]?.group || 'tops';
 export const partsOf = (kind) => GROUPS[groupOf(kind)].parts;
 

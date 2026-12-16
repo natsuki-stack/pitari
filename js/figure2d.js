@@ -1,6 +1,6 @@
 // 2Dの着用イメージ（設計書 10-1）
 // からだのサイズから人形を描き、服の実寸から服の形を作る。単位はcm、床が y=0。
-import { groupOf, PARTS } from './parts.js';
+import { groupOf, PARTS, TUCKABLE } from './parts.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const val = (v, d) => (isNum(v) ? v : d);
@@ -122,11 +122,14 @@ function bodyOutline(B) {
 
 const NECK_DEPTH = { tshirt: 0.04, knit: 0.038, hoodie: 0.05, shirt: 0.038, jacket: 0.16, coat: 0.15, onepiece: 0.05 };
 
-function topsGeometry(m, B, kind) {
+// opt.tuckY / opt.tuckHalf：裾を下の服に入れるときの、下の服のウエストの高さと半分の幅
+function topsGeometry(m, B, kind, opt = {}) {
   const { H } = B;
   const hps = B.y.neck + 0.6;
   const len = val(m.length, H * 0.42);
-  const hemY = hps - len;
+  const hemY0 = hps - len;
+  const tuck = kind !== 'onepiece' && isNum(opt.tuckY) && hemY0 < opt.tuckY - 1 ? opt.tuckY : null;
+  const hemY = tuck != null ? tuck - 1.5 : hemY0;
   const chestHalf = Math.max(val(m.width, B.bust / 2 + 6) / 2.9, B.half.bust + 0.8);
   const shHalf = Math.max(val(m.shoulder, B.shoulder + 1) / 2, B.half.neck * 2.2);
   const ease = chestHalf - B.half.bust;
@@ -156,12 +159,17 @@ function topsGeometry(m, B, kind) {
     [outer[0], outer[1], 0.8],
     [inner[0], inner[1], 0.8],
     [-chestHalf, Math.min(pitY, inner[1] + (short ? 6 : 1)), 1.5],
-    [-chestHalf * (0.5 + flare * 0.5), hemY + 4, 3],
-    [-chestHalf * flare, hemY, 0.8],
   ];
+  if (tuck != null) {
+    // 入れた裾：ウエストの上でふんわりたまり、ベルトの内側へ
+    const waistHalf = Math.min(val(opt.tuckHalf, chestHalf), chestHalf);
+    left.push([-Math.max(chestHalf * 0.96, waistHalf + 1.4), tuck + 3.5, 3], [-(waistHalf - 0.3), hemY, 0.5]);
+  } else {
+    left.push([-chestHalf * (0.5 + flare * 0.5), hemY + 4, 3], [-chestHalf * flare, hemY, 0.8]);
+  }
   const right = left.slice().reverse().map(([x, y, r]) => [-x, y, r]);
   const neckline = [[neckHalf * 0.55, hps - depth * 0.92, 3], [0, hps - depth, 3], [-neckHalf * 0.55, hps - depth * 0.92, 3]];
-  return { outline: [...left, ...right, ...neckline], hps, hemY, chestHalf, shHalf, shY, cuff: c, depth, neckHalf, sleeveShort: short, pitY };
+  return { outline: [...left, ...right, ...neckline], hps, hemY, chestHalf, shHalf, shY, cuff: c, depth, neckHalf, sleeveShort: short, pitY, tucked: tuck != null };
 }
 
 function topsDetails(geo, kind, T) {
@@ -178,7 +186,7 @@ function topsDetails(geo, kind, T) {
     out.push(line([[neckHalf, hps], [chestHalf * 0.45, hps - depth * 0.55], [0, hps - depth]]));
     out.push(line([[0, hps - depth], [0, hemY]]));
   }
-  if (kind === 'knit' || kind === 'hoodie') {
+  if ((kind === 'knit' || kind === 'hoodie') && !geo.tucked) {
     const rib = 5.5;
     out.push(line([[-chestHalf, hemY + rib], [chestHalf, hemY + rib]]));
   }
@@ -253,12 +261,17 @@ function onepieceGeometry(m, B) {
   return { ...top, outline: [...sideLeft, ...right, ...neckline], hemY, waistY, waistHalf };
 }
 
-export function garmentGeometry(kind, m, B, line) {
+export function garmentGeometry(kind, m, B, line, opt = {}) {
   const g = groupOf(kind);
   if (g === 'pants') return { group: g, ...pantsGeometry(m, B) };
   if (g === 'skirt') return { group: g, ...skirtGeometry(m, B, line, kind) };
   if (g === 'onepiece') return { group: g, ...onepieceGeometry(m, B) };
-  return { group: g, ...topsGeometry(m, B, kind) };
+  return { group: g, ...topsGeometry(m, B, kind, opt) };
+}
+
+// 「おまかせ」で合わせる服：ラインに合う形（ラインの指定がなければ I ライン）
+export function autoPartner(kind, line, B) {
+  return complementFor(kind, line || 'I', B);
 }
 
 // ラインに合わせて組み合わせる服（点線で見せる）
@@ -281,7 +294,10 @@ export function complementFor(kind, line, B) {
 }
 
 // ---- 描画 -----------------------------------------------------------------------
-export function renderFit2D({ profile, kind, measures, target, line, diffs = [], label = '' }) {
+const attr = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+// partner：一緒に着せる服 { kind, measures, line }。tuck：トップスの裾を下の服に入れる
+export function renderFit2D({ profile, kind, measures, target, line, diffs = [], label = '', partner = null, tuck = false }) {
   const B = bodyModel(profile);
   const W = 360;
   const Hh = 600;
@@ -291,33 +307,66 @@ export function renderFit2D({ profile, kind, measures, target, line, diffs = [],
   const T = (x, y) => [cx + x * k, margin + (B.H - y) * k];
   const g = groupOf(kind);
 
-  const cand = garmentGeometry(kind, measures, B, line);
-  const tgt = target ? garmentGeometry(kind, { ...measures, ...target }, B, line) : null;
-  const comp = complementFor(kind, line, B);
+  // 上下の組み合わせ：トップス × パンツ・スカート
+  const pg = partner ? groupOf(partner.kind) : null;
+  const isBottom = (x) => x === 'pants' || x === 'skirt';
+  const layered = !!partner && ((g === 'tops' && isBottom(pg)) || (isBottom(g) && pg === 'tops'));
+  const topIsMain = g === 'tops';
+  let cand;
+  let part = null;
+  let topOpt = {};
+  if (layered) {
+    const bot = topIsMain ? garmentGeometry(partner.kind, partner.measures, B, partner.line) : garmentGeometry(kind, measures, B, line);
+    const topKind = topIsMain ? kind : partner.kind;
+    if (tuck && TUCKABLE.has(topKind)) topOpt = { tuckY: bot.waistY, tuckHalf: bot.wHalf };
+    const top = topIsMain ? garmentGeometry(kind, measures, B, line, topOpt) : garmentGeometry(partner.kind, partner.measures, B, partner.line, topOpt);
+    cand = topIsMain ? top : bot;
+    part = topIsMain ? bot : top;
+  } else {
+    cand = garmentGeometry(kind, measures, B, line);
+  }
+  const tucked = layered && !!(topIsMain ? cand : part).tucked;
+  const tgt = target ? garmentGeometry(kind, { ...measures, ...target }, B, line, topIsMain ? topOpt : {}) : null;
+  const comp = layered || partner ? null : complementFor(kind, line, B);
   const compGeo = comp ? garmentGeometry(comp.kind, comp.m, B, comp.line) : null;
 
   const [, headY] = T(0, B.H * 0.935);
   const headR = [B.H * 0.052 * k, B.H * 0.066 * k];
   const parts = [];
+
+  // 服を1着描く（形と、えり・ベルトなどの線）
+  function drawGarment(geo, gk, cls) {
+    const gg = groupOf(gk);
+    parts.push(`<path class="${cls}" d="${roundPath(geo.outline, T)}"/>`);
+    if (gg === 'tops' || gg === 'onepiece') topsDetails(geo, gk, T).forEach((d) => parts.push(`<path class="f2-det" d="${d}"/>`));
+    if (gg === 'pants') {
+      parts.push(`<path class="f2-det" d="${roundPath([[-geo.wHalf, geo.waistY - 4], [geo.wHalf, geo.waistY - 4]], T, 0, false)}"/>`);
+      parts.push(`<path class="f2-det" d="${roundPath([[0, geo.waistY - 4], [0, geo.waistY - 4 - (geo.waistY - B.y.crotch) * 0.6]], T, 0, false)}"/>`);
+      if (geo.pooled) {
+        for (const s of [-1, 1]) {
+          const x0 = s * (geo.c1 - geo.hemW);
+          const x1 = s * (geo.c1 + geo.hemW);
+          parts.push(`<path class="f2-det" d="${roundPath([[x0, 4], [(x0 + x1) / 2, 6], [x1, 4]], T, 2, false)}"/>`);
+        }
+      }
+    }
+    if (gg === 'skirt') parts.push(`<path class="f2-det" d="${roundPath([[-geo.wHalf, geo.waistY - 3.5], [geo.wHalf, geo.waistY - 3.5]], T, 0, false)}"/>`);
+  }
+
   if (line) parts.push(`<text class="f2-letter" x="${cx}" y="${Hh * 0.8}" text-anchor="middle" font-size="${Hh * 0.92}">${line}</text>`);
   if (kind === 'hoodie') parts.push(`<path class="f2-cand" d="${hoodBehind(cand, T)}"/>`);
+  if (layered && partner.kind === 'hoodie') parts.push(`<path class="f2-part" d="${hoodBehind(part, T)}"/>`);
   parts.push(`<ellipse class="f2-body" cx="${cx}" cy="${headY.toFixed(1)}" rx="${headR[0].toFixed(1)}" ry="${headR[1].toFixed(1)}"/>`);
   parts.push(`<path class="f2-body" d="${roundPath(bodyOutline(B), T)}"/>`);
   if (compGeo) parts.push(`<path class="f2-ghost" d="${roundPath(compGeo.outline, T)}"/>`);
-  parts.push(`<path class="f2-cand" d="${roundPath(cand.outline, T)}"/>`);
-  if (g === 'tops' || g === 'onepiece') topsDetails(cand, kind, T).forEach((d) => parts.push(`<path class="f2-det" d="${d}"/>`));
-  if (g === 'pants') {
-    parts.push(`<path class="f2-det" d="${roundPath([[-cand.wHalf, cand.waistY - 4], [cand.wHalf, cand.waistY - 4]], T, 0, false)}"/>`);
-    parts.push(`<path class="f2-det" d="${roundPath([[0, cand.waistY - 4], [0, cand.waistY - 4 - (cand.waistY - B.y.crotch) * 0.6]], T, 0, false)}"/>`);
-    if (cand.pooled) {
-      for (const s of [-1, 1]) {
-        const x0 = s * (cand.c1 - cand.hemW);
-        const x1 = s * (cand.c1 + cand.hemW);
-        parts.push(`<path class="f2-det" d="${roundPath([[x0, 4], [(x0 + x1) / 2, 6], [x1, 4]], T, 2, false)}"/>`);
-      }
-    }
+  if (layered) {
+    // 裾を出すときは下の服 → トップスの順、入れるときはトップス → 下の服の順に重ねる
+    const topItem = topIsMain ? [cand, kind, 'f2-cand'] : [part, partner.kind, 'f2-part'];
+    const botItem = topIsMain ? [part, partner.kind, 'f2-part'] : [cand, kind, 'f2-cand'];
+    for (const it of tucked ? [topItem, botItem] : [botItem, topItem]) drawGarment(...it);
+  } else {
+    drawGarment(cand, kind, 'f2-cand');
   }
-  if (g === 'skirt') parts.push(`<path class="f2-det" d="${roundPath([[-cand.wHalf, cand.waistY - 3.5], [cand.wHalf, cand.waistY - 3.5]], T, 0, false)}"/>`);
   if (tgt) parts.push(`<path class="f2-target" d="${roundPath(tgt.outline, T)}"/>`);
 
   // 寸法の注記（差が 1.5cm 以上の部位を最大3つ）
@@ -326,6 +375,8 @@ export function renderFit2D({ profile, kind, measures, target, line, diffs = [],
   for (const x of notable) {
     const txt = `${x.d > 0 ? '+' : '−'}${(Math.round(Math.abs(x.d) * 10) / 10).toString()}`;
     const lenKey = { length: 'hemY', total: 'hemY', inseam: 'hemY' }[x.key];
+    // 裾を入れたトップスの丈は、裾が隠れて見えないので注記しない
+    if (x.key === 'length' && tucked && topIsMain) continue;
     if (lenKey && tgt) {
       const yA = cand[lenKey];
       const yB = tgt[lenKey];
@@ -359,5 +410,5 @@ export function renderFit2D({ profile, kind, measures, target, line, diffs = [],
     parts.push(`<text class="f2-cv" x="${tx}" y="${(c.y + 17).toFixed(1)}" text-anchor="${anchor}">${c.txt}cm</text>`);
   }
 
-  return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${parts.join('')}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${attr(label)}"${layered ? ' class="layered"' : ''} xmlns="http://www.w3.org/2000/svg">${parts.join('')}</svg>`;
 }

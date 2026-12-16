@@ -5,6 +5,7 @@ import { parseChart, emptyChart, chartShape } from '../parse.js';
 import { SAMPLE_CHARTS } from '../samples.js';
 import { esc, icon, toast } from './components.js';
 import { go } from '../nav.js';
+import { readPhoto } from './photo.js';
 
 export function render(root) {
   const d = {
@@ -30,7 +31,10 @@ export function render(root) {
       placeholder="サイズ  着丈  身幅  肩幅  袖丈&#10;S      73    53    44    59&#10;M      75    56    46    60">${esc(d.text)}</textarea>
     <div class="pastebox-bar">
       <span class="detect" id="detect" aria-live="polite"></span>
-      <button class="btn-text" data-act="paste">${icon('paste')}貼り付け</button>
+      <span class="pastebox-acts">
+        <button class="btn-text" data-act="photo">${icon('scan')}写真から</button>
+        <button class="btn-text" data-act="paste">${icon('paste')}貼り付け</button>
+      </span>
     </div>
   </div>
   <div class="samples"><span class="meta">Sample</span>
@@ -47,11 +51,12 @@ export function render(root) {
   <details class="help">
     <summary>スクショしかないときは</summary>
     <ol>
-      <li>写真アプリでスクショを開く</li>
-      <li>表の文字を長押しして「すべてを選択」</li>
-      <li>「コピー」して、上の欄に貼る</li>
+      <li>「写真から」を押して、サイズ表のスクショを選ぶ</li>
+      <li>読み取った文字が上の欄に入ります</li>
+      <li>「読み取る」で数値を確かめる（読み間違いは次の画面で直せます）</li>
     </ol>
-    <p class="small dim" style="margin:0 0 14px">iPhone の「テキスト認識表示」を使います。読み間違いは次の画面で直せます。</p>
+    <p class="small dim" style="margin:0 0 10px">表の形のほか、「MEDIUM　身幅：60 / 肩幅：46.5 …」のようにサイズごとに並ぶ書き方も読めます。写真は端末の中で読み取り、どこにも送りません。はじめて使うときだけ、読み取りのためのデータ（約6MB）を読み込みます。</p>
+    <p class="small dim" style="margin:0 0 14px">うまく読めないときは、写真アプリでスクショを開き、文字を長押しして「すべてを選択」→「コピー」し、上の欄に貼ってください（iPhone の「テキスト認識表示」）。</p>
   </details>
 
   <div class="actionbar">
@@ -108,6 +113,7 @@ export function render(root) {
     if (sample) {
       const s = SAMPLE_CHARTS.find((x) => x.key === sample.dataset.sample);
       ta.value = s.text;
+      d.source = null;
       root.querySelector('#title').value = s.title;
       d.kind = s.kind;
       root.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-selected', b.dataset.kind === s.kind));
@@ -116,11 +122,31 @@ export function render(root) {
       return;
     }
     const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'photo') {
+      const text = await readPhoto();
+      if (text == null || !root.isConnected) return;
+      ta.value = text.trim();
+      d.source = 'photo';
+      const r = updateDetect();
+      save();
+      if (r?.ok) {
+        const sh = chartShape(r);
+        toast(`読み取りました（${sh.sizes}サイズ × ${sh.parts}か所）。「読み取る」で確かめてください`);
+        root.querySelector('[data-act="read"]')?.focus({ preventScroll: true });
+      } else if (ta.value) {
+        toast('表が見つかりませんでした。欄の文字を直すか、手入力してください');
+        ta.focus();
+      } else {
+        toast('文字が見つかりませんでした。サイズ表がはっきり写ったスクショを選んでください');
+      }
+      return;
+    }
     if (act === 'paste') {
       try {
         const t = await navigator.clipboard.readText();
         if (!t) throw new Error('empty');
         ta.value = t;
+        d.source = null;
         updateDetect();
         save();
         toast('貼り付けました');

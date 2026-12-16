@@ -1,7 +1,7 @@
 // 3Dの着用イメージ（設計書 10-2）
 // 形の計算は shape3d.js。ここでは Three.js で、撮影スタジオのような光の中に人形と服を置く。単位は cm。
 import { bodyModel } from './figure2d.js';
-import { body3D, garmentShape, targetRings, NT } from './shape3d.js';
+import { body3D, outfitShapes, targetRings, NT } from './shape3d.js';
 import { KINDS } from './parts.js';
 import { EMBEDDED } from './nav.js';
 
@@ -374,8 +374,8 @@ function makeGarment(sh, mat, trimMat, S, kind, innerMat) {
     g.add(m);
     return m;
   };
-  if (kind === 'shirt') {
-    // 脇が 5cm ほど上がった裾。線より下の点は線の上に寄せる
+  if (kind === 'shirt' && !sh.tucked) {
+    // 脇が 5cm ほど上がった裾。線より下の点は線の上に寄せる（裾を入れたときは見えないのでそのまま）
     const hem = sh.rings[0][1];
     for (const r of sh.rings) {
       for (let j = 0; j < NT; j++) {
@@ -432,8 +432,9 @@ function makeGarment(sh, mat, trimMat, S, kind, innerMat) {
         fall.push(pts);
       }
       add(shadowed(new THREE.Mesh(ringsGeometry(fall.slice().reverse(), NT), mat)));
-      // 前立てのボタン
-      for (let yy = neckY - 7; yy > sh.hemY + 4; yy -= 9) {
+      // 前立てのボタン（裾を入れたときは、ベルトより上だけ）
+      const lowest = sh.tucked ? sh.tuckY + 3 : sh.hemY + 4;
+      for (let yy = neckY - 7; yy > lowest; yy -= 9) {
         const p = frontPointAt(sh.shells, yy);
         const b = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 10), trimMat), false);
         b.scale.set(1, 1, 0.45);
@@ -766,21 +767,29 @@ export function mountFit3D(container, opts, hooks = {}) {
     fabricCache.set(name, entry);
     return entry;
   }
-  const clothMat = new THREE.MeshPhysicalMaterial({
+  // 服ごとの布（着せる服と、合わせる服）
+  const newCloth = () => new THREE.MeshPhysicalMaterial({
     color: 0xeeece7, roughness: 0.9, sheen: 0.6, sheenRoughness: 0.7, sheenColor: new THREE.Color(0.55, 0.55, 0.55), side: THREE.DoubleSide,
   });
-  const trimMat = new THREE.MeshPhysicalMaterial({ color: 0xeeece7, roughness: 0.55, sheen: 0.3, side: THREE.DoubleSide });
+  const newTrim = () => new THREE.MeshPhysicalMaterial({ color: 0xeeece7, roughness: 0.55, sheen: 0.3, side: THREE.DoubleSide });
+  const mats = [{ cloth: newCloth(), trim: newTrim(), fabric: '' }, { cloth: newCloth(), trim: newTrim(), fabric: '' }];
   const innerMat = new THREE.MeshStandardMaterial({ color: 0x2b2927, roughness: 1, envMapIntensity: 0.25, side: THREE.DoubleSide });
-  let fabricName = 'jersey';
-  function applyFabric() {
-    const e = fabricCache.get(fabricName);
-    clothMat.map = e?.map || null;
-    clothMat.bumpMap = e?.bump || null;
-    clothMat.bumpScale = 0.3;
-    clothMat.needsUpdate = true;
+  function dress(set, kind, color) {
+    const name = KINDS[kind]?.fabric || 'jersey';
+    if (set.fabric !== name) {
+      const e = fabric(name);
+      set.cloth.map = e.map;
+      set.cloth.bumpMap = e.bump;
+      set.cloth.bumpScale = 0.3;
+      set.cloth.needsUpdate = true;
+      set.fabric = name;
+    }
+    set.cloth.color.set(color || '#EEECE7');
+    set.trim.color.set(color || '#EEECE7').multiplyScalar(0.82);
   }
 
-  let parts = { body: null, cloth: null, target: null };
+  let parts = { body: null, cloth: null, partner: null, target: null };
+  let lastGeo = '';
   let H = 170;
   let lift = 0;
   let yaw = VIEWS.diag;
@@ -834,21 +843,35 @@ export function mountFit3D(container, opts, hooks = {}) {
       turntable.add(parts.body);
       lastKey = bodyKey;
     }
+    const pt = o.partner || null;
+    dress(mats[0], o.kind, o.color);
+    if (pt) dress(mats[1], pt.kind, pt.color);
+    // 形が変わらない操作（色だけ）は、作り直さずに色だけ変える
+    const geoKey = JSON.stringify([bodyKey, o.kind, o.measures, o.line, pt && [pt.kind, pt.measures, pt.line], !!o.tuck, o.showTarget && o.target]);
+    if (geoKey === lastGeo && parts.cloth) {
+      needs = true;
+      return;
+    }
+    lastGeo = geoKey;
     disposeGroup(parts.cloth);
+    disposeGroup(parts.partner);
     disposeGroup(parts.target);
+    parts.partner = null;
     parts.target = null;
     const env = { floor: -lift, hemFloor: cfg.hemFloor };
-    const shape = garmentShape(o.kind, o.measures, B, S, o.line, env);
-    clothMat.color.set(o.color || '#EEECE7');
-    trimMat.color.set(o.color || '#EEECE7').multiplyScalar(0.82);
-    fabricName = KINDS[o.kind]?.fabric || 'jersey';
-    fabric(fabricName);
-    applyFabric();
-    parts.cloth = makeGarment(shape, clothMat, trimMat, S, o.kind, innerMat);
+    const main = { kind: o.kind, m: o.measures, line: o.line };
+    const partner = pt ? { kind: pt.kind, m: pt.measures, line: pt.line || null } : null;
+    const out = outfitShapes(main, partner, { tuck: !!o.tuck }, B, S, env);
+    parts.cloth = makeGarment(out.main, mats[0].cloth, mats[0].trim, S, o.kind, innerMat);
     parts.cloth.position.y = lift;
     turntable.add(parts.cloth);
+    if (out.partner) {
+      parts.partner = makeGarment(out.partner, mats[1].cloth, mats[1].trim, S, pt.kind, innerMat);
+      parts.partner.position.y = lift;
+      turntable.add(parts.partner);
+    }
     if (o.showTarget && o.target) {
-      const tShape = garmentShape(o.kind, { ...o.measures, ...o.target }, B, S, o.line, env);
+      const tShape = outfitShapes({ ...main, m: { ...o.measures, ...o.target } }, partner, { tuck: !!o.tuck }, B, S, env).main;
       parts.target = makeTarget(tShape, B, tapeMat, tapeBack);
       parts.target.position.y = lift;
       turntable.add(parts.target);
@@ -953,6 +976,7 @@ export function mountFit3D(container, opts, hooks = {}) {
       ro.disconnect();
       disposeGroup(parts.body);
       disposeGroup(parts.cloth);
+      disposeGroup(parts.partner);
       disposeGroup(parts.target);
       floor.geometry.dispose();
       contact.geometry.dispose();
@@ -962,7 +986,8 @@ export function mountFit3D(container, opts, hooks = {}) {
         e.map?.dispose();
         e.bump?.dispose();
       }
-      [bodyMat, clothMat, trimMat, innerMat, tapeMat, tapeBack, floor.material, contact.material, ...Object.values(shoeMats)].forEach((m) => m.dispose());
+      const clothes = mats.flatMap((m) => [m.cloth, m.trim]);
+      [bodyMat, ...clothes, innerMat, tapeMat, tapeBack, floor.material, contact.material, ...Object.values(shoeMats)].forEach((m) => m.dispose());
       renderer.dispose();
       renderer.domElement.remove();
     },

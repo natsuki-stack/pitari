@@ -7,6 +7,7 @@ import { openSheet, confirmSheet } from './sheet.js';
 import { processPhoto } from '../image.js';
 import { newId } from '../db.js';
 import { go } from '../nav.js';
+import { readPhoto } from './photo.js';
 
 const LETTERS = 'ABCDEF';
 
@@ -99,6 +100,7 @@ export function render(root, { id }) {
       <div class="meta-row"><span>${editing ? 'Edit' : 'New'} reference</span><span>${esc(KINDS[r.kind].en)}</span></div>
       <div class="shead-main"><h1 class="shead-title">${editing ? '基準の服を編集' : '基準の服を登録'}</h1></div>
       <p class="shead-sub">平らな場所に置いて、メジャーで測ってください。分からない部位は空のままで大丈夫です。</p>
+      ${editing ? `<button class="btn btn-outline btn-sm wear-link" data-act="wear">${icon('body')}この服の着用イメージを見る<span class="arr">→</span></button>` : ''}
     </header>
 
     <div class="ttabs" role="tablist" aria-label="服の種類">
@@ -227,11 +229,22 @@ export function render(root, { id }) {
     }
     if (act === 'photo-del') { r.photo = null; draw(); }
     if (act === 'from-chart') openFromChart();
-    if (act === 'save') {
+    if (act === 'save' || act === 'wear') {
       const filled = partsOf(r.kind).filter((p) => r.measures[p] != null);
       if (!filled.length) { toast('実寸を1つ以上入れてください'); root.querySelector('.numfield input')?.focus(); return; }
       for (const k of Object.keys(r.measures)) if (!partsOf(r.kind).includes(k) && k !== 'yuki') delete r.measures[k];
       r.name = (r.name || '').trim() || `${KINDS[r.kind].name}${r.sizeLabel ? `（${r.sizeLabel.trim()}）` : ''}`;
+      // 着用イメージへ：変えたところがあれば保存してから開く
+      if (act === 'wear') {
+        const before = getRef(r.id);
+        const changed = JSON.stringify({ ...before, updatedAt: 0 }) !== JSON.stringify({ ...r, updatedAt: 0 });
+        if (changed) {
+          await saveRef(r);
+          toast('変更を保存しました');
+        }
+        go(`#wear-${r.id}`);
+        return;
+      }
       await saveRef(r);
       toast(editing ? '保存しました' : '基準の服に登録しました');
       history.length > 1 && editing ? history.back() : go('#wardrobe');
@@ -247,7 +260,9 @@ export function render(root, { id }) {
     openSheet({
       title: 'サイズ表から入れる',
       body: `<p class="small dim" style="margin:0 0 10px">その服を買ったお店のサイズ表を貼って、買ったサイズを選んでください。</p>
-        <div class="pastebox" style="margin-top:0"><textarea id="fc-text" spellcheck="false" wrap="off" placeholder="サイズ 着丈 身幅 肩幅 袖丈&#10;M 72 56 46 60" aria-label="サイズ表"></textarea></div>
+        <div class="pastebox" style="margin-top:0"><textarea id="fc-text" spellcheck="false" wrap="off" placeholder="サイズ 着丈 身幅 肩幅 袖丈&#10;M 72 56 46 60" aria-label="サイズ表"></textarea>
+          <div class="pastebox-bar"><span class="small dim">表を貼るか、スクショを読み取ります</span><button class="btn-text" data-act="fc-photo">${icon('scan')}写真から</button></div></div>
+        <div id="fc-ocr"></div>
         <p class="meta" style="margin:14px 0 8px" id="fc-shape">Size</p>
         <div class="chips" id="fc-sizes"><span class="small dim">表を貼るとサイズが出ます</span></div>`,
       onMount: (el, close) => {
@@ -261,7 +276,15 @@ export function render(root, { id }) {
           el.querySelector('#fc-shape').textContent = `[ ${s.sizes} SIZES × ${s.parts} MEASURES ] 買ったサイズは？`;
           box.innerHTML = chart.sizes.map((x, i) => `<button class="chip" data-i="${i}">${esc(x)}</button>`).join('');
         });
-        el.addEventListener('click', (e) => {
+        el.addEventListener('click', async (e) => {
+          if (e.target.closest('[data-act="fc-photo"]')) {
+            const text = await readPhoto({ inline: el.querySelector('#fc-ocr') });
+            if (text == null || !el.isConnected) return;
+            ta.value = text.trim();
+            ta.dispatchEvent(new Event('input'));
+            toast(chart?.ok ? '読み取りました。買ったサイズを選んでください' : '表が見つかりませんでした。文字を直すか、手で入れてください');
+            return;
+          }
           const b = e.target.closest('[data-i]');
           if (!b || !chart) return;
           const i = Number(b.dataset.i);
