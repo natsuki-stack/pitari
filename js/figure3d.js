@@ -1,7 +1,8 @@
 // 3Dの着用イメージ（設計書 10-2）
-// 体型を反映した人形に、実寸から作ったシンプルな形の服を着せる。単位は cm。
-import { bodyModel, garmentGeometry } from './figure2d.js';
-import { groupOf } from './parts.js';
+// 形の計算は shape3d.js。ここでは Three.js で、撮影スタジオのような光の中に人形と服を置く。単位は cm。
+import { bodyModel } from './figure2d.js';
+import { body3D, garmentShape, targetRings, NT } from './shape3d.js';
+import { KINDS } from './parts.js';
 import { EMBEDDED } from './nav.js';
 
 // Three.js は 3D を開いたときだけ読み込む（同梱のファイル）。
@@ -18,347 +19,839 @@ export async function loadThree() {
   return THREE;
 }
 
-const V2 = (x, y) => new THREE.Vector2(Math.max(0.05, x), y);
+// 向き（体を回す角度）
+export const VIEWS = { front: 0, diag: 0.62, side: Math.PI / 2, back: Math.PI };
+// 靴：持ち上がる高さ、裾が止まる高さ（体の座標。はだしの足の裏が 0）
+const SHOES = {
+  none: { lift: 0, hemFloor: 0.6 },
+  sneaker: { lift: 3, hemFloor: 1.6 },
+  pumps: { lift: 6.6, hemFloor: -2.5 },
+};
 
-function lathe(points, material, sx = 1, sz = 0.74, seg = 56) {
-  const pts = points.slice().sort((a, b) => a[1] - b[1]).map(([r, y]) => V2(r, y));
-  const mesh = new THREE.Mesh(new THREE.LatheGeometry(pts, seg), material);
-  mesh.scale.set(sx, 1, sz);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  return mesh;
-}
+// ---- 形から面を作る ------------------------------------------------------------
 
-function limb(a, b, r1, r2, material, caps = [true, true], sz = 1) {
-  const g = new THREE.Group();
-  const A = new THREE.Vector3(...a);
-  const Bv = new THREE.Vector3(...b);
-  const len = A.distanceTo(Bv);
-  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, len, 28, 1, true), material);
-  cyl.position.copy(A).add(Bv).multiplyScalar(0.5);
-  cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), Bv.clone().sub(A).normalize());
-  cyl.castShadow = true;
-  g.add(cyl);
-  [[A, r1, caps[0]], [Bv, r2, caps[1]]].forEach(([p, r, on]) => {
-    if (!on) return;
-    const s = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 14), material);
-    s.position.copy(p);
-    s.castShadow = true;
-    g.add(s);
-  });
-  g.scale.z = sz;
+// 輪（同じ点の数）を順につないだ面。u は輪に沿った長さ、v は輪と輪の間の長さ（cm / uvScale）
+function ringsGeometry(rings, n, { uvScale = 7, capStart = false } = {}) {
+  const R = rings.length;
+  const cols = n + 1;
+  const pos = new Float32Array(R * cols * 3);
+  const uv = new Float32Array(R * cols * 2);
+  let vAcc = 0;
+  let prev = null;
+  for (let i = 0; i < R; i++) {
+    const ring = rings[i];
+    let cx = 0;
+    let cy = 0;
+    let cz = 0;
+    for (let j = 0; j < n; j++) {
+      cx += ring[j * 3];
+      cy += ring[j * 3 + 1];
+      cz += ring[j * 3 + 2];
+    }
+    const c = [cx / n, cy / n, cz / n];
+    if (prev) vAcc += Math.hypot(c[0] - prev[0], c[1] - prev[1], c[2] - prev[2]);
+    prev = c;
+    let uAcc = 0;
+    for (let j = 0; j <= n; j++) {
+      const jj = j % n;
+      if (j > 0) {
+        const pj = j - 1;
+        uAcc += Math.hypot(ring[jj * 3] - ring[pj * 3], ring[jj * 3 + 1] - ring[pj * 3 + 1], ring[jj * 3 + 2] - ring[pj * 3 + 2]);
+      }
+      const o = i * cols + j;
+      pos[o * 3] = ring[jj * 3];
+      pos[o * 3 + 1] = ring[jj * 3 + 1];
+      pos[o * 3 + 2] = ring[jj * 3 + 2];
+      uv[o * 2] = uAcc / uvScale;
+      uv[o * 2 + 1] = vAcc / uvScale;
+    }
+  }
+  const idx = [];
+  for (let i = 0; i < R - 1; i++) {
+    for (let j = 0; j < n; j++) {
+      const a = i * cols + j;
+      const b = a + 1;
+      const c = a + cols;
+      const d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  let P = pos;
+  let U = uv;
+  if (capStart) {
+    // 最初の輪をふさぐ（胴体の下など）
+    const r0 = rings[0];
+    const cx = r0.reduce((a, v, k) => (k % 3 === 0 ? a + v : a), 0) / n;
+    const cy = r0.reduce((a, v, k) => (k % 3 === 1 ? a + v : a), 0) / n;
+    const cz = r0.reduce((a, v, k) => (k % 3 === 2 ? a + v : a), 0) / n;
+    const ci = R * cols;
+    P = new Float32Array(pos.length + 3);
+    P.set(pos);
+    P.set([cx, cy - 0.6, cz], pos.length);
+    U = new Float32Array(uv.length + 2);
+    U.set(uv);
+    for (let j = 0; j < n; j++) idx.push(ci, j + 1, j);
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(U, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
   return g;
 }
 
-function makeBody(B, mat) {
+// 中心・向き・半径の並びから管（腕・袖）の輪を作る。向きに対して右回りの順にして、面が外を向くようにする
+function tubeRings(items, n, fold = null) {
+  const ref = new THREE.Vector3(0, 0, 1);
+  const n1 = new THREE.Vector3();
+  const n2 = new THREE.Vector3();
+  const d = new THREE.Vector3();
+  return items.map((it, i) => {
+    d.set(...it.dir).normalize();
+    n1.crossVectors(d, ref);
+    if (n1.lengthSq() < 1e-6) n1.set(1, 0, 0);
+    n1.normalize();
+    n2.crossVectors(d, n1).normalize();
+    const pts = new Float32Array(n * 3);
+    for (let j = 0; j < n; j++) {
+      const th = (j / n) * Math.PI * 2;
+      const r = it.r + (fold ? fold(i, th) : 0);
+      const ct = Math.cos(th) * r;
+      const st = Math.sin(th) * r;
+      pts[j * 3] = it.center[0] + n1.x * ct - n2.x * st;
+      pts[j * 3 + 1] = it.center[1] + n1.y * ct - n2.y * st;
+      pts[j * 3 + 2] = it.center[2] + n1.z * ct - n2.z * st;
+    }
+    return pts;
+  });
+}
+
+// 管の端を丸くふさぐ輪（半球）。dir の逆向きへふくらむ
+function domeBefore(first, depthScale = 0.6, steps = 6) {
+  const out = [];
+  for (let k = steps; k >= 1; k--) {
+    const a = (k / steps) * (Math.PI / 2) * 0.96;
+    out.push({
+      center: first.center.map((v, i) => v - first.dir[i] * first.r * depthScale * Math.sin(a)),
+      dir: first.dir,
+      r: Math.max(0.15, first.r * Math.cos(a)),
+    });
+  }
+  return out;
+}
+
+function closedCurveTube(pts, radius, mat, step = 2) {
+  const vs = [];
+  for (let j = 0; j < pts.length / 3; j += step) vs.push(new THREE.Vector3(pts[j * 3], pts[j * 3 + 1], pts[j * 3 + 2]));
+  const curve = new THREE.CatmullRomCurve3(vs, true);
+  return new THREE.Mesh(new THREE.TubeGeometry(curve, 96, radius, 8, true), mat);
+}
+
+const shadowed = (m, cast = true) => {
+  m.castShadow = cast;
+  m.receiveShadow = true;
+  return m;
+};
+
+// ---- 人形 -------------------------------------------------------------------------
+
+function makeBody(S, mat, shoes, shoeMats) {
   const g = new THREE.Group();
-  const { H, y, half, arm, legC } = B;
-  g.add(lathe([
-    [0.1, y.crotch - 1.5], [half.hip * 0.9, y.crotch], [half.hip, y.hip], [half.waist, y.waist], [half.bust, y.bust],
-    [half.bust * 0.96, H * 0.765], [half.shoulder * 0.55, H * 0.818], [half.neck * 1.2, H * 0.848], [half.neck, H * 0.858],
-    [half.neck * 0.95, y.chin], [0.1, y.chin + 0.6],
-  ], mat, 1, 0.72));
-  const head = new THREE.Mesh(new THREE.SphereGeometry(H * 0.056, 40, 28), mat);
-  head.scale.set(0.84, 1.13, 0.95);
-  head.position.set(0, H * 0.935, 0.6);
-  head.castShadow = true;
+  const { H } = S;
+  // 胴体（股から首、頭の中まで）
+  const ys = [];
+  for (let yy = S.torsoBottom; yy < S.torsoTop; yy += 1) ys.push(yy);
+  ys.push(S.torsoTop);
+  const rings = ys.map((yy) => {
+    const t = S.torso(yy);
+    const pts = new Float32Array(NT * 3);
+    for (let j = 0; j < NT; j++) {
+      const a = (j / NT) * Math.PI * 2;
+      pts[j * 3] = t.r[j] * Math.cos(a);
+      pts[j * 3 + 1] = yy;
+      pts[j * 3 + 2] = t.cz + t.r[j] * Math.sin(a);
+    }
+    return pts;
+  });
+  g.add(shadowed(new THREE.Mesh(ringsGeometry(rings, NT, { capStart: true }), mat)));
+
+  // 頭：卵形。あごに向かって少し細く
+  const hg = new THREE.SphereGeometry(1, 48, 32);
+  const p = hg.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const yv = p.getY(i);
+    const k = yv < -0.2 ? 1 - 0.2 * ((-yv - 0.2) / 0.8) : 1;
+    p.setX(i, p.getX(i) * S.head.rx * k);
+    p.setY(i, yv * S.head.ry);
+    p.setZ(i, p.getZ(i) * S.head.rz * (yv < -0.2 ? 1 - 0.1 * ((-yv - 0.2) / 0.8) : 1));
+  }
+  hg.computeVertexNormals();
+  const head = shadowed(new THREE.Mesh(hg, mat));
+  head.position.set(0, S.head.y, S.head.z);
   g.add(head);
-  g.add(limb([-(half.shoulder - 3), H * 0.808, 0], [half.shoulder - 3, H * 0.808, 0], H * 0.034, H * 0.034, mat));
-  for (const s of [-1, 1]) {
-    g.add(limb([s * arm.top[0], arm.top[1], 0], [s * arm.elbow[0], arm.elbow[1], 0.5], arm.upper, arm.fore, mat));
-    g.add(limb([s * arm.elbow[0], arm.elbow[1], 0.5], [s * arm.wrist[0], arm.wrist[1], 1.5], arm.fore, arm.wristW, mat));
-    g.add(limb([s * arm.wrist[0], arm.wrist[1], 1.5], [s * (arm.wrist[0] + 0.3), H * 0.41, 2], arm.wristW * 1.15, arm.wristW * 0.9, mat));
-    g.add(limb([s * legC, y.crotch + 2, 0], [s * legC, y.knee, 0.5], half.hip * 0.48, H * 0.031, mat, [true, true], 0.92));
-    g.add(limb([s * legC, y.knee, 0.5], [s * legC * 0.96, y.ankle, 0], H * 0.031, H * 0.017, mat, [true, true], 0.92));
-    const foot = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 14), mat);
-    foot.scale.set(H * 0.024, H * 0.013, H * 0.068);
-    foot.position.set(s * legC * 0.96, H * 0.011, H * 0.03);
-    foot.castShadow = true;
-    g.add(foot);
+
+  const { arm } = S;
+  for (const sx of [-1, 1]) {
+    // 腕
+    const items = [];
+    for (let s = -0.5; s <= arm.length + 0.01; s += 1.2) {
+      const c = arm.point(s);
+      const d = arm.dir(Math.max(0, s));
+      items.push({ center: [sx * c[0], c[1], c[2]], dir: [sx * d[0], d[1], d[2]], r: arm.radius(s) });
+    }
+    g.add(shadowed(new THREE.Mesh(ringsGeometry(tubeRings([...domeBefore(items[0], 0.9), ...items], 32), 32), mat)));
+    // 肩の丸み（三角筋）：腕の向きに少し長い楕円
+    const delt = shadowed(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), mat));
+    const d0 = arm.dir(0);
+    const dl = S.deltoid;
+    delt.scale.set(dl.r * 0.96, dl.r * dl.stretch, dl.r * 0.98);
+    delt.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(sx * d0[0], d0[1], d0[2]).normalize());
+    delt.position.set(sx * dl.c[0], dl.c[1], dl.c[2]);
+    g.add(delt);
+    // 手：手首から少し丸めた平たい形。手のひらは脚の方を向く
+    const hd = arm.dir(arm.length + 1);
+    const hand = shadowed(new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), mat));
+    hand.scale.set(H * 0.0135, H * 0.05, H * 0.025);
+    const W = arm.W;
+    hand.position.set(sx * (W[0] + hd[0] * H * 0.045), W[1] + hd[1] * H * 0.045, W[2] + hd[2] * H * 0.045);
+    hand.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(sx * hd[0], hd[1], hd[2]).normalize());
+    g.add(hand);
+
+    // 脚（ほぼ真下なので水平な輪）
+    const lys = [];
+    for (let yy = S.ankleY - 1.5; yy < S.legTop; yy += 1.2) lys.push(yy);
+    lys.push(S.legTop);
+    const lrings = lys.map((yy) => {
+      const lg = S.leg(yy);
+      const pts = new Float32Array(32 * 3);
+      for (let j = 0; j < 32; j++) {
+        const a = (j / 32) * Math.PI * 2;
+        pts[j * 3] = sx * lg.x + lg.r * Math.cos(a);
+        pts[j * 3 + 1] = yy;
+        pts[j * 3 + 2] = lg.z + lg.r * Math.sin(a);
+      }
+      return pts;
+    });
+    g.add(shadowed(new THREE.Mesh(ringsGeometry(lrings, 32), mat)));
+
+    // 足（靴をはくときは、靴の中に入る形）
+    g.add(makeFoot(S, sx, mat, shoes, shoeMats));
   }
   return g;
 }
 
-// 服：2Dと同じ寸法の計算（figure2d の garmentGeometry）から立体を作る
-function makeGarment(kind, m, B, mat, line) {
-  const g = new THREE.Group();
-  const geo = garmentGeometry(kind, m, B, line);
-  const grp = groupOf(kind);
-  const { H } = B;
-  const minR = (yy, r) => Math.max(r, bodyRadiusAt(B, yy) + 0.6);
+function footGeometry(S) {
+  const { foot } = S;
+  const fg = new THREE.SphereGeometry(1, 36, 22);
+  const p = fg.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    let x = p.getX(i);
+    let y = p.getY(i);
+    const z = p.getZ(i);
+    if (y < -0.45) y = -0.45; // 平らな足の裏
+    const toe = Math.max(0, z - 0.2) / 0.8; // つま先ほど薄く
+    y *= 1 - 0.45 * toe;
+    x *= 1 - 0.12 * Math.max(0, -z - 0.4);
+    p.setXYZ(i, x * foot.halfW, (y + 0.45) * foot.halfH * 1.1, z * foot.len * 0.5);
+  }
+  fg.computeVertexNormals();
+  return fg;
+}
 
-  if (grp === 'tops' || grp === 'onepiece') {
-    const hem = grp === 'onepiece' ? geo.hemY : geo.hemY;
-    const pts = [];
-    if (grp === 'onepiece') {
-      const hemHalf = Math.max(B.half.hip + 3, geo.chestHalf) * 1.25;
-      pts.push([hemHalf, hem], [Math.max(B.half.hip + 1.5, geo.waistHalf), B.y.hip], [minR(B.y.waist, geo.waistHalf), B.y.waist]);
-    } else {
-      pts.push([minR(hem, geo.chestHalf * (kind === 'coat' ? 1.06 : 1)), hem], [minR(hem + 5, geo.chestHalf), hem + 5]);
+function makeFoot(S, sx, mat, shoes, shoeMats) {
+  const { foot } = S;
+  const cfg = SHOES[shoes] || SHOES.none;
+  const pivot = new THREE.Group();
+  // 足の付け根（つま先寄り）を回転の中心にする
+  const ballZ = foot.z + foot.len * 0.28;
+  pivot.position.set(sx * foot.x, -cfg.lift, ballZ);
+  pivot.rotation.y = sx * 0.07;
+  const inner = new THREE.Group();
+  inner.position.set(0, 0, -ballZ);
+  pivot.add(inner);
+  const fg = footGeometry(S);
+  const f = shadowed(new THREE.Mesh(fg, mat));
+  f.position.set(0, 0, foot.z);
+  inner.add(f);
+  if (shoes === 'pumps') {
+    // かかとを上げる
+    pivot.rotation.x = Math.asin(Math.min(0.6, cfg.lift / (foot.len * 0.62)));
+    const shell = shadowed(new THREE.Mesh(fg, shoeMats.pumps));
+    shell.scale.set(1.07, 0.62, 1.04);
+    shell.position.set(0, -0.2, foot.z + 0.2);
+    inner.add(shell);
+    const sole = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 32), shoeMats.pumps));
+    sole.scale.set(foot.halfW * 1.02, 0.5, foot.len * 0.5);
+    sole.position.set(0, -0.2, foot.z + 0.2);
+    inner.add(sole);
+  } else if (shoes === 'sneaker') {
+    const upper = shadowed(new THREE.Mesh(fg, shoeMats.upper));
+    upper.scale.set(1.2, 1.3, 1.08);
+    upper.position.set(0, 0.05, foot.z + 0.3);
+    inner.add(upper);
+    const sole = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 40), shoeMats.sole));
+    sole.scale.set(foot.halfW * 1.28, cfg.lift + 0.6, foot.len * 0.56);
+    sole.position.set(0, -(cfg.lift + 0.6) / 2 + 0.6, foot.z + 0.3);
+    inner.add(sole);
+  }
+  const wrap = new THREE.Group();
+  wrap.add(pivot);
+  if (shoes === 'pumps') {
+    // ヒール：床から、上がったかかとまでまっすぐ
+    pivot.updateMatrixWorld(true);
+    const heel = new THREE.Vector3(0, 0.2, foot.z - foot.len * 0.36);
+    inner.localToWorld(heel);
+    const hgt = heel.y + cfg.lift;
+    const stem = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.45, hgt, 16), shoeMats.pumps));
+    stem.position.set(heel.x, heel.y - hgt / 2, heel.z);
+    wrap.add(stem);
+  }
+  return wrap;
+}
+
+// ---- 服 -------------------------------------------------------------------------
+
+function sleeveMeshes(sh, mat, kind, sleeveFold) {
+  const out = [];
+  for (const sl of sh.sleeves) {
+    const items = sl.rings.map((rr) => ({ center: rr.center, dir: rr.dir, r: rr.r }));
+    if (!items.length) continue;
+    const A = Math.max(0, Math.min(0.55, (sl.rTop - 5) * 0.12));
+    const fold = (i, th) => (i > 0 ? A * Math.sin(5 * th + i * 0.04 + sleeveFold) * Math.min(1, i / 8) : 0);
+    const rings = tubeRings([...domeBefore(items[0], 0.32), ...items], 40, (i, th) => (i >= 6 ? fold(i - 6, th) : 0));
+    out.push(shadowed(new THREE.Mesh(ringsGeometry(rings, 40), mat)));
+    // 袖口のふち
+    const last = tubeRings([items[items.length - 1]], 40)[0];
+    out.push(shadowed(closedCurveTube(last, kind === 'knit' || kind === 'hoodie' ? 0.55 : 0.32, mat, 1)));
+  }
+  return out;
+}
+
+function nearestShell(shells, yy) {
+  return shells.reduce((a, b) => (Math.abs(b.y - yy) < Math.abs(a.y - yy) ? b : a));
+}
+
+// 断面の前半分で、横の位置が x のところの z
+function frontZ(shell, x) {
+  let prev = null;
+  for (let j = 0; j <= NT / 2; j++) {
+    const a = (j / NT) * Math.PI * 2;
+    const px = shell.r[j] * Math.cos(a);
+    const pz = shell.cz + shell.r[j] * Math.sin(a);
+    if (prev && ((prev[0] - x) * (px - x) <= 0)) {
+      const t = (x - prev[0]) / ((px - prev[0]) || 1e-6);
+      return prev[1] + (pz - prev[1]) * t;
     }
-    pts.push([minR(geo.pitY, geo.chestHalf), Math.min(geo.pitY, B.y.bust + 2)]);
-    pts.push([Math.max(geo.shHalf * 0.6, B.half.shoulder * 0.62), geo.shY + 1]);
-    pts.push([geo.neckHalf, geo.hps], [geo.neckHalf * 0.96, geo.hps + 1.5]);
-    g.add(lathe(pts, mat, 1, 0.8));
-    // 肩：体の肩（makeBody の横棒）を必ず包む
-    const shY = Math.max(geo.shY - 1.2, H * 0.808 + 0.4);
-    const shX = Math.max(geo.shHalf - 2.5, B.half.shoulder - 2.6);
-    g.add(limb([-shX, shY, 0], [shX, shY, 0], H * 0.034 + 1.1, H * 0.034 + 1.1, mat, [true, true], 1));
-    // 袖
-    for (const s of [-1, 1]) {
-      const v = sleeveOf(geo, B, s);
-      g.add(limb(v.start.toArray(), v.end.toArray(), v.rTop, v.rEnd, mat, [true, false], 0.9));
+    prev = [px, pz];
+  }
+  return shell.cz + shell.r[NT / 4];
+}
+
+// 高さ yy・横の位置 x での前の面の z（上下の断面の間を補間する）
+function frontZAt(shells, yy, x) {
+  let lo = shells[0];
+  let hi = shells[shells.length - 1];
+  for (let i = 0; i < shells.length - 1; i++) {
+    if (shells[i].y <= yy && shells[i + 1].y >= yy) {
+      lo = shells[i];
+      hi = shells[i + 1];
+      break;
     }
-    // 細部
-    const dark = new THREE.MeshStandardMaterial({ color: 0x1a1918, roughness: 0.6 });
-    if (kind === 'shirt' || kind === 'jacket' || kind === 'coat') {
-      const zf = geo.chestHalf * 0.8 + 0.25;
-      const top = geo.hps - geo.depth;
-      const n = kind === 'shirt' ? 6 : 3;
-      for (let i = 0; i < n; i++) {
-        const b = new THREE.Mesh(new THREE.SphereGeometry(kind === 'shirt' ? 0.55 : 1.1, 12, 8), dark);
-        b.position.set(0, top - 4 - i * ((top - geo.hemY - 10) / Math.max(1, n - 1)), zf);
-        g.add(b);
+  }
+  const t = hi.y === lo.y ? 0 : (yy - lo.y) / (hi.y - lo.y);
+  return frontZ(lo, x) * (1 - t) + frontZ(hi, x) * t;
+}
+
+function frontPointAt(shells, yy) {
+  const s = shells.reduce((a, b) => (Math.abs(b.y - yy) < Math.abs(a.y - yy) ? b : a));
+  const j = NT / 4; // 前（角度 90°）
+  return [0, s.y, s.cz + s.r[j]];
+}
+
+function makeGarment(sh, mat, trimMat, S, kind, innerMat) {
+  const g = new THREE.Group();
+  const add = (m) => {
+    g.add(m);
+    return m;
+  };
+  if (kind === 'shirt') {
+    // 脇が 5cm ほど上がった裾。線より下の点は線の上に寄せる
+    const hem = sh.rings[0][1];
+    for (const r of sh.rings) {
+      for (let j = 0; j < NT; j++) {
+        const a = (j / NT) * Math.PI * 2;
+        const line = hem + 5 * Math.cos(a) ** 2;
+        if (r[j * 3 + 1] < line) r[j * 3 + 1] = line;
       }
     }
-    if (kind === 'shirt' || kind === 'tshirt' || kind === 'knit') {
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(geo.neckHalf * 1.02, kind === 'shirt' ? 1.4 : 0.9, 12, 40, Math.PI * 2), mat);
-      collar.rotation.x = Math.PI / 2;
-      collar.scale.set(1, 0.82, 1);
-      collar.position.set(0, geo.hps - 0.4, 0);
-      g.add(collar);
+  }
+  add(shadowed(new THREE.Mesh(ringsGeometry(sh.rings, NT), mat)));
+  // 裾のふち（布の折り返しの厚み）
+  const hemRing = sh.rings[0];
+  const rib = kind === 'knit' || kind === 'hoodie';
+  if (sh.group !== 'pants') add(shadowed(closedCurveTube(hemRing, rib ? 0.6 : 0.35, mat, 1)));
+
+  if (sh.group === 'tops' || sh.group === 'onepiece') {
+    for (const m of sleeveMeshes(sh, mat, kind, sh.rings.length * 0.1)) add(m);
+    const neck = sh.rings[sh.rings.length - 1];
+    const neckY = neck[1];
+    if (kind === 'shirt') {
+      // 台えりと、外へ折り返したえり
+      const stand = [];
+      const fall = [];
+      const ncz = neck.reduce((a, v, k) => (k % 3 === 2 ? a + v : a), 0) / NT;
+      for (let k = 0; k <= 3; k++) {
+        const pts = new Float32Array(NT * 3);
+        for (let j = 0; j < NT; j++) {
+          const dx = neck[j * 3];
+          const dz = neck[j * 3 + 2] - ncz;
+          const r0 = Math.hypot(dx, dz);
+          const sc = Math.max(0.5, (r0 - k * 0.55) / r0);
+          pts[j * 3] = dx * sc;
+          pts[j * 3 + 1] = neckY + k * 0.95;
+          pts[j * 3 + 2] = ncz + dz * sc;
+        }
+        stand.push(pts);
+      }
+      add(shadowed(new THREE.Mesh(ringsGeometry(stand, NT), mat)));
+      const top = stand[stand.length - 1];
+      for (let k = 0; k <= 4; k++) {
+        const t = k / 4;
+        const pts = new Float32Array(NT * 3);
+        for (let j = 0; j < NT; j++) {
+          const a = (j / NT) * Math.PI * 2;
+          const front = Math.max(0, Math.sin(a)) ** 4; // 前はえり先が下がって開く
+          const dx = top[j * 3];
+          const dz = top[j * 3 + 2] - ncz;
+          const r0 = Math.hypot(dx, dz);
+          const sc = (r0 + 0.3 + t * (1.4 + 1.6 * front)) / r0;
+          pts[j * 3] = dx * sc;
+          pts[j * 3 + 1] = neckY + 3.1 - t * (3.4 + 3.2 * front);
+          pts[j * 3 + 2] = ncz + dz * sc;
+        }
+        fall.push(pts);
+      }
+      add(shadowed(new THREE.Mesh(ringsGeometry(fall.slice().reverse(), NT), mat)));
+      // 前立てのボタン
+      for (let yy = neckY - 7; yy > sh.hemY + 4; yy -= 9) {
+        const p = frontPointAt(sh.shells, yy);
+        const b = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 10), trimMat), false);
+        b.scale.set(1, 1, 0.45);
+        b.position.set(p[0], p[1], p[2] + 0.2);
+        add(b);
+      }
+    } else if (kind === 'jacket' || kind === 'coat') {
+      // ラペル（前の V）とボタン
+      const btnY = S.y.bust - (kind === 'coat' ? 10 : 6);
+      for (const sx of [-1, 1]) {
+        const pts = [];
+        const steps = 14;
+        for (let k = 0; k <= steps; k++) {
+          const t = k / steps;
+          const yy = neckY - 1 + (btnY - (neckY - 1)) * t;
+          // 内側の線：首の横から、ボタンの位置の前中心へ。外側の線：ラペルの幅（上で広く、下で細く）
+          const innerX = (S.neckR + 1.6) * (1 - t) + 0.6 * t;
+          const width = (kind === 'coat' ? 8.5 : 7.5) * Math.sin(Math.PI * Math.min(1, 0.15 + t * 1.1)) * (1 - t * 0.5) + 0.3;
+          for (const xx of [innerX, innerX + width]) {
+            const lift = 0.6 + (xx === innerX ? 0.35 : 0);
+            pts.push(sx * xx, yy, frontZAt(sh.shells, yy, xx) + lift);
+          }
+        }
+        const lg = new THREE.BufferGeometry();
+        lg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+        const idx = [];
+        for (let k = 0; k < steps; k++) {
+          const a = k * 2;
+          if (sx > 0) idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+          else idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+        }
+        lg.setIndex(idx);
+        lg.computeVertexNormals();
+        add(shadowed(new THREE.Mesh(lg, mat), true));
+        // ラペルの外側のふち（厚みと影）
+        const edge = [];
+        for (let k = 0; k <= steps; k++) edge.push(new THREE.Vector3(pts[(k * 2 + 1) * 3], pts[(k * 2 + 1) * 3 + 1], pts[(k * 2 + 1) * 3 + 2]));
+        add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edge), 40, 0.3, 6, false), trimMat), true));
+      }
+      // V の奥：中に着た服（暗い色）
+      const vPts = [];
+      const vIdx = [];
+      const vSteps = 12;
+      for (let k = 0; k <= vSteps; k++) {
+        const t = k / vSteps;
+        const yy = neckY - 1 + (btnY - (neckY - 1)) * t;
+        const half = (S.neckR + 1.6) * (1 - t) + 0.6 * t;
+        // 中心と左右の 3 点で、前の面より少し手前に置く
+        const zc = Math.max(frontZAt(sh.shells, yy, 0), frontZAt(sh.shells, yy, half * 0.5), frontZAt(sh.shells, yy, half)) + 0.45;
+        for (const xx of [-half, half]) vPts.push(xx, yy, zc);
+      }
+      for (let k = 0; k < vSteps; k++) {
+        const a = k * 2;
+        vIdx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+      }
+      const vg = new THREE.BufferGeometry();
+      vg.setAttribute('position', new THREE.Float32BufferAttribute(vPts, 3));
+      vg.setIndex(vIdx);
+      vg.computeVertexNormals();
+      add(shadowed(new THREE.Mesh(vg, innerMat), false));
+      const n = kind === 'coat' ? 3 : 2;
+      for (let k = 0; k < n; k++) {
+        const p = frontPointAt(sh.shells, btnY - k * 11);
+        const b = shadowed(new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), trimMat), false);
+        b.scale.set(1.05, 1.05, 0.4);
+        b.position.set(p[0] + 1.2, p[1], p[2] + 0.3);
+        add(b);
+      }
+    } else {
+      // リブのえりぐり
+      add(shadowed(closedCurveTube(neck, kind === 'hoodie' ? 0.9 : 0.75, mat, 1)));
     }
     if (kind === 'hoodie') {
-      const hood = new THREE.Mesh(new THREE.SphereGeometry(H * 0.075, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat);
-      hood.scale.set(1, 0.9, 0.9);
-      hood.rotation.x = -Math.PI / 2.4;
-      hood.position.set(0, geo.hps + 1, -H * 0.045);
-      hood.castShadow = true;
-      g.add(hood);
+      // フード（背中に寝かせた形）とひも
+      const hy = neckY - 7;
+      const back = nearestShell(sh.shells, hy);
+      const hood = shadowed(new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2), mat));
+      hood.scale.set(S.neckR * 2.25, S.neckR * 2.5, S.neckR * 0.85);
+      hood.rotation.x = -Math.PI / 2 - 0.12;
+      hood.position.set(0, hy, back.cz - back.r[(NT * 3) / 4] + 0.6);
+      add(hood);
+      for (const sx of [-1, 1]) {
+        const p = frontPointAt(sh.shells, neckY - 2);
+        const cord = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 15, 8), trimMat), false);
+        cord.position.set(sx * 3.2, neckY - 9.5, p[2] + 0.8);
+        cord.rotation.x = 0.05;
+        add(cord);
+      }
     }
-  } else if (grp === 'pants') {
-    g.add(lathe([
-      [minR(geo.waistY, geo.wHalf), geo.waistY], [minR(B.y.hip, geo.hipHalf), B.y.hip], [geo.hipHalf * 0.98, B.y.crotch], [0.2, B.y.crotch - 2],
-    ], mat, 1, 0.78));
-    for (const s of [-1, 1]) {
-      const legR0 = Math.max(geo.thighW, B.half.hip * 0.48 + 0.8);
-      const legR1 = Math.max(geo.hemW, H * 0.017 + 1.2);
-      g.add(limb([s * geo.c0, B.y.crotch + 1, 0], [s * geo.c1, geo.hemY, 0.3], legR0, legR1, mat, [true, false], 0.92));
+  } else if (sh.group === 'pants') {
+    for (const lg of sh.legs) {
+      add(shadowed(new THREE.Mesh(ringsGeometry(lg.rings, NT), mat)));
+      add(shadowed(closedCurveTube(lg.rings[0], 0.35, mat, 1)));
     }
-  } else if (grp === 'skirt') {
-    const pts = [[minR(geo.waistY, geo.wHalf), geo.waistY]];
-    if (geo.hemY < B.y.hip) pts.push([minR(B.y.hip, Math.max(geo.wHalf, B.half.hip + 1)), B.y.hip]);
-    pts.push([geo.hemHalf, geo.hemY]);
-    const sk = lathe(pts, mat, 1, 0.82);
-    g.add(sk);
+    // ウエストのベルト部分
+    const top = sh.rings[sh.rings.length - 1];
+    const band = [];
+    for (let k = 0; k <= 2; k++) {
+      const pts = new Float32Array(NT * 3);
+      for (let j = 0; j < NT; j++) {
+        const r0 = Math.hypot(top[j * 3], top[j * 3 + 2]);
+        const sc = (r0 + 0.3) / r0;
+        pts[j * 3] = top[j * 3] * sc;
+        pts[j * 3 + 1] = top[j * 3 + 1] - 3.6 + k * 1.8;
+        pts[j * 3 + 2] = top[j * 3 + 2] * sc;
+      }
+      band.push(pts);
+    }
+    add(shadowed(new THREE.Mesh(ringsGeometry(band, NT), mat)));
+    add(shadowed(closedCurveTube(band[2], 0.3, mat, 1)));
+  } else if (sh.group === 'skirt') {
+    const top = sh.rings[sh.rings.length - 1];
+    add(shadowed(closedCurveTube(top, 0.6, mat, 1)));
   }
   return g;
 }
 
-function sleeveOf(geo, B, s) {
-  // 袖の中心線は、肩の縫い目より少し内側から始まり、腕の線の上で終わる（腕がはみ出さない）
-  const { arm } = B;
-  const A = new THREE.Vector3(s * arm.top[0], arm.top[1], 0);
-  const E = new THREE.Vector3(s * arm.elbow[0], arm.elbow[1], 0.5);
-  const W = new THREE.Vector3(s * arm.wrist[0], arm.wrist[1], 1.5);
-  const l1 = A.distanceTo(E);
-  const l2 = E.distanceTo(W);
-  const pointAt = (d) => {
-    if (d <= l1) return A.clone().lerp(E, d / l1);
-    if (d <= l1 + l2) return E.clone().lerp(W, (d - l1) / l2);
-    return W.clone().add(W.clone().sub(E).normalize().multiplyScalar(d - l1 - l2));
-  };
-  const armR = (d) => (d <= l1 ? arm.upper + (arm.fore - arm.upper) * (d / l1) : d <= l1 + l2 ? arm.fore + (arm.wristW - arm.fore) * ((d - l1) / l2) : arm.wristW);
-  const rTop0 = Math.max(arm.upper + 1.8, (geo.shY - geo.pitY) * 0.42);
-  const start = new THREE.Vector3(s * Math.max(arm.top[0], geo.shHalf - rTop0 * 0.55), geo.shY - 1.5, 0);
-  const len = Math.max(4, Math.hypot(geo.cuff[0] - -geo.shHalf, geo.cuff[1] - geo.shY));
-  let lo = 0;
-  let hi = 220;
-  for (let i = 0; i < 32; i++) {
-    const mid = (lo + hi) / 2;
-    if (pointAt(mid).distanceTo(start) < len) lo = mid; else hi = mid;
-  }
-  const end = pointAt(lo);
-  const u = end.clone().sub(start).normalize();
-  const off = Math.abs(start.x - A.x);
-  const rTop = Math.max(rTop0, off + arm.upper + 0.6);
-  const rEnd = geo.sleeveShort
-    ? Math.max(armR(lo) + 1.4, rTop * 0.82)
-    : Math.max(armR(lo) + 0.9, B.H * 0.02 + (geo.chestHalf - B.half.bust) * 0.1);
-  return { u, start, end, rTop, rEnd };
-}
-
-// 目標のサイズ：黄色いメジャーの輪で見せる（手前は濃く、体の向こう側は薄く）
-function ring(r, y, sz, x = 0) {
-  const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.34, 6, 80));
-  m.rotation.x = Math.PI / 2;
-  m.scale.set(1, sz, 1);
-  m.position.set(x, y, 0);
-  return m;
-}
-
-function makeTarget(kind, m, B, line) {
+function makeTarget(shape, B, front, back) {
   const g = new THREE.Group();
-  const geo = garmentGeometry(kind, m, B, line);
-  const grp = groupOf(kind);
-  const minR = (yy, r) => Math.max(r, bodyRadiusAt(B, yy) + 0.6) + 0.5;
-  if (grp === 'tops' || grp === 'onepiece') {
-    const chestY = Math.min(geo.pitY, B.y.bust + 2) - 3;
-    g.add(ring(minR(chestY, geo.chestHalf), chestY, 0.8));
-    if (grp === 'onepiece') {
-      g.add(ring(minR(B.y.waist, geo.waistHalf), B.y.waist, 0.8));
-      g.add(ring(Math.max(B.half.hip + 3, geo.chestHalf) * 1.25 + 0.5, geo.hemY + 0.4, 0.8));
-    } else {
-      g.add(ring(minR(geo.hemY, geo.chestHalf * (kind === 'coat' ? 1.06 : 1)), geo.hemY + 0.4, 0.8));
+  for (const pts of targetRings(shape, B)) {
+    g.add(closedCurveTube(pts, 0.34, front));
+    const b = closedCurveTube(pts, 0.34, back);
+    b.renderOrder = 5;
+    g.add(b);
+  }
+  if (shape.sleeves) {
+    for (const sl of shape.sleeves) {
+      const last = sl.rings[sl.rings.length - 1];
+      if (!last) continue;
+      const pts = tubeRings([{ ...last, r: last.r + 0.4 }], 40)[0];
+      g.add(closedCurveTube(pts, 0.32, front));
     }
-    for (const s of [-1, 1]) {
-      const dot = new THREE.Mesh(new THREE.SphereGeometry(1.15, 16, 10));
-      dot.position.set(s * geo.shHalf, geo.shY + 0.6, 0);
-      g.add(dot);
-      const v = sleeveOf(geo, B, s);
-      const cuff = new THREE.Mesh(new THREE.TorusGeometry(v.rEnd + 0.5, 0.34, 6, 48));
-      cuff.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), v.u);
-      cuff.position.copy(v.end);
-      cuff.scale.set(1, 1, 1);
-      g.add(cuff);
-    }
-  } else if (grp === 'pants') {
-    g.add(ring(minR(geo.waistY, geo.wHalf), geo.waistY, 0.78));
-    g.add(ring(minR(B.y.hip, geo.hipHalf), B.y.hip, 0.78));
-    const y0 = B.y.crotch + 1;
-    const legR0 = Math.max(geo.thighW, B.half.hip * 0.48 + 0.8);
-    const legR1 = Math.max(geo.hemW, B.H * 0.017 + 1.2);
-    for (const s of [-1, 1]) {
-      const at = (yy) => {
-        const t = (y0 - yy) / (y0 - geo.hemY);
-        return { x: s * (geo.c0 + (geo.c1 - geo.c0) * t), r: legR0 + (legR1 - legR0) * t };
-      };
-      const th = at(B.y.crotch - 2.5);
-      g.add(ring(th.r + 0.5, B.y.crotch - 2.5, 0.92, th.x));
-      const hm = at(geo.hemY + 0.6);
-      g.add(ring(hm.r + 0.5, geo.hemY + 0.6, 0.92, hm.x));
-    }
-  } else if (grp === 'skirt') {
-    g.add(ring(minR(geo.waistY, geo.wHalf), geo.waistY, 0.82));
-    if (geo.hemY < B.y.hip) g.add(ring(minR(B.y.hip, Math.max(geo.wHalf, B.half.hip + 1)), B.y.hip, 0.82));
-    g.add(ring(geo.hemHalf + 0.5, geo.hemY + 0.4, 0.82));
   }
   return g;
 }
 
-function bodyRadiusAt(B, yy) {
-  const pts = [[B.H * 0.818, B.half.shoulder * 0.62], [B.y.bust, B.half.bust], [B.y.waist, B.half.waist], [B.y.hip, B.half.hip], [B.y.crotch, B.half.hip * 0.9]];
-  if (yy >= pts[0][0]) return pts[0][1];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [y0, r0] = pts[i];
-    const [y1, r1] = pts[i + 1];
-    if (yy <= y0 && yy >= y1) return r0 + ((y0 - yy) / (y0 - y1)) * (r1 - r0);
+// ---- 布の質感 -----------------------------------------------------------------------
+
+// 継ぎ目なくくり返せる細かな凹凸（織り・編み目）。明るさの大きなむらは入れない
+function weaveCanvas(name) {
+  const N = 256;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = N;
+  const cx = cv.getContext('2d');
+  const img = cx.createImageData(N, N);
+  // くり返せるノイズ
+  const G = 32;
+  const grid = Array.from({ length: G * G }, () => Math.random());
+  const noise = (x, y, f) => {
+    const gx = (x / N) * f;
+    const gy = (y / N) * f;
+    const x0 = Math.floor(gx);
+    const y0 = Math.floor(gy);
+    const tx = gx - x0;
+    const ty = gy - y0;
+    const at = (i, j) => grid[(((j % f) + f) % f) * G + (((i % f) + f) % f)];
+    const sx = tx * tx * (3 - 2 * tx);
+    const sy = ty * ty * (3 - 2 * ty);
+    const a = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * sx;
+    const b = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * sx;
+    return a + (b - a) * sy;
+  };
+  const TAU = Math.PI * 2;
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      let v;
+      const n = noise(x, y, 32) * 0.6 + noise(x, y, 16) * 0.4;
+      if (name === 'oxford') {
+        const cxl = Math.floor(x / 8) + Math.floor(y / 8);
+        const warp = 0.5 + 0.5 * Math.sin((x / 8) * TAU);
+        const weft = 0.5 + 0.5 * Math.sin((y / 8) * TAU);
+        v = (cxl % 2 ? warp : weft) * 0.7 + n * 0.3;
+      } else if (name === 'rib') {
+        v = (0.5 + 0.5 * Math.sin((x / 16) * TAU)) * 0.8 + n * 0.2;
+      } else if (name === 'jersey') {
+        const row = Math.floor(y / 6);
+        const xx = (x + (row % 2) * 4) / 8;
+        v = (0.5 + 0.5 * Math.sin(xx * TAU)) * (0.6 + 0.4 * Math.sin(((y % 6) / 6) * Math.PI)) * 0.75 + n * 0.25;
+      } else if (name === 'twill') {
+        v = (0.5 + 0.5 * Math.sin(((x + y) / 10.666) * TAU)) * 0.7 + n * 0.3;
+      } else if (name === 'wool') {
+        v = (0.5 + 0.5 * Math.sin(((x + y) / 16) * TAU)) * 0.35 + noise(x, y, 32) * 0.65;
+      } else if (name === 'fleece') {
+        v = noise(x, y, 16) * 0.5 + noise(x, y, 32) * 0.5;
+      } else {
+        v = noise(x, y, 32) * 0.7 + noise(x, y, 16) * 0.3; // crepe など
+      }
+      const o = (y * N + x) * 4;
+      const c = Math.round(255 * Math.max(0, Math.min(1, v)));
+      img.data[o] = img.data[o + 1] = img.data[o + 2] = c;
+      img.data[o + 3] = 255;
+    }
   }
-  return 0;
+  cx.putImageData(img, 0, 0);
+  return cv;
 }
 
-function disposeGroup(obj) {
-  obj?.traverse?.((o) => {
-    o.geometry?.dispose?.();
-  });
-  obj?.parent?.remove(obj);
+// ---- 光と背景 ---------------------------------------------------------------------
+
+// 白いホリゾントに大きなソフトボックスを置いたスタジオを、映り込み（環境光）として使う
+function studioEnvironment(renderer) {
+  const env = new THREE.Scene();
+  const geos = [];
+  const mats = [];
+  const box = new THREE.BoxGeometry(12, 8, 12);
+  const wall = new THREE.MeshBasicMaterial({ color: 0x6a655e, side: THREE.BackSide });
+  geos.push(box);
+  mats.push(wall);
+  const room = new THREE.Mesh(box, wall);
+  room.position.y = 3;
+  env.add(room);
+  const panel = (w, h, pos, k, tint = 0xffffff) => {
+    const pg = new THREE.PlaneGeometry(w, h);
+    const pm = new THREE.MeshBasicMaterial({ color: tint });
+    pm.color.multiplyScalar(k);
+    geos.push(pg);
+    mats.push(pm);
+    const m = new THREE.Mesh(pg, pm);
+    m.position.set(...pos);
+    m.lookAt(0, 1.2, 0);
+    env.add(m);
+  };
+  panel(4.5, 3.5, [-4, 3.4, 3.6], 5.2, 0xfff2e2); // 主光（左前）
+  panel(3.5, 3.5, [4.6, 2.2, 2.6], 1.7, 0xeef1ff); // 補助光（右）
+  panel(7, 2.5, [0, 6.8, 0], 2.4); // 天井
+  panel(3, 4.5, [1.5, 2.6, -5.5], 2.2); // 背中側の輪郭光
+  panel(12, 3, [0, -0.9, 3], 0.9, 0xe9e3d9); // 床からの照り返し
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const tex = pmrem.fromScene(env, 0.035).texture;
+  pmrem.dispose();
+  geos.forEach((x) => x.dispose());
+  mats.forEach((x) => x.dispose());
+  return tex;
 }
 
-export function mountFit3D(container, opts) {
-  if (!THREE) return null;
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
-  } catch {
-    return null;
-  }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.domElement.setAttribute('aria-label', '3Dの着用イメージ。ドラッグで回転できます');
-  renderer.domElement.setAttribute('role', 'img');
-  container.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x121110);
-  const camera = new THREE.PerspectiveCamera(24, 1, 1, 5000);
-  const hemi = new THREE.HemisphereLight(0x8a8478, 0x0b0b0a, 0.22);
-  const key = new THREE.SpotLight(0xfff3e0, 1, 0, 0.3, 0.75, 2);
-  key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.bias = -0.0006;
-  const rim = new THREE.DirectionalLight(0xdfe6ff, 2.1);
-  scene.add(hemi, key, key.target, rim);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.55 }));
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = true;
-  floor.renderOrder = 2;
+function radialTexture(stops) {
   const cv = document.createElement('canvas');
   cv.width = cv.height = 256;
   const cx = cv.getContext('2d');
   const gr = cx.createRadialGradient(128, 128, 0, 128, 128, 128);
-  gr.addColorStop(0, 'rgba(236,231,223,0.20)');
-  gr.addColorStop(0.45, 'rgba(236,231,223,0.08)');
-  gr.addColorStop(1, 'rgba(236,231,223,0)');
+  stops.forEach(([o, c]) => gr.addColorStop(o, c));
   cx.fillStyle = gr;
   cx.fillRect(0, 0, 256, 256);
-  const poolTex = new THREE.CanvasTexture(cv);
-  poolTex.colorSpace = THREE.SRGBColorSpace;
-  const pool = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, depthWrite: false, toneMapped: false }));
-  pool.rotation.x = -Math.PI / 2;
-  pool.position.y = 0.05;
-  pool.renderOrder = 1;
-  scene.add(pool, floor);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
 
-  const figure = new THREE.Group();
-  scene.add(figure);
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0x46433f, roughness: 0.5, metalness: 0.05 });
-  const clothMat = new THREE.MeshStandardMaterial({ color: 0xeeece7, roughness: 0.9, side: THREE.DoubleSide });
+function disposeGroup(obj) {
+  obj?.traverse?.((o) => o.geometry?.dispose?.());
+  obj?.parent?.remove(obj);
+}
+
+// ---- 表示 ---------------------------------------------------------------------------
+
+export function mountFit3D(container, opts, hooks = {}) {
+  if (!THREE) return null;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'default' });
+  } catch {
+    return null;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.AgXToneMapping ?? THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.domElement.setAttribute('role', 'img');
+  renderer.domElement.setAttribute('aria-label', '3Dの着用イメージ。ドラッグで回転、2本指で拡大できます');
+  container.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const envTex = studioEnvironment(renderer);
+  scene.environment = envTex;
+  scene.environmentIntensity = 0.85;
+  const camera = new THREE.PerspectiveCamera(26, 1, 5, 6000);
+  const key = new THREE.DirectionalLight(0xfff4e8, 2.4);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.bias = -0.0004;
+  key.shadow.normalBias = 0.35;
+  const rim = new THREE.DirectionalLight(0xe8eeff, 0.9);
+  scene.add(key, key.target, rim);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.12 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  floor.renderOrder = 2;
+  const contactTex = radialTexture([[0, 'rgba(40,32,24,0.42)'], [0.45, 'rgba(40,32,24,0.16)'], [1, 'rgba(40,32,24,0)']]);
+  const contact = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false, toneMapped: false }));
+  contact.rotation.x = -Math.PI / 2;
+  contact.position.y = 0.05;
+  contact.renderOrder = 1;
+  scene.add(contact, floor);
+
+  const turntable = new THREE.Group(); // 回すのは人形（光と床の影の向きはそのまま）
+  scene.add(turntable);
+
+  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xcfc8bd, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.42 });
+  const shoeMats = {
+    upper: new THREE.MeshStandardMaterial({ color: 0xf1eee8, roughness: 0.82 }),
+    sole: new THREE.MeshStandardMaterial({ color: 0xd9d4cc, roughness: 0.9 }),
+    pumps: new THREE.MeshPhysicalMaterial({ color: 0x1d1b1a, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.2 }),
+  };
   const tapeMat = new THREE.MeshBasicMaterial({ color: 0xf2c230, toneMapped: false });
-  const tapeBack = new THREE.MeshBasicMaterial({ color: 0xf2c230, transparent: true, opacity: 0.3, depthTest: false, depthWrite: false, toneMapped: false });
+  const tapeBack = new THREE.MeshBasicMaterial({ color: 0xf2c230, transparent: true, opacity: 0.32, depthTest: false, depthWrite: false, toneMapped: false });
 
-  let parts = { body: null, cloth: null, ghost: null };
+  // 布の質感：細かな織り目を、色の下地（ほんのり）と凹凸の両方に使う
+  const fabricCache = new Map();
+  function fabric(name) {
+    if (fabricCache.has(name)) return fabricCache.get(name);
+    const cv = weaveCanvas(name);
+    const bump = new THREE.CanvasTexture(cv);
+    bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
+    bump.colorSpace = THREE.NoColorSpace;
+    const light = document.createElement('canvas');
+    light.width = light.height = cv.width;
+    const c2 = light.getContext('2d');
+    c2.fillStyle = '#fff';
+    c2.fillRect(0, 0, light.width, light.height);
+    c2.globalAlpha = 0.14;
+    c2.drawImage(cv, 0, 0);
+    const map = new THREE.CanvasTexture(light);
+    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 4;
+    const entry = { map, bump };
+    fabricCache.set(name, entry);
+    return entry;
+  }
+  const clothMat = new THREE.MeshPhysicalMaterial({
+    color: 0xeeece7, roughness: 0.9, sheen: 0.6, sheenRoughness: 0.7, sheenColor: new THREE.Color(0.55, 0.55, 0.55), side: THREE.DoubleSide,
+  });
+  const trimMat = new THREE.MeshPhysicalMaterial({ color: 0xeeece7, roughness: 0.55, sheen: 0.3, side: THREE.DoubleSide });
+  const innerMat = new THREE.MeshStandardMaterial({ color: 0x2b2927, roughness: 1, envMapIntensity: 0.25, side: THREE.DoubleSide });
+  let fabricName = 'jersey';
+  function applyFabric() {
+    const e = fabricCache.get(fabricName);
+    clothMat.map = e?.map || null;
+    clothMat.bumpMap = e?.bump || null;
+    clothMat.bumpScale = 0.3;
+    clothMat.needsUpdate = true;
+  }
+
+  let parts = { body: null, cloth: null, target: null };
   let H = 170;
-  let yaw = -0.42;
+  let lift = 0;
+  let yaw = VIEWS.diag;
+  let yawTo = yaw;
   let pitch = 0;
   let zoom = 1;
   let needs = true;
   let raf = 0;
+  let lastKey = '';
+  let current = opts;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function place() {
-    const dist = H * 3.3 * zoom;
-    const ty = H * 0.52;
-    camera.position.set(Math.sin(yaw) * dist, ty + H * (0.08 + pitch), Math.cos(yaw) * dist);
+    const top = H + lift;
+    const dist = top * 2.55 * zoom;
+    const ty = top * 0.5 + (1 - zoom) * top * 0.12;
+    camera.position.set(0, ty + top * (0.05 + pitch), dist);
     camera.lookAt(0, ty, 0);
-    const s = H / 172;
-    key.intensity = 760000 * s * s;
-    key.position.set(-H * 0.55, H * 2.7, H * 1.05);
-    key.target.position.set(0, H * 0.5, 0);
-    pool.scale.setScalar(H * 0.95);
-    rim.position.set(H, H * 1.2, -H * 1.3);
+    camera.near = dist * 0.2;
+    camera.far = dist * 4;
+    camera.updateProjectionMatrix();
+    turntable.rotation.y = yaw;
+    key.position.set(-top * 0.75, top * 2.8, top * 1.5);
+    key.target.position.set(0, top * 0.45, 0);
+    const sc = key.shadow.camera;
+    sc.left = -top * 0.6;
+    sc.right = top * 0.6;
+    sc.top = top * 0.75;
+    sc.bottom = -top * 0.6;
+    sc.near = top * 0.5;
+    sc.far = top * 5;
+    sc.updateProjectionMatrix();
+    rim.position.set(top * 1.1, top * 1.3, -top * 1.4);
+    contact.scale.set(top * 0.3, top * 0.22, 1);
     needs = true;
   }
 
   function build(o) {
-    disposeGroup(parts.body);
-    disposeGroup(parts.cloth);
-    disposeGroup(parts.ghost);
+    current = o;
+    const shoes = SHOES[o.shoes] ? o.shoes : 'none';
+    const cfg = SHOES[shoes];
     const B = bodyModel(o.profile);
+    const S = body3D(B);
     H = B.H;
+    lift = cfg.lift;
+    const bodyKey = JSON.stringify([o.profile, shoes]);
+    if (bodyKey !== lastKey || !parts.body) {
+      disposeGroup(parts.body);
+      parts.body = makeBody(S, bodyMat, shoes, shoeMats);
+      parts.body.position.y = lift;
+      turntable.add(parts.body);
+      lastKey = bodyKey;
+    }
+    disposeGroup(parts.cloth);
+    disposeGroup(parts.target);
+    parts.target = null;
+    const env = { floor: -lift, hemFloor: cfg.hemFloor };
+    const shape = garmentShape(o.kind, o.measures, B, S, o.line, env);
     clothMat.color.set(o.color || '#EEECE7');
-    parts.body = makeBody(B, bodyMat);
-    parts.cloth = makeGarment(o.kind, o.measures, B, clothMat, o.line);
-    figure.add(parts.body, parts.cloth);
+    trimMat.color.set(o.color || '#EEECE7').multiplyScalar(0.82);
+    fabricName = KINDS[o.kind]?.fabric || 'jersey';
+    fabric(fabricName);
+    applyFabric();
+    parts.cloth = makeGarment(shape, clothMat, trimMat, S, o.kind, innerMat);
+    parts.cloth.position.y = lift;
+    turntable.add(parts.cloth);
     if (o.showTarget && o.target) {
-      const front = makeTarget(o.kind, { ...o.measures, ...o.target }, B, o.line);
-      const back = front.clone();
-      front.traverse((m) => { if (m.isMesh) m.material = tapeMat; });
-      back.traverse((m) => { if (m.isMesh) { m.material = tapeBack; m.renderOrder = 5; } });
-      parts.ghost = new THREE.Group();
-      parts.ghost.add(front, back);
-      figure.add(parts.ghost);
+      const tShape = garmentShape(o.kind, { ...o.measures, ...o.target }, B, S, o.line, env);
+      parts.target = makeTarget(tShape, B, tapeMat, tapeBack);
+      parts.target.position.y = lift;
+      turntable.add(parts.target);
     }
     place();
   }
@@ -374,6 +867,11 @@ export function mountFit3D(container, opts) {
 
   function loop() {
     raf = requestAnimationFrame(loop);
+    if (Math.abs(yawTo - yaw) > 0.002) {
+      yaw += (yawTo - yaw) * (reduce ? 1 : 0.16);
+      turntable.rotation.y = yaw;
+      needs = true;
+    }
     if (!needs) return;
     needs = false;
     renderer.render(scene, camera);
@@ -384,7 +882,10 @@ export function mountFit3D(container, opts) {
   let pinch0 = null;
   const el = renderer.domElement;
   el.style.touchAction = 'none';
-  el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); });
+  el.addEventListener('pointerdown', (e) => {
+    el.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+  });
   el.addEventListener('pointermove', (e) => {
     if (!pts.has(e.pointerId)) return;
     const [px, py] = pts.get(e.pointerId);
@@ -392,54 +893,76 @@ export function mountFit3D(container, opts) {
     if (pts.size === 2) {
       const [a, b] = [...pts.values()];
       const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      if (pinch0) zoom = Math.max(0.55, Math.min(1.5, zoom * (pinch0 / d)));
+      if (pinch0) zoom = Math.max(0.45, Math.min(1.4, zoom * (pinch0 / d)));
       pinch0 = d;
     } else {
-      yaw -= (e.clientX - px) * 0.008;
-      pitch = Math.max(-0.12, Math.min(0.35, pitch + (e.clientY - py) * 0.0015));
+      const dx = e.clientX - px;
+      if (Math.abs(dx) > 0.5) hooks.onView?.(null);
+      yaw += dx * 0.009;
+      yawTo = yaw;
+      pitch = Math.max(-0.1, Math.min(0.3, pitch + (e.clientY - py) * 0.0012));
     }
     place();
   });
-  const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; };
+  const up = (e) => {
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch0 = null;
+  };
   el.addEventListener('pointerup', up);
   el.addEventListener('pointercancel', up);
-  el.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.max(0.55, Math.min(1.5, zoom * (1 + e.deltaY * 0.001))); place(); }, { passive: false });
-  el.addEventListener('dblclick', () => { yaw = -0.42; pitch = 0; zoom = 1; place(); });
+  el.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    zoom = Math.max(0.45, Math.min(1.4, zoom * (1 + e.deltaY * 0.001)));
+    place();
+  }, { passive: false });
+  el.addEventListener('dblclick', () => {
+    yawTo = VIEWS.diag;
+    pitch = 0;
+    zoom = 1;
+    hooks.onView?.('diag');
+    place();
+  });
 
   const ro = new ResizeObserver(size);
   ro.observe(container);
   size();
   build(opts);
-
-  // 最初に少しだけ回って、回せることを伝える
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const t0 = performance.now();
-    const from = -1.1;
-    const spin = (t) => {
-      const k = Math.min(1, (t - t0) / 1100);
-      if (pts.size) return;
-      yaw = from + (-0.42 - from) * (1 - (1 - k) ** 3);
-      place();
-      if (k < 1) requestAnimationFrame(spin);
-    };
-    requestAnimationFrame(spin);
+  if (!reduce) {
+    yaw = VIEWS.diag - 0.9;
+    turntable.rotation.y = yaw;
   }
   loop();
 
   return {
     update(o) { build(o); },
-    reset() { yaw = -0.42; pitch = 0; zoom = 1; place(); },
+    view(name) {
+      if (!(name in VIEWS)) return;
+      // いまの向きから近い回り方で回す
+      let target = VIEWS[name];
+      while (target - yaw > Math.PI) target -= Math.PI * 2;
+      while (target - yaw < -Math.PI) target += Math.PI * 2;
+      yawTo = target;
+      if (reduce) yaw = target;
+      needs = true;
+    },
+    reset() { yawTo = VIEWS.diag; pitch = 0; zoom = 1; place(); },
     snapshot() { renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png'); },
+    get options() { return current; },
     dispose() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       disposeGroup(parts.body);
       disposeGroup(parts.cloth);
-      disposeGroup(parts.ghost);
+      disposeGroup(parts.target);
       floor.geometry.dispose();
-      pool.geometry.dispose();
-      poolTex.dispose();
-      [bodyMat, clothMat, tapeMat, tapeBack, floor.material, pool.material].forEach((m) => m.dispose());
+      contact.geometry.dispose();
+      contactTex.dispose();
+      envTex.dispose();
+      for (const e of fabricCache.values()) {
+        e.map?.dispose();
+        e.bump?.dispose();
+      }
+      [bodyMat, clothMat, trimMat, innerMat, tapeMat, tapeBack, floor.material, contact.material, ...Object.values(shoeMats)].forEach((m) => m.dispose());
       renderer.dispose();
       renderer.domElement.remove();
     },

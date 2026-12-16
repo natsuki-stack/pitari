@@ -2,7 +2,7 @@
 import { store, getCheck, saveCheck, saveSettings } from '../store.js';
 import { KINDS, LINES, LINE_KEYS, COLORS, PARTS, fitName, phrase } from '../parts.js';
 import { judge, sizeMeasures, linePreset } from '../match.js';
-import { renderFit2D } from '../figure2d.js';
+import { renderFit2D, bodyModel } from '../figure2d.js';
 import { esc, icon, toast } from './components.js';
 
 export function render(root, { id }) {
@@ -16,6 +16,8 @@ export function render(root, { id }) {
   let sizeIdx = null;
   let color = null;
   let showTarget = true;
+  let shoes = ['none', 'sneaker', 'pumps'].includes(store.settings.fitShoes) ? store.settings.fitShoes : 'none';
+  let viewName = 'diag';
   let ctl = null;
   let disposed = false;
 
@@ -25,7 +27,7 @@ export function render(root, { id }) {
     const s = res.sizes.find((x) => x.index === sizeIdx) || res.best;
     return {
       profile: store.profile, kind: check.kind, measures: sizeMeasures(check.chart, s.index), target: res.target,
-      line: check.settings.line, diffs: s.diffs, label: `${s.label}サイズの着用イメージ`, color, showTarget,
+      line: check.settings.line, diffs: s.diffs, label: `${s.label}サイズの着用イメージ`, color, showTarget, shoes,
     };
   }
 
@@ -41,6 +43,7 @@ export function render(root, { id }) {
     if (!stage) return;
     ctl?.dispose?.();
     ctl = null;
+    stage.classList.toggle('is3d', mode === '3d');
     if (mode === '2d') {
       stage.innerHTML = renderFit2D(opts());
       return;
@@ -51,13 +54,29 @@ export function render(root, { id }) {
       await loadThree();
       if (disposed || mode !== '3d') return;
       stage.innerHTML = '<div class="fit-hint">DRAG TO ROTATE ・ PINCH TO ZOOM</div>';
-      ctl = mountFit3D(stage, opts());
+      viewName = 'diag';
+      ctl = mountFit3D(stage, opts(), { onView: (v) => { viewName = v; markView(); } });
       if (!ctl) throw new Error('webgl');
+      markView();
     } catch {
       mode = '2d';
       toast('この端末では3Dを表示できないため、2Dで表示します');
       draw();
     }
+  }
+
+  function markView() {
+    root.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === viewName)));
+  }
+
+  // 人形の体型が何から作られているか
+  function bodyNote() {
+    const B = bodyModel(store.profile);
+    if (B.basis === 'standard') return '体型は標準（マイページで身長などを入れると、あなたの体型になります）';
+    const src = B.basis === 'height-weight' ? `身長${Math.round(B.H)}cm・体重${store.profile.weight}kg` : `身長${Math.round(B.H)}cm`;
+    if (!B.estimated.length) return `体型はマイページの採寸値（${src}）から作っています`;
+    if (B.estimated.length === 5) return `体型は${src}から推定しています`;
+    return `体型は${src}と採寸値から作っています（未入力の部位は推定）`;
   }
 
   function draw() {
@@ -101,11 +120,21 @@ export function render(root, { id }) {
         </div>
       </div>
       ${mode === '3d' ? `
+      <div class="row"><span class="meta">View</span>
+        <div class="seg seg-sm" role="group" aria-label="向き">
+          <button data-view="front" aria-pressed="false">正面</button><button data-view="diag" aria-pressed="false">斜め</button><button data-view="side" aria-pressed="false">横</button><button data-view="back" aria-pressed="false">後ろ</button>
+        </div>
+      </div>
+      <div class="row"><span class="meta">Shoes</span>
+        <div class="seg seg-sm" role="group" aria-label="足もと">
+          <button data-shoes="none" aria-pressed="${shoes === 'none'}">はだし</button><button data-shoes="sneaker" aria-pressed="${shoes === 'sneaker'}">スニーカー</button><button data-shoes="pumps" aria-pressed="${shoes === 'pumps'}">パンプス</button>
+        </div>
+      </div>
       <div class="row"><span class="meta">Color</span>
         <div class="swatches" role="group" aria-label="服の色">${COLORS.map((c) => `<button class="swatch" style="background:${c.hex}" aria-pressed="${c.hex === color}" data-color="${c.hex}" aria-label="${c.name}"></button>`).join('')}</div>
       </div>
       <label class="switch"><input type="checkbox" data-target ${showTarget ? 'checked' : ''}><span>目標のサイズを黄色の線で重ねる</span></label>` : ''}
-      <p class="fit-note">サイズ感：${esc(fitName(res.fitEffective))}${st.length ? `・丈：${st.length < 0 ? '短め' : '長め'}` : ''}。${store.profile.height ? '' : 'マイページで身長などを入れると、体型が反映されます。'}着用イメージは目安です。素材やシワは再現しません。</p>
+      <p class="fit-note">サイズ感：${esc(fitName(res.fitEffective))}${st.length ? `・丈：${st.length < 0 ? '短め' : '長め'}` : ''}。${esc(bodyNote())}。着用イメージは目安です。${mode === '3d' ? '布の落ち方やシワは寸法からの計算で、実際の素材とは異なります。' : '素材やシワは再現しません。'}</p>
     </div>`;
     mountStage();
   }
@@ -143,6 +172,21 @@ export function render(root, { id }) {
       draw();
       toast(msg);
       saveCheck(check);
+      return;
+    }
+    const v = e.target.closest('[data-view]');
+    if (v) {
+      viewName = v.dataset.view;
+      markView();
+      ctl?.view(viewName);
+      return;
+    }
+    const sh = e.target.closest('[data-shoes]');
+    if (sh) {
+      shoes = sh.dataset.shoes;
+      root.querySelectorAll('[data-shoes]').forEach((b) => b.setAttribute('aria-pressed', String(b === sh)));
+      saveSettings({ fitShoes: shoes });
+      ctl?.update(opts());
       return;
     }
     const c = e.target.closest('[data-color]');

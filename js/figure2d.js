@@ -6,15 +6,23 @@ const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const val = (v, d) => (isNum(v) ? v : d);
 
 // ---- からだのモデル -------------------------------------------------------------
+// 体重から体の太さを推定するときの基準（日本の成人の平均に近い BMI）
+const BMI_REF = { women: 20.6, men: 22.4, none: 21.5 };
+
 export function bodyModel(profile = {}) {
   const gender = profile.gender || 'none';
   const pick = (w, m, n) => (gender === 'women' ? w : gender === 'men' ? m : n);
   const H = val(profile.height, pick(158, 172, 165));
-  const bust = val(profile.bust, H * 0.53);
-  const waist = val(profile.waist, H * pick(0.41, 0.45, 0.43));
-  const hip = val(profile.hip, H * pick(0.57, 0.54, 0.555));
-  const shoulder = val(profile.shoulder, H * pick(0.245, 0.26, 0.252));
+  // 採寸していない部位は、身長（と体重があれば BMI）から推定する。
+  // 周囲の長さは体重/身長のおよそ平方根に比例し、ウエストはほかより体重の影響が大きい
+  const bmi = isNum(profile.weight) ? profile.weight / (H / 100) ** 2 : null;
+  const g = bmi ? Math.max(0.7, Math.min(1.6, bmi / BMI_REF[gender])) : 1;
+  const bust = val(profile.bust, H * 0.53 * g ** 0.5);
+  const waist = val(profile.waist, H * pick(0.41, 0.45, 0.43) * g ** 0.85);
+  const hip = val(profile.hip, H * pick(0.57, 0.54, 0.555) * g ** 0.5);
+  const shoulder = val(profile.shoulder, H * pick(0.245, 0.26, 0.252) * g ** 0.12);
   const inseam = val(profile.inseam, H * 0.45);
+  const estimated = ['shoulder', 'bust', 'waist', 'hip', 'inseam'].filter((k) => !isNum(profile[k]));
   const y = {
     top: H, chin: H * 0.872, neck: H * 0.855, shoulder: H * 0.818, bust: H * 0.725, waist: H * 0.61,
     hip: H * 0.51, crotch: Math.min(inseam + 1.5, H * 0.49), knee: H * 0.285, ankle: H * 0.045,
@@ -29,7 +37,8 @@ export function bodyModel(profile = {}) {
     wrist: [half.shoulder + 2.5, H * 0.475],
     upper: H * 0.026, fore: H * 0.021, wristW: H * 0.014,
   };
-  return { H, gender, bust, waist, hip, shoulder, inseam, y, half, legC, arm, given: { height: isNum(profile.height) } };
+  const basis = isNum(profile.height) ? (bmi ? 'height-weight' : 'height') : 'standard';
+  return { H, gender, bust, waist, hip, shoulder, inseam, y, half, legC, arm, estimated, basis, given: { height: isNum(profile.height), weight: !!bmi } };
 }
 
 // 体の横幅をその高さで補う（ズボンのウエストの位置など）

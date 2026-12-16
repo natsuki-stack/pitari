@@ -2,6 +2,7 @@
 import {
   PARTS, GROUPS, KINDS, groupOf, FIT_STEP, LENGTH_ADJ, LINES, RATING_WEIGHT, phrase, fitName,
 } from './parts.js';
+import { bodyModel } from './figure2d.js';
 
 const SHORT_SLEEVE = 35; // これより短い袖は半袖とみなす
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -253,7 +254,21 @@ export function judge({ chart, kind, refs = [], profile = {}, settings = {} }) {
     refFit = Math.round(s / w);
   }
   const fitEffective = st.fit ?? refFit;
-  const target = computeTarget({ refs: usedRefs, kind, profile, settings: st });
+  // 基準の服がなく、身長だけ（または身長と体重）が分かっているときは、採寸していない部位を推定で補う（目安になる）
+  let prof = profile || {};
+  let estimatedBody = false;
+  if (basis === 'body' && isNum(prof.height)) {
+    const B = bodyModel(prof);
+    const fill = {};
+    for (const k of ['shoulder', 'bust', 'waist', 'hip', 'inseam']) {
+      if (!isNum(prof[k])) {
+        fill[k] = Math.round(B[k] * 10) / 10;
+        estimatedBody = true;
+      }
+    }
+    prof = { ...prof, ...fill };
+  }
+  const target = computeTarget({ refs: usedRefs, kind, profile: prof, settings: st });
 
   const notes = [];
   // 半袖と長袖が混ざっていたら、袖は比べない
@@ -271,6 +286,7 @@ export function judge({ chart, kind, refs = [], profile = {}, settings = {} }) {
 
   if (basis === 'approx' && pick.nearKind) notes.push({ type: 'info', text: `同じ種類の基準の服がないため、近い種類（${KINDS[pick.nearKind].name}）と比べています。` });
   if (basis === 'body') notes.push({ type: 'info', text: 'まだ基準の服がないため、からだのサイズから計算した目安です。' });
+  if (estimatedBody) notes.push({ type: 'info', text: `からだのサイズの一部を、身長${isNum(profile.weight) ? '・体重' : ''}から推定しています。マイページで採寸値を入れると正確になります。` });
 
   const scored = scoreSizes(chart, kind, target, { skipSleeve });
   const ranked = scored.filter((s) => s.score != null).sort((a, b) => b.score - a.score || a.index - b.index);
@@ -301,7 +317,8 @@ export function judge({ chart, kind, refs = [], profile = {}, settings = {} }) {
     fitLabel: fitName(fitEffective),
     refFit,
     notes,
-    lowConfidence: best.coverage < 0.5,
+    lowConfidence: best.coverage < 0.5 || estimatedBody,
+    estimatedBody,
     settings: st,
   };
 }

@@ -6,7 +6,7 @@ import { EMBEDDED, refresh } from '../nav.js';
 
 const FIELDS = [
   { key: 'height', name: '身長', unit: 'cm', min: 120, max: 220 },
-  { key: 'weight', name: '体重', unit: 'kg', min: 25, max: 200, hint: '記録用（判定には使いません）' },
+  { key: 'weight', name: '体重', unit: 'kg', min: 25, max: 200, hint: '着用イメージの体型の推定に使います（判定には使いません）' },
   { key: 'shoulder', name: '肩幅', unit: 'cm', min: 28, max: 65 },
   { key: 'bust', name: 'バスト・胸囲', unit: 'cm', min: 60, max: 160 },
   { key: 'waist', name: 'ウエスト', unit: 'cm', min: 45, max: 150 },

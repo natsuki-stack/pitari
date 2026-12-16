@@ -437,6 +437,10 @@ body.theme-night { background: var(--night); color: var(--night-ink); }
 .fit-stage svg, .fit-stage canvas { width: 100%; height: 100%; }
 .fit-stage .loading { position: absolute; inset: 0; display: grid; place-items: center; font: 500 12px var(--f-mono); letter-spacing: .08em; color: rgba(236, 231, 223, .6); }
 .fit-hint { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 500 10px var(--f-mono); letter-spacing: .1em; color: rgba(236, 231, 223, .55); pointer-events: none; }
+/* 3D は撮影スタジオの白いホリゾント（写真を暗い紙に置いたように見せる） */
+.fit-stage.is3d { background: radial-gradient(120% 85% at 50% 32%, #F6F3EE 0%, #E8E3DA 52%, #D3CCC1 100%); }
+.fit-stage.is3d .fit-hint, .fit-stage.is3d .loading { color: rgba(20, 20, 20, .45); }
+.seg-sm button { min-width: 0; padding: 0 12px; font: 600 13px/1 var(--f-jp); letter-spacing: 0; }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 12px; color: rgba(236, 231, 223, .75); margin-top: 6px; }
 .legend i { display: inline-block; width: 18px; vertical-align: 4px; margin-right: 6px; border-top: 1.5px solid var(--night-ink); }
 .legend i.dash { border-top-style: dashed; }
