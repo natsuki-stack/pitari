@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PITARI</title>
+  <meta name="claude:search" content="手持ちのちょうどいい服の実寸を物差しにして、通販のサイズ表から一番近いサイズを選ぶスマホ向けアプリ。サイズ表を貼るだけで、部位ごとの差、着たいサイズ感やI・A・Yラインに合うサイズ、2D・3Dの着用イメージ、共有用のポスターを出す。生成りの紙と黒、赤い差し色の、ファッション誌のような見た目。">
+  <meta name="description" content="手持ちの似合う服を物差しに、通販のサイズを選ぶアプリ。サイズ表を貼るだけで一番近いサイズがわかります。">
+  <meta name="theme-color" content="#F1EEE8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PITARI">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plexmono-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <button type="button" class="skip" id="skip">本文へ移動</button>
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="tabbar" id="tabbar" aria-label="メニュー">
+    <a href="#home" data-tab="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg><span>ホーム</span></a>
+    <a href="#wardrobe" data-tab="wardrobe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7.2A2 2 0 1 1 12 9.2v1.3m0 0 8 5.3c.8.5.4 1.7-.5 1.7h-15c-.9 0-1.3-1.2-.5-1.7z"/></svg><span>基準の服</span></a>
+    <a href="#check" data-tab="check" class="tab-main"><span class="tab-dot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>サイズを判定する</span></a>
+    <a href="#history" data-tab="history"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></svg><span>履歴</span></a>
+    <a href="#me" data-tab="me"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5"/></svg><span>マイページ</span></a>
+  </nav>
+
+  <div id="sheet-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="file-photo" accept="image/*" hidden>
+  <input type="file" id="file-backup" accept="application/json,.json" hidden>
+  <div class="grain" aria-hidden="true"></div>
+
+  <noscript><p style="padding:24px">PITARI を使うには JavaScript を有効にしてください。</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

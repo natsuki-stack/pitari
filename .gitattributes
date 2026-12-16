@@ -1,0 +1,3 @@
+# Windows のバッチファイルは CRLF のまま保つ
+*.bat text eol=crlf
+* text=auto

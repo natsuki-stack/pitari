@@ -1,0 +1,8 @@
+node_modules/
+_site/
+*.log
+.DS_Store
+Thumbs.db
+
+# アプリから書き出したバックアップ（個人のデータを含むため保存しない）
+pitari-backup-*.json

@@ -1,0 +1,14 @@
+{
+  "name": "pitari",
+  "private": true,
+  "type": "module",
+  "description": "手持ちの似合う服を物差しに、通販のサイズを選ぶアプリ",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=18"
+  }
+}
