@@ -71,6 +71,18 @@ export function pickReferences(refs, kind, ids) {
   return { refs: [], basis: 'body' };
 }
 
+// 判定の記録で選んだ基準の服のうち、この種類の服と比べるもの（同じ種類 → 近い種類の順）。比べられる服がなければ null
+export function comparableRefIds(refs, kind, ids) {
+  const sel = (refs || []).filter((r) => (ids || []).includes(r.id));
+  const same = sel.filter((r) => r.kind === kind);
+  if (same.length) return same.map((r) => r.id);
+  for (const k of KINDS[kind]?.near || []) {
+    const near = sel.filter((r) => r.kind === k);
+    if (near.length) return near.map((r) => r.id);
+  }
+  return null;
+}
+
 export function candidatesFor(refs, kind) {
   const g = groupOf(kind);
   return (refs || []).filter((r) => groupOf(r.kind) === g)

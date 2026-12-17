@@ -5,6 +5,7 @@
 import { store, getCheck, getRef, saveCheck, saveSettings } from '../store.js';
 import { KINDS, LINES, LINE_KEYS, COLORS, TUCKABLE, groupOf, partsOf, fitName, phrase } from '../parts.js';
 import { judge, sizeMeasures, linePreset } from '../match.js';
+import { viewSettings } from '../listview.js';
 import { renderFit2D, bodyModel, autoPartner } from '../figure2d.js';
 import { esc, icon, toast } from './components.js';
 
@@ -40,7 +41,7 @@ export function render(root, { id, wear = false }) {
   let disposed = false;
   let pOpts = [];
 
-  const compute = () => judge({ chart: check.chart, kind: check.kind, refs: store.refs, profile: store.profile, settings: check.settings });
+  const compute = () => judge({ chart: check.chart, kind: check.kind, refs: store.refs, profile: store.profile, settings: viewSettings(check) });
   const shownSize = () => res.sizes.find((x) => x.index === sizeIdx) || res.best;
   const lineNow = () => (check ? check.settings.line || null : null);
 

@@ -615,3 +615,11 @@ body.theme-night { background: var(--night); color: var(--night-ink); }
 .cat-meta small { font: 500 11px var(--f-mono); color: var(--ink-2); }
 .cat-state { grid-column: 1 / -1; font-size: 12px; font-weight: 700; color: var(--red-ink); }
 #cat-prog { margin-top: 14px; }
+/* 一覧で比べる基準の服 */
+.hist-tools .hist-ref { margin-top: 0; }
+.hist-ref .basis-text small { margin-left: 2px; }
+.hist-tools .note { margin: 0; }
+.hist-none { padding: 18px 0; border-top: 1.5px solid var(--ink); }
+.ix.ref-pick { grid-template-columns: 28px 40px minmax(0, 1fr); cursor: pointer; }
+.ix.ref-pick input { width: 20px; height: 20px; accent-color: #141414; }
+.ix.ref-pick .fabric { width: 40px; height: 40px; border-radius: 50%; }

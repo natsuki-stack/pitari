@@ -3,6 +3,7 @@ import { store, loadAll } from './store.js';
 import { hydrate } from './ui/components.js';
 import { closeSheet } from './ui/sheet.js';
 import { EMBEDDED } from './nav.js';
+import { keepListContext } from './listview.js';
 import * as home from './ui/home.js';
 import * as onboarding from './ui/onboarding.js';
 import * as wardrobe from './ui/wardrobe.js';
@@ -47,6 +48,7 @@ async function route() {
   let { page, id } = parseHash();
   const firstRun = !store.settings.onboarded && !store.refs.length && !store.checks.length;
   if (firstRun && page === 'home') page = 'onboarding';
+  keepListContext(page, id); // 一覧から開いた判定の結果・着用イメージにいる間だけ、一覧で選んだ服と比べる
 
   closeSheet();
   try { cleanup?.(); } catch { /* 前の画面の片付けに失敗しても続ける */ }

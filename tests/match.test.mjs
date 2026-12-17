@@ -151,3 +151,18 @@ test('買ったサイズから基準の服の実寸を作る', () => {
   const all = sizeMeasures(shirtChart, 1);
   assert.equal(all.yuki, 83);
 });
+
+test('判定の記録で選んだ基準の服：同じ種類 → 近い種類の順に選び、比べられない種類は null', async () => {
+  const { comparableRefIds } = await import('../js/match.js');
+  const refs = [
+    { id: 'j', kind: 'jacket' }, { id: 'k', kind: 'knit' }, { id: 'k2', kind: 'knit' }, { id: 'p', kind: 'pants' },
+  ];
+  assert.deepEqual(comparableRefIds(refs, 'jacket', ['j', 'k']), ['j'], '同じ種類があればそれだけ');
+  assert.deepEqual(comparableRefIds(refs, 'knit', ['j', 'k', 'k2']), ['k', 'k2'], '同じ種類が複数なら全部');
+  assert.deepEqual(comparableRefIds(refs, 'coat', ['j', 'k']), ['j'], 'コート → 近い種類のジャケット');
+  assert.deepEqual(comparableRefIds(refs, 'shirt', ['j', 'k']), ['k'], 'シャツ → 近い種類の順（Tシャツ・ニット・ジャケット）でニット');
+  assert.equal(comparableRefIds(refs, 'pants', ['j', 'k']), null, 'パンツはトップスと比べない');
+  assert.equal(comparableRefIds(refs, 'hoodie', ['j']), null, 'パーカーとジャケットは近い種類ではない');
+  assert.deepEqual(comparableRefIds(refs, 'pants', ['p', 'gone']), ['p'], '消えた服の id は無視');
+  assert.equal(comparableRefIds(refs, 'knit', []), null);
+});

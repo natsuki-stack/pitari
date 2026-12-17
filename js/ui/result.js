@@ -4,7 +4,8 @@ import { PARTS, KINDS, FITS, LENGTHS, LINES, LINE_KEYS, groupOf, fmt, fmtDiff, f
 import { judge, linePreset, candidatesFor, referenceFromChart } from '../match.js';
 import { esc, icon, crops, no, ymd, ruler, fitIcon, lineIcon, toast, fabricAttrs, luminance, defaultColor, countUp, safeUrl, hydrate, photoOf, photoImg, yen } from './components.js';
 import { processPhoto } from '../image.js';
-import { openSheet, confirmSheet } from './sheet.js';
+import { openSheet, confirmSheet, linkAuto } from './sheet.js';
+import { viewSettings, listContextIds, dropListContext } from '../listview.js';
 import { go } from '../nav.js';
 import { newId } from '../db.js';
 
@@ -68,9 +69,11 @@ export function render(root, { id }) {
     });
   }
 
-  const compute = () => judge({ chart: check.chart, kind: check.kind, refs: store.refs, profile: store.profile, settings: check.settings });
+  // 判定の記録で選んだ服と比べる一覧から開いたときは、その服と比べる（この判定の設定は変えない）
+  const compute = () => judge({ chart: check.chart, kind: check.kind, refs: store.refs, profile: store.profile, settings: viewSettings(check) });
 
   async function persist(res) {
+    if (listContextIds(check)) return; // 一覧で選んだ服と比べた結果は、この判定の結果として残さない
     const snap = res.ok ? { best: res.best.label, score: res.best.score, verdict: res.verdict.name } : null;
     if (JSON.stringify(snap) !== JSON.stringify(check.result)) {
       check.result = snap;
@@ -153,7 +156,7 @@ export function render(root, { id }) {
 
     <div class="basis">
       ${res.usedRefs.length ? `<span class="thumbs">${res.usedRefs.slice(0, 3).map((r) => `<span class="fabric" ${fabricAttrs({ kind: r.kind, color: r.color, ref: r.photo ? r.id : null, size: 120 })}></span>`).join('')}</span>` : ''}
-      <span class="basis-text">${res.basis === 'body' ? 'からだのサイズから計算' : `比べた服：${esc(refNames.slice(0, 2).join('、'))}${refNames.length > 2 ? ` ほか${refNames.length - 2}着` : ''}`}</span>
+      <span class="basis-text">${res.basis === 'body' ? 'からだのサイズから計算' : `比べた服：${esc(refNames.slice(0, 2).join('、'))}${refNames.length > 2 ? ` ほか${refNames.length - 2}着` : ''}`}${listContextIds(check) ? '<small class="dim">（判定の記録で選んだ服）</small>' : ''}</span>
       <button class="btn-text" data-act="refs">変える</button>
     </div>
     ${res.notes.map((n) => `<div class="note ${n.type === 'warn' ? 'warn' : ''}">${esc(n.text)}</div>`).join('')}
@@ -218,13 +221,13 @@ export function render(root, { id }) {
   // ---- 基準の服を選ぶ ----
   function openRefs() {
     const cands = candidatesFor(store.refs, check.kind);
-    const ids = new Set(check.settings.refIds || []);
+    const ids = new Set(viewSettings(check).refIds || []);
     const auto = !ids.size;
     openSheet({
       title: '比べる基準の服',
       body: `
         <label class="switch" style="margin-bottom:8px"><input type="checkbox" data-auto ${auto ? 'checked' : ''}><span>自動で選ぶ（同じ種類を優先）</span></label>
-        <div class="index" data-list ${auto ? 'aria-disabled="true" style="opacity:.45;pointer-events:none"' : ''}>
+        <div class="index" data-list>
           ${cands.length ? cands.map((r) => `<label class="ix" style="grid-template-columns:28px minmax(0,1fr) auto">
             <input type="checkbox" value="${esc(r.id)}" ${ids.has(r.id) ? 'checked' : ''} style="width:20px;height:20px;accent-color:#141414">
             <span class="ix-main"><b>${esc(r.name || KINDS[r.kind].name)}</b><small>${esc(KINDS[r.kind].name)} ・ ${esc(fitName(r.fit))} ・ ${esc(RATINGS.find((x) => x.key === r.rating)?.name || '')}</small></span>
@@ -234,14 +237,11 @@ export function render(root, { id }) {
         <div class="btn-col" style="margin-top:18px"><button class="btn btn-ink" data-ok>この服と比べる<span class="arr">→</span></button><a class="btn btn-outline" href="#ref-new">基準の服を登録する<span class="arr">→</span></a></div>`,
       onMount: (el, close) => {
         const autoBox = el.querySelector('[data-auto]');
-        const list = el.querySelector('[data-list]');
-        autoBox.addEventListener('change', () => {
-          list.style.opacity = autoBox.checked ? '.45' : '';
-          list.style.pointerEvents = autoBox.checked ? 'none' : '';
-        });
+        linkAuto(el);
         el.querySelector('[data-ok]').addEventListener('click', () => {
           const chosen = [...el.querySelectorAll('input[type=checkbox][value]:checked')].map((i) => i.value);
           close();
+          dropListContext(); // この判定で選び直したら、一覧で選んだ服ではなく、この判定の設定で比べる
           update({ refIds: autoBox.checked || !chosen.length ? null : chosen });
         });
       },

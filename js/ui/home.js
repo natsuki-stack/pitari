@@ -6,10 +6,12 @@ import { trySample } from '../actions.js';
 import { judge } from '../match.js';
 
 // 一覧でも「今の基準の服」で判定し直して見せる（基準の服やからだのサイズを変えても古い結果が残らない）
-export function liveResult(c) {
+// settings：判定の記録で比べる服を選んでいるときは、その服で比べる設定
+export function liveResult(c, settings = c.settings || {}) {
   try {
-    const r = judge({ chart: c.chart, kind: c.kind, refs: store.refs, profile: store.profile, settings: c.settings || {} });
-    return r.ok ? { best: r.best.label, score: r.best.score } : null;
+    const r = judge({ chart: c.chart, kind: c.kind, refs: store.refs, profile: store.profile, settings });
+    // approx：近い種類の服やからだのサイズと比べた「目安」
+    return r.ok ? { best: r.best.label, score: r.best.score, approx: r.basis !== 'reference' || !!r.lowConfidence } : null;
   } catch {
     return c.result || null;
   }
@@ -26,7 +28,7 @@ export function checkRow(c, { res = liveResult(c), rank = null } = {}) {
   return `<a class="ix${ph ? ' has-ph' : ''}" href="#result-${esc(c.id)}">
     <span class="ix-no">${rank ? `<b class="ix-rank" aria-label="${rank}位">${String(rank).padStart(2, '0')}</b>` : no(c.no)}</span>
     ${ph ? `<span class="ix-ph">${ph}</span>` : ''}
-    <span class="ix-main"><b>${esc(c.title || kind?.name || '')}</b><small>${sub ? `${sub} ・ ` : ''}${md(c.createdAt)}${bought}</small></span>
+    <span class="ix-main"><b>${esc(c.title || kind?.name || '')}</b><small>${sub ? `${sub} ・ ` : ''}${md(c.createdAt)}${bought}${res?.approx ? ' ・ 目安' : ''}</small></span>
     <span class="ix-size" aria-label="おすすめ ${esc(best)}">${esc(best)}</span>
     <span class="ix-score" aria-label="${esc(score)}点">${esc(score)}</span>
   </a>`;

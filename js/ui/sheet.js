@@ -57,6 +57,20 @@ export function openSheet({ title = '', body = '', onMount, onClose, label }) {
   return closeSheet;
 }
 
+// 「おまかせ」と服のチェックを連動させる（服を選ぶとおまかせが外れ、おまかせにすると服の選択が外れる）
+export function linkAuto(el) {
+  const auto = el.querySelector('[data-auto]');
+  const boxes = [...el.querySelectorAll('input[type=checkbox][value]')];
+  if (!auto) return;
+  auto.addEventListener('change', () => {
+    if (auto.checked) boxes.forEach((b) => { b.checked = false; });
+  });
+  boxes.forEach((b) => b.addEventListener('change', () => {
+    if (b.checked) auto.checked = false;
+    else if (!boxes.some((x) => x.checked)) auto.checked = true;
+  }));
+}
+
 export function confirmSheet({ title, text, ok = 'OK', danger = false }) {
   return new Promise((resolve) => {
     let answered = false;
