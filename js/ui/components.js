@@ -4,6 +4,35 @@ import { store } from '../store.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+// 商品の写真：自分でつけた写真（端末の中）か、取り込んだ商品の画像（ブランドのサイトの画像を表示するだけ）
+// colorIdx：色ごとの画像があれば、その色の画像
+export function photoOf(c, colorIdx = 0) {
+  if (!c) return null;
+  if (typeof c.photo === 'string' && c.photo.startsWith('data:image/')) return { src: c.photo, own: true };
+  const col = Array.isArray(c.colors) ? c.colors[colorIdx] || c.colors[0] : null;
+  const url = col?.image || c.image;
+  return /^https:\/\//i.test(url || '') ? { src: url, own: false } : null;
+}
+// 取り込んだ画像は、表示する大きさに合わせて小さく取り寄せる（Shopify の画像は ?width= で縮められる）
+export function sizedPhoto(src, width) {
+  if (!/^https:\/\/cdn\.shopify\.com\//i.test(src || '')) return src;
+  try {
+    const u = new URL(src);
+    u.searchParams.set('width', String(width));
+    return u.href;
+  } catch {
+    return src;
+  }
+}
+// 一覧や結果に出す写真（<img>）。取り込んだ画像はリンク元を伝えない設定で読む
+export function photoImg(c, { width = 240, cls = '', alt = '', colorIdx = 0 } = {}) {
+  const ph = photoOf(c, colorIdx);
+  if (!ph) return '';
+  const src = ph.own ? ph.src : sizedPhoto(ph.src, width);
+  return `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${ph.own ? '' : ' referrerpolicy="no-referrer"'}>`;
+}
+// 値段（円）
+export const yen = (n) => (Number.isFinite(n) ? `¥${Math.round(n).toLocaleString('ja-JP')}` : '');
 
 // ---- アイコン（24×24、線の太さ1.5、角は四角） ----
 const PATHS = {

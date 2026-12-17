@@ -189,7 +189,7 @@ export function render(root) {
       if (!chart.sizes.length || !filled) { toast('数字が1つも入っていません'); return; }
       chart.sizes = chart.sizes.map((s, i) => normSize(s || `サイズ${i + 1}`));
       const c = await createCheck({
-        kind, title: d.title || '', url: d.url || '', rawText: d.text || '', chart, editingId: d.editing || null,
+        kind, title: d.title || '', url: d.url || '', brand: d.brand || '', rawText: d.text || '', chart, editingId: d.editing || null,
       });
       setDraft(null);
       go(`#result-${c.id}`);

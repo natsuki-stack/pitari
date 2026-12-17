@@ -1,12 +1,12 @@
 // ホーム（表紙）：写真とロゴと操作だけ。キャッチコピーは置かない
 import { store } from '../store.js';
 import { KINDS, groupOf } from '../parts.js';
-import { esc, crops, no, ymd, md, icon } from './components.js';
+import { esc, crops, no, ymd, md, icon, photoImg } from './components.js';
 import { trySample } from '../actions.js';
 import { judge } from '../match.js';
 
 // 一覧でも「今の基準の服」で判定し直して見せる（基準の服やからだのサイズを変えても古い結果が残らない）
-function liveResult(c) {
+export function liveResult(c) {
   try {
     const r = judge({ chart: c.chart, kind: c.kind, refs: store.refs, profile: store.profile, settings: c.settings || {} });
     return r.ok ? { best: r.best.label, score: r.best.score } : null;
@@ -15,15 +15,18 @@ function liveResult(c) {
   }
 }
 
-export function checkRow(c) {
+// 一覧の1行。res：判定し直した結果（なければここで計算）、rank：評価順の順位
+export function checkRow(c, { res = liveResult(c), rank = null } = {}) {
   const kind = KINDS[c.kind];
-  const res = liveResult(c);
   const best = res?.best || '–';
   const score = res?.score ?? '–';
   const bought = c.purchased ? ` ・ 購入 ${esc(c.purchased.size)}` : '';
-  return `<a class="ix" href="#result-${esc(c.id)}">
-    <span class="ix-no">${no(c.no)}</span>
-    <span class="ix-main"><b>${esc(c.title || kind?.name || '')}</b><small>${c.title ? `${esc(kind?.name || '')} ・ ` : ''}${md(c.createdAt)}${bought}</small></span>
+  const ph = photoImg(c, { width: 160, cls: 'ix-img' });
+  const sub = [c.brand, c.title ? kind?.name : null].filter(Boolean).map(esc).join(' ・ ');
+  return `<a class="ix${ph ? ' has-ph' : ''}" href="#result-${esc(c.id)}">
+    <span class="ix-no">${rank ? `<b class="ix-rank" aria-label="${rank}位">${String(rank).padStart(2, '0')}</b>` : no(c.no)}</span>
+    ${ph ? `<span class="ix-ph">${ph}</span>` : ''}
+    <span class="ix-main"><b>${esc(c.title || kind?.name || '')}</b><small>${sub ? `${sub} ・ ` : ''}${md(c.createdAt)}${bought}</small></span>
     <span class="ix-size" aria-label="おすすめ ${esc(best)}">${esc(best)}</span>
     <span class="ix-score" aria-label="${esc(score)}点">${esc(score)}</span>
   </a>`;

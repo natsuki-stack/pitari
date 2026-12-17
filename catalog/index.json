@@ -1,0 +1,22 @@
+{
+ "app": "pitari-catalog-index",
+ "version": 1,
+ "catalogs": [
+  {
+   "id": "jieda",
+   "brand": "JIEDA",
+   "scope": "シャツ・ジャケット",
+   "count": 13,
+   "colors": 22,
+   "collectedAt": "2026-12-18"
+  },
+  {
+   "id": "amomento",
+   "brand": "amomento",
+   "scope": "メンズの服",
+   "count": 52,
+   "colors": 97,
+   "collectedAt": "2026-12-18"
+  }
+ ]
+}

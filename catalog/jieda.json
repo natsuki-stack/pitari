@@ -1,0 +1,364 @@
+{
+ "app": "pitari-catalog",
+ "version": 1,
+ "id": "jieda",
+ "brand": "JIEDA",
+ "scope": "シャツ・ジャケット",
+ "source": "https://jieda.jp/collections/shirts ・ https://jieda.jp/collections/downjackets",
+ "collectedAt": "2026-12-18",
+ "note": "公式オンラインストアの商品説明にある平置きの寸法（SIZE 1 (着丈…cm …)）。在庫のあるサイズだけ。",
+ "items": [
+  {
+   "key": "hoodie-shirt",
+   "title": "HOODIE SHIRT",
+   "kind": "shirt",
+   "url": "https://jieda.jp/products/hoodie-shirt-1",
+   "price": 30800,
+   "colors": [
+    {
+     "name": "BROWN",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 30800,
+     "url": "https://jieda.jp/products/hoodie-shirt-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_7ac5340d-6fe4-478a-adce-edbfa7feb88f.jpg?v=1788411209"
+    },
+    {
+     "name": "DARK GREEN",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 30800,
+     "url": "https://jieda.jp/products/hoodie-shirt",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_73e197aa-696d-4bf3-8df7-5abc0c9c2cb9.jpg?v=1788410619"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n1\t77\t57\t61\t59.5\n2\t80\t59\t63\t60.5\n3\t82\t62\t65\t61.5"
+  },
+  {
+   "key": "engineered-shirt",
+   "title": "ENGINEERED SHIRT",
+   "kind": "shirt",
+   "url": "https://jieda.jp/products/engineered-shirt-1",
+   "price": 28600,
+   "colors": [
+    {
+     "name": "STRIPE",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 28600,
+     "url": "https://jieda.jp/products/engineered-shirt-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A9407.jpg?v=1785748569"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\n1\t62\t60\t85\n2\t64\t62\t88"
+  },
+  {
+   "key": "lambskin-collar-bomber-jacket",
+   "title": "YANGI × JIEDA Lambskin Collar Bomber Jacket",
+   "kind": "jacket",
+   "url": "https://jieda.jp/products/lambskin-collar-bomber-jacket-1",
+   "price": 69300,
+   "colors": [
+    {
+     "name": "Gradient Green / Jet Black",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 69300,
+     "url": "https://jieda.jp/products/lambskin-collar-bomber-jacket-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/38268D62-C7D0-4FDC-909E-D07F91A4D343.jpg?v=1791440463"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\nS\t58\t60\t85\nM\t60\t62\t87\nL\t62\t64\t89"
+  },
+  {
+   "key": "3d-engineered-over-coat",
+   "title": "3D ENGINEERED OVER COAT",
+   "kind": "coat",
+   "url": "https://jieda.jp/products/3d-engineered-over-coat-1",
+   "price": 99000,
+   "colors": [
+    {
+     "name": "NEAR BLACK NAVY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 99000,
+     "url": "https://jieda.jp/products/3d-engineered-over-coat-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A9401.jpg?v=1790840262"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 99000,
+     "url": "https://jieda.jp/products/3d-engineered-over-coat",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A9399.jpg?v=1790840023"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\n1\t111\t64\t85\n2\t113\t66\t88"
+  },
+  {
+   "key": "engineered-rigid-denim-jacket",
+   "title": "ENGINEERED RIGID DENIM JACKET",
+   "kind": "jacket",
+   "url": "https://jieda.jp/products/engineered-rigid-denim-jacket-1",
+   "price": 44000,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "3"
+     ],
+     "price": 44000,
+     "url": "https://jieda.jp/products/engineered-rigid-denim-jacket-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/IMG_0052_e11d00c2-9756-4056-a942-8107314445fd.jpg?v=1790066659"
+    },
+    {
+     "name": "INDIGO",
+     "sizes": [
+      "1",
+      "3"
+     ],
+     "price": 44000,
+     "url": "https://jieda.jp/products/engineered-rigid-denim-jacket",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/IMG_0046_2d7e838f-c37b-4cd1-8dbd-92e2b377b78c.jpg?v=1790066617"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\n1\t62\t56\t88\n3\t66\t60\t92"
+  },
+  {
+   "key": "engineered-corduroy-jacket",
+   "title": "ENGINEERED CORDUROY JACKET",
+   "kind": "jacket",
+   "url": "https://jieda.jp/products/engineered-corduroy-jacket-1",
+   "price": 44000,
+   "colors": [
+    {
+     "name": "DARK GRAY",
+     "sizes": [
+      "1"
+     ],
+     "price": 44000,
+     "url": "https://jieda.jp/products/engineered-corduroy-jacket-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/IMG_0061.jpg?v=1790066695"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 44000,
+     "url": "https://jieda.jp/products/engineered-corduroy-jacket",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/IMG_0058_5286c1d4-3a9f-4fa2-ad8b-cdd4f81c99f0.jpg?v=1790066719"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\n1\t60\t56\t85\n2\t62\t58\t87"
+  },
+  {
+   "key": "draping-varsity-jacket",
+   "title": "DRAPING VARSITY JACKET",
+   "kind": "jacket",
+   "url": "https://jieda.jp/products/draping-varsity-jacket-3",
+   "price": 85800,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 85800,
+     "url": "https://jieda.jp/products/draping-varsity-jacket-3",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_d54a0a03-9261-4863-bc2c-c53a7ba3ca4e.jpg?v=1789445225"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 85800,
+     "url": "https://jieda.jp/products/draping-varsity-jacket-2",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_5ec21ae0-0afc-4079-a25d-5f7e4c1e8bbd.jpg?v=1789445151"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n1\t60\t61\t57\t65\n2\t61.5\t62\t59\t66\n3\t62.5\t63\t60\t67"
+  },
+  {
+   "key": "draping-leather-jacket",
+   "title": "DRAPING LEATHER JACKET",
+   "kind": "jacket",
+   "url": "https://jieda.jp/products/draping-leather-jacket-1",
+   "price": 121000,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 121000,
+     "url": "https://jieda.jp/products/draping-leather-jacket-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/JK02-4.jpg?v=1789708569"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n1\t61\t53.5\t51.5\t60\n2\t63.5\t55\t52\t61.5\n3\t65\t57\t54.5\t63"
+  },
+  {
+   "key": "nubuck-draping-leather-jacket",
+   "title": "NUBUCK DRAPING LEATHER JACKET",
+   "kind": "jacket",
+   "url": "https://jieda.jp/products/nubuck-draping-leather-jacket-1",
+   "price": 121000,
+   "colors": [
+    {
+     "name": "BROWN",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 121000,
+     "url": "https://jieda.jp/products/nubuck-draping-leather-jacket-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/JK02-0.jpg?v=1789708495"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n2\t63.5\t55\t52\t61.5\n3\t65\t57\t54.5\t63"
+  },
+  {
+   "key": "leather-collar-short-jacket",
+   "title": "LEATHER COLLAR SHORT JACKET",
+   "kind": "jacket",
+   "url": "https://jieda.jp/products/leather-collar-short-jacket-1",
+   "price": 44000,
+   "colors": [
+    {
+     "name": "BROWN CHECK",
+     "sizes": [
+      "2"
+     ],
+     "price": 44000,
+     "url": "https://jieda.jp/products/leather-collar-short-jacket-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_6b85fdb3-ad3e-463b-81b4-8f9fab5f8afb.jpg?v=1788413951"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\n2\t61\t60\t87"
+  },
+  {
+   "key": "spyder-embroidery-jacket",
+   "title": "SPYDER EMBROIDERY JACKET",
+   "kind": "jacket",
+   "url": "https://jieda.jp/products/spyder-embroidery-jacket-1",
+   "price": 58300,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 58300,
+     "url": "https://jieda.jp/products/spyder-embroidery-jacket-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A8970.jpg?v=1787820627"
+    },
+    {
+     "name": "WINE RED",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 58300,
+     "url": "https://jieda.jp/products/spyder-embroidery-jacket",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A8976.jpg?v=1787820808"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n1\t60\t47\t57\t62\n2\t62\t49\t59\t64"
+  },
+  {
+   "key": "engineered-tailored-jacket",
+   "title": "ENGINEERED TAIROLED JACKET",
+   "kind": "jacket",
+   "url": "https://jieda.jp/products/engineered-tairoled-jacket-4",
+   "price": 41800,
+   "colors": [
+    {
+     "name": "DARK GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 41800,
+     "url": "https://jieda.jp/products/engineered-tairoled-jacket-4",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A9384.jpg?v=1785751524"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 41800,
+     "url": "https://jieda.jp/products/engineered-tairoled-jacket-3",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A9385.jpg?v=1785751208"
+    },
+    {
+     "name": "BLACK STRIPE",
+     "sizes": [
+      "2"
+     ],
+     "price": 46200,
+     "url": "https://jieda.jp/products/engineered-tairoled-jacket",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A7966.jpg?v=1785750358"
+    },
+    {
+     "name": "BROWN CHECK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 46200,
+     "url": "https://jieda.jp/products/engineered-tairoled-jacket-brown-check",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A7973.jpg?v=1785750130"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\n1\t64\t58\t82\n2\t66\t60\t85"
+  },
+  {
+   "key": "jieda-oar-engineered-denim-jacket",
+   "title": "JIEDA×OAR ENGINEERED DENIM JACKET",
+   "kind": "jacket",
+   "url": "https://jieda.jp/products/jieda-oar-enginered-denim-jacket",
+   "price": 55000,
+   "colors": [
+    {
+     "name": "INDIGO",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 55000,
+     "url": "https://jieda.jp/products/jieda-oar-enginered-denim-jacket",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/IMG_5714_4c2deceb-ca6b-446b-b381-4c87840ead3e.jpg?v=1772674416"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\n1\t64.5\t56\t88\n2\t65\t60\t90"
+  }
+ ]
+}

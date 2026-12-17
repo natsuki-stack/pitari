@@ -44,6 +44,9 @@ export function render(root) {
   <div style="margin-top:28px">
     <label class="field"><span class="field-label">商品名（任意）</span>
       <input class="uline" id="title" value="${esc(d.title)}" autocomplete="off" enterkeyhint="next" maxlength="80" placeholder="例：コットンシャツ"></label>
+    <label class="field"><span class="field-label">ブランド（任意）</span>
+      <input class="uline" id="brand" list="brand-list" value="${esc(d.brand || '')}" autocomplete="off" enterkeyhint="next" maxlength="40" placeholder="例：JIEDA"></label>
+    <datalist id="brand-list">${[...new Set(store.checks.map((c) => c.brand).filter(Boolean))].map((b) => `<option value="${esc(b)}">`).join('')}</datalist>
     <label class="field"><span class="field-label">商品ページのURL（任意）</span>
       <input class="uline" id="url" type="url" inputmode="url" value="${esc(d.url)}" autocomplete="off" maxlength="500" placeholder="https://"></label>
   </div>
@@ -71,7 +74,7 @@ export function render(root) {
   const detect = root.querySelector('#detect');
   let timer;
 
-  const save = () => setDraft({ ...d, text: ta.value, title: root.querySelector('#title').value, url: root.querySelector('#url').value });
+  const save = () => setDraft({ ...d, text: ta.value, title: root.querySelector('#title').value, brand: root.querySelector('#brand').value, url: root.querySelector('#url').value });
 
   function updateDetect() {
     if (!ta.value.trim()) {
@@ -98,6 +101,7 @@ export function render(root) {
   });
   root.querySelector('#title').addEventListener('input', save);
   root.querySelector('#url').addEventListener('input', save);
+  root.querySelector('#brand').addEventListener('input', save);
 
   root.addEventListener('click', async (e) => {
     const kindBtn = e.target.closest('[data-kind]');

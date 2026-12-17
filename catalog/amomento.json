@@ -1,0 +1,1517 @@
+{
+ "app": "pitari-catalog",
+ "version": 1,
+ "id": "amomento",
+ "brand": "amomento",
+ "scope": "メンズの服",
+ "source": "https://amomento.jp/collections/men",
+ "collectedAt": "2026-12-18",
+ "note": "公式オンラインストアの商品ページの寸法表（cm）。Chest は平置きの身幅、CB Sleeve Length と肩幅のない 75cm 超の袖は裄丈、Waist・Hip は平置き、股下は総丈−股上で計算。服だけ（靴・バッグ・小物・ベストは除く）、在庫のあるサイズだけ。",
+ "items": [
+  {
+   "key": "padded-shearling-parka",
+   "title": "padded shearling parka",
+   "kind": "coat",
+   "url": "https://amomento.jp/products/padded-shearling-parka-khaki-men-26fw-2",
+   "price": 89100,
+   "colors": [
+    {
+     "name": "khaki",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 89100,
+     "url": "https://amomento.jp/products/padded-shearling-parka-khaki-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM08JPKH_M_1.jpg?v=1791873543"
+    },
+    {
+     "name": "black",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 89100,
+     "url": "https://amomento.jp/products/padded-shearling-parka-black-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM08JPBK_M_1.jpg?v=1791873550"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t92\t59.8\t66\t60.7\nM\t94\t61\t68.5\t62.2\nL\t96\t62.2\t71\t63.7"
+  },
+  {
+   "key": "mens-cashmere-crewneck-cardigan",
+   "title": "men's cashmere crewneck cardigan",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/mens-cashmere-crewneck-cardigan-brown-men-26fw-1",
+   "price": 77000,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "L"
+     ],
+     "price": 77000,
+     "url": "https://amomento.jp/products/mens-cashmere-crewneck-cardigan-brown-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/cca0fe38c734508ed76395ee5f052748.jpg?v=1790566358"
+    },
+    {
+     "name": "navy",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 77000,
+     "url": "https://amomento.jp/products/mens-cashmere-crewneck-cardigan-navy-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/7cf7324f0aa6b1243576db0b2a4e78dc.jpg?v=1790566397"
+    },
+    {
+     "name": "melange grey",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 77000,
+     "url": "https://amomento.jp/products/mens-cashmere-crewneck-cardigan-melange-grey-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/30a4dae233ecf497887351b3e6245f1c.jpg?v=1790566380"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t61\t47\t54\t63\nL\t63\t49\t56\t65"
+  },
+  {
+   "key": "corduroy-straight-pants",
+   "title": "corduroy straight pants",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/corduroy-straight-pants-khaki-men-26fw-2",
+   "price": 36300,
+   "colors": [
+    {
+     "name": "khaki",
+     "sizes": [
+      "L"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/corduroy-straight-pants-khaki-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM05PTKH_M_1.jpg?v=1791873801"
+    },
+    {
+     "name": "blue",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/corduroy-straight-pants-blue-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM05PTBL_M_1.jpg?v=1791873780"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nM\t40\t54.6\t31.7\t77.5\t34.7\t26\nL\t42.5\t57.1\t32.7\t78.5\t35.9\t28.5"
+  },
+  {
+   "key": "mens-single-breasted-long-coat",
+   "title": "men's single breasted long coat",
+   "kind": "coat",
+   "url": "https://amomento.jp/products/mens-single-breasted-long-coat-black-men-26fw-2",
+   "price": 93500,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "L"
+     ],
+     "price": 93500,
+     "url": "https://amomento.jp/products/mens-single-breasted-long-coat-black-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM02CTBK_M_6.jpg?v=1791873226"
+    },
+    {
+     "name": "dark brown",
+     "sizes": [
+      "L"
+     ],
+     "price": 93500,
+     "url": "https://amomento.jp/products/mens-single-breasted-long-coat-dark-brown-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM02CTBR_M_1.jpg?v=1791873211"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nL\t132.2\t53.3\t65.3\t66.9"
+  },
+  {
+   "key": "racoon-v-neck-knit",
+   "title": "racoon v-neck knit",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/racoon-v-neck-knit-mint-men",
+   "price": 39600,
+   "colors": [
+    {
+     "name": "mint",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 39600,
+     "url": "https://amomento.jp/products/racoon-v-neck-knit-mint-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01KNMN_M_1_fef96060-1a4d-40c5-ac0d-841bb90838b0.jpg?v=1787577932"
+    },
+    {
+     "name": "charcoal",
+     "sizes": [
+      "S"
+     ],
+     "price": 39600,
+     "url": "https://amomento.jp/products/racoon-v-neck-knit-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01KNCH_P_1_ccb05051-2cca-45bc-9563-b2afb5f6faae.jpg?v=1787577903"
+    },
+    {
+     "name": "grey",
+     "sizes": [
+      "S",
+      "L"
+     ],
+     "price": 39600,
+     "url": "https://amomento.jp/products/racoon-v-neck-knit-grey-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01KNGY_M_1_2f1f79b9-0def-426a-ae08-3611615140f2.jpg?v=1787577918"
+    },
+    {
+     "name": "beige",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 39600,
+     "url": "https://amomento.jp/products/racoon-v-neck-knit-beige-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01KNBE_M_1_2ac539e3-f1b0-4738-a0ee-08d3a8b439c6.jpg?v=1787577896"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\nS\t64\t55\t71.5\nM\t67.5\t59\t77\nL\t69.5\t63\t79.5"
+  },
+  {
+   "key": "wool-banding-pants",
+   "title": "wool banding pants",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/wool-banding-pants-black-men",
+   "price": 44000,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 44000,
+     "url": "https://amomento.jp/products/wool-banding-pants-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM08PTBK_P_1_b8e145d3-06c6-4257-b8d1-0ec427890620.jpg?v=1787578277"
+    },
+    {
+     "name": "brown",
+     "sizes": [
+      "L"
+     ],
+     "price": 44000,
+     "url": "https://amomento.jp/products/wool-banding-pants-brown-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM08PTBR_M_1_eb2a7307-9f1a-4080-833f-8a228a75be64.jpg?v=1787578267"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nM\t40.3\t54\t34.2\t72.4\t36.2\t26.4\nL\t42.8\t56.5\t35.2\t73.4\t37.4\t28.9"
+  },
+  {
+   "key": "flower-jacquard-knit-top",
+   "title": "flower jacquard knit top",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/flower-jacquard-knit-top-brown-men",
+   "price": 38500,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "L"
+     ],
+     "price": 38500,
+     "url": "https://amomento.jp/products/flower-jacquard-knit-top-brown-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM10KNBR_M_1_38a288e1-bfe1-4719-9b15-4fa4cf4cb142.jpg?v=1787577986"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nL\t69\t55\t58\t66"
+  },
+  {
+   "key": "mens-colored-straight-fit-denim",
+   "title": "men's colored straight fit denim",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/men-s-colored-straight-fit-denim-black-men",
+   "price": 38500,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "price": 38500,
+     "url": "https://amomento.jp/products/men-s-colored-straight-fit-denim-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM03DNBK_M_1_158d8942-d52e-417f-9c20-945cd9da9354.jpg?v=1787578344"
+    },
+    {
+     "name": "blue",
+     "sizes": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "price": 38500,
+     "url": "https://amomento.jp/products/men-s-colored-straight-fit-denim-blue-men-26pf",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM03DNBL_M_1_f73bb007-805c-42e8-bfe2-8193d7dac2e0.jpg?v=1787578360"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nM\t40\t52.7\t32.7\t76.5\t31.7\t22.8\nL\t42.5\t55.2\t33.7\t77.5\t32.9\t25.3\nXL\t45\t57.7\t34.7\t78.5\t34.1\t27.8"
+  },
+  {
+   "key": "mens-raglan-coat",
+   "title": "men's raglan coat",
+   "kind": "coat",
+   "url": "https://amomento.jp/products/mens-raglan-coat-black-men-26fw-2",
+   "price": 97900,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 97900,
+     "url": "https://amomento.jp/products/mens-raglan-coat-black-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01CTBK_M_1.jpg?v=1791873131"
+    },
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 97900,
+     "url": "https://amomento.jp/products/mens-raglan-coat-brown-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01CTBR_M_1.jpg?v=1791873161"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\nM\t96.5\t64.1\t94\nL\t98.5\t66.6\t96.2"
+  },
+  {
+   "key": "shetland-wool-v-neck-knit",
+   "title": "shetland wool v-neck knit",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/shetland-wool-v-neck-knit-navy-men",
+   "price": 37400,
+   "colors": [
+    {
+     "name": "navy",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 37400,
+     "url": "https://amomento.jp/products/shetland-wool-v-neck-knit-navy-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM01KNNY_M_1_6e7670a7-6d4f-4862-99ef-b29837e99981.jpg?v=1787577861"
+    },
+    {
+     "name": "charcoal",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 37400,
+     "url": "https://amomento.jp/products/shetland-wool-v-neck-knit-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM01KNCH_P_1_1097ed59-d5bb-43c8-9e62-319da67d1e10.jpg?v=1787577847"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t63.5\t50\t52.5\t62\nL\t65.5\t52\t56.5\t64"
+  },
+  {
+   "key": "mens-curved-long-pants",
+   "title": "men's curved long pants",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/men-s-curved-long-pants-black-men",
+   "price": 36300,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "XL"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/men-s-curved-long-pants-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM03PTBK_P_1_c7196500-aa61-4a5f-984d-f085e8230e03.jpg?v=1787578181"
+    },
+    {
+     "name": "beige",
+     "sizes": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/men-s-curved-long-pants-beige-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM03PTBG_M_1_39f2ff8a-9019-456b-972a-c2da43d7a644.jpg?v=1787578174"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nM\t40.6\t55.5\t32\t76.6\t38.1\t26\nL\t43.1\t58\t33\t77.6\t39.3\t28.5\nXL\t45.6\t60.5\t34\t78.6\t40.5\t31"
+  },
+  {
+   "key": "tapered-wool-pants",
+   "title": "tapered wool pants",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/tapered-wool-pants-charcoal-men",
+   "price": 49500,
+   "colors": [
+    {
+     "name": "charcoal",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 49500,
+     "url": "https://amomento.jp/products/tapered-wool-pants-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM07PTCH_M_1_51203714-f776-4011-8955-e2b4fefd8a4d.jpg?v=1787578247"
+    },
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 49500,
+     "url": "https://amomento.jp/products/tapered-wool-pants-brown-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM07PTBR_M_1_395ae20f-a2ed-43b3-a4ef-dc042c7ac336.jpg?v=1787578231"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nM\t40.6\t53.2\t34.3\t71.7\t35\t26\nL\t43.1\t55.7\t35.3\t72.7\t36.2\t28.5"
+  },
+  {
+   "key": "cotton-reversible-shearling-jumper",
+   "title": "cotton reversible shearling jumper",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/cotton-reversible-shearling-jumper-black-men-26fw-2",
+   "price": 79200,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 79200,
+     "url": "https://amomento.jp/products/cotton-reversible-shearling-jumper-black-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM01JPBK_M_1.jpg?v=1791873321"
+    },
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 79200,
+     "url": "https://amomento.jp/products/cotton-reversible-shearling-jumper-brown-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM01JPBR_M_1.jpg?v=1791873327"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\nM\t66\t67.3\t92.1\nL\t68\t69.8\t94.3"
+  },
+  {
+   "key": "cotton-banding-pants",
+   "title": "cotton banding pants",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/cotton-banding-pants-black-men-26fw-2",
+   "price": 36300,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/cotton-banding-pants-black-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM09PTBK_M_1.jpg?v=1791873820"
+    },
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/cotton-banding-pants-brown-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM09PTBR_M_1.jpg?v=1791873868"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nM\t40.6\t62.2\t38.1\t66.1\t41.3\t24.8\nL\t43.1\t64.7\t39.1\t67.1\t42.5\t27.3"
+  },
+  {
+   "key": "belted-mid-coat",
+   "title": "belted mid coat",
+   "kind": "coat",
+   "url": "https://amomento.jp/products/belted-mid-coat-khaki-men-26fw-2",
+   "price": 97900,
+   "colors": [
+    {
+     "name": "khaki",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 97900,
+     "url": "https://amomento.jp/products/belted-mid-coat-khaki-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM03CTKH_M_1.jpg?v=1791873227"
+    },
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 97900,
+     "url": "https://amomento.jp/products/belted-mid-coat-black-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM03CTBK_M_1.jpg?v=1791873250"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\nM\t79.4\t61\t94\nL\t81.4\t63.5\t96.2"
+  },
+  {
+   "key": "cashmere-crewneck-knit",
+   "title": "cashmere crewneck knit",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/cashmere-crewneck-knit-melange-grey-men-26fw-1",
+   "price": 61600,
+   "colors": [
+    {
+     "name": "melange grey",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 61600,
+     "url": "https://amomento.jp/products/cashmere-crewneck-knit-melange-grey-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/77d362f241a57b38d6d5a47cdaa74804.jpg?v=1790566432"
+    },
+    {
+     "name": "red",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 61600,
+     "url": "https://amomento.jp/products/cashmere-crewneck-knit-red-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/cca0fe38c734508ed76395ee5f052748_bb2b2af5-16b6-49b4-b402-5584f9362324.jpg?v=1790566448"
+    },
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 61600,
+     "url": "https://amomento.jp/products/cashmere-crewneck-knit-brown-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/fe27a425c64df8a37d465df4010a7a8f.jpg?v=1790566412"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t61\t47\t54\t63\nL\t63\t49\t56\t65"
+  },
+  {
+   "key": "cashmere-easy-crewneck-knit",
+   "title": "cashmere easy crewneck knit",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/cashmere-easy-crewneck-knit-ivory-men-26fw-1",
+   "price": 67100,
+   "colors": [
+    {
+     "name": "ivory",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 67100,
+     "url": "https://amomento.jp/products/cashmere-easy-crewneck-knit-ivory-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/448f52f40ea15208de6c978691bb0f76.jpg?v=1790566515"
+    },
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 67100,
+     "url": "https://amomento.jp/products/cashmere-easy-crewneck-knit-brown-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/03cf45b79819c4a5ba65a9d9031f7a30.jpg?v=1790566478"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t68\t52\t57\t63\nL\t70\t54\t59\t65"
+  },
+  {
+   "key": "mens-mohair-bulky-cardigan",
+   "title": "men's mohair bulky cardigan",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/mens-mohair-bulky-cardigan-brown-men-26fw-2",
+   "price": 66000,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 66000,
+     "url": "https://amomento.jp/products/mens-mohair-bulky-cardigan-brown-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM03CDBR_M_1.jpg?v=1791873718"
+    },
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 66000,
+     "url": "https://amomento.jp/products/mens-mohair-bulky-cardigan-black-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM03CDBK_M_1.jpg?v=1791873740"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t61\t48.5\t59\t60.5\nL\t63\t50.5\t61\t62.5"
+  },
+  {
+   "key": "mens-two-tuck-wide-banding-pants",
+   "title": "men's two tuck wide banding pants",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/men-s-two-tuck-wide-banding-pants-khaki-men",
+   "price": 35200,
+   "colors": [
+    {
+     "name": "khaki",
+     "sizes": [
+      "M"
+     ],
+     "price": 35200,
+     "url": "https://amomento.jp/products/men-s-two-tuck-wide-banding-pants-khaki-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM04PTKH_M_1_9b0d643f-8b1a-43c2-b28a-3f6afcf06e3c.jpg?v=1787578202"
+    },
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "XL"
+     ],
+     "price": 35200,
+     "url": "https://amomento.jp/products/men-s-two-tuck-wide-banding-pants-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM04PTBK_P_1_4ffd97af-cd6e-49c2-ae00-b78eefd43c22.jpg?v=1787578189"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nM\t38.7\t54.6\t35.8\t72.7\t40.1\t31.7\nXL\t43.7\t59.6\t37.8\t74.7\t42.5\t36.7"
+  },
+  {
+   "key": "easy-wool-jumper",
+   "title": "easy wool jumper",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/easy-wool-jumper-brown-men-26fw-2",
+   "price": 47300,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 47300,
+     "url": "https://amomento.jp/products/easy-wool-jumper-brown-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM12JPBR_M_1.jpg?v=1791873607"
+    },
+    {
+     "name": "navy",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 47300,
+     "url": "https://amomento.jp/products/easy-wool-jumper-navy-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM12JPNY_M_1.jpg?v=1791873614"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\nS\t61.6\t54\t85.7\nM\t63.5\t57.2\t90.5\nL\t65.4\t60.4\t95.3"
+  },
+  {
+   "key": "easy-wool-pants",
+   "title": "easy wool pants",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/easy-wool-pants-brown-men-26fw-2",
+   "price": 44000,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 44000,
+     "url": "https://amomento.jp/products/easy-wool-pants-brown-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM11PTBR_M_1.jpg?v=1791873880"
+    },
+    {
+     "name": "navy",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 44000,
+     "url": "https://amomento.jp/products/easy-wool-pants-navy-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM11PTNY_P_1.jpg?v=1791873881"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nS\t35.5\t56.5\t35.5\t66.7\t36.8\t22.8\nM\t38.4\t58.4\t37.1\t68.3\t38.7\t24.8\nL\t40.9\t60.9\t38.1\t69.3\t39.9\t27.3"
+  },
+  {
+   "key": "stripe-zip-up-cardigan",
+   "title": "stripe zip up cardigan",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/stripe-zip-up-cardigan-brown-men-26fw-2",
+   "price": 37400,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 37400,
+     "url": "https://amomento.jp/products/stripe-zip-up-cardigan-brown-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM02CDBR_M_1.jpg?v=1791873682"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t63.5\t43\t50\t60.5\nL\t65\t44.5\t50.5\t62"
+  },
+  {
+   "key": "cashmere-easy-half-sleeve-knit",
+   "title": "cashmere easy half sleeve knit",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/cashmere-easy-half-sleeve-knit-brown-men-26fw-1",
+   "price": 57200,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 57200,
+     "url": "https://amomento.jp/products/cashmere-easy-half-sleeve-knit-brown-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/1e5a5167908064899686857310462338.jpg?v=1790566528"
+    },
+    {
+     "name": "charcoal",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 57200,
+     "url": "https://amomento.jp/products/cashmere-easy-half-sleeve-knit-charcoal-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/72893ddfdf9c860d2dafc9dc7eac4995.jpg?v=1790566557"
+    },
+    {
+     "name": "ivory",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 57200,
+     "url": "https://amomento.jp/products/cashmere-easy-half-sleeve-knit-ivory-men-26fw-1",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/17cc1e03fcc80f5558548efacac0b95a.jpg?v=1790566579"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t68\t53\t57\t23\nL\t70\t55\t59\t25"
+  },
+  {
+   "key": "single-breasted-wool-jacket",
+   "title": "single breasted wool jacket",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/single-breasted-wool-jacket-brown-men",
+   "price": 67100,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 67100,
+     "url": "https://amomento.jp/products/single-breasted-wool-jacket-brown-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM01JKBR_M_1.jpg?v=1787580176"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t70\t49\t56.5\t66\nL\t72\t50.2\t59\t67.5"
+  },
+  {
+   "key": "wool-oversized-jacket",
+   "title": "wool oversized jacket",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/wool-oversized-jacket-charcoal-men",
+   "price": 73700,
+   "colors": [
+    {
+     "name": "charcoal",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 73700,
+     "url": "https://amomento.jp/products/wool-oversized-jacket-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM03JKCH_M_1_d50737f3-7d2f-4684-a3b1-ea4bab6cec62.jpg?v=1787577760"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t76\t51\t58.5\t63.5\nL\t78\t52.2\t61\t65"
+  },
+  {
+   "key": "wool-banding-blouson",
+   "title": "wool banding blouson",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/wool-banding-blouson-burgundy-men",
+   "price": 57200,
+   "colors": [
+    {
+     "name": "burgundy",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 57200,
+     "url": "https://amomento.jp/products/wool-banding-blouson-burgundy-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM15JPUR_M_1_1a3fddae-2641-447d-91ae-57b5dff80751.jpg?v=1787577713"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t63.4\t57.2\t57.1\t58.2\nM\t65.4\t58.4\t59.6\t59.7\nL\t67.4\t59.6\t62.1\t61.2"
+  },
+  {
+   "key": "cotton-nylon-shirring-coat",
+   "title": "cotton nylon shirring coat",
+   "kind": "coat",
+   "url": "https://amomento.jp/products/cotton-nylon-shirring-coat-khaki-men",
+   "price": 66000,
+   "colors": [
+    {
+     "name": "khaki",
+     "sizes": [
+      "M"
+     ],
+     "price": 66000,
+     "url": "https://amomento.jp/products/cotton-nylon-shirring-coat-khaki-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM01CTKH_M_1_c39d7810-c9b3-4920-815b-39c08c5fdb5a.jpg?v=1787577563"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t裄丈\nM\t106\t59.3\t69.8\t89.5"
+  },
+  {
+   "key": "lambskin-mid-jacket",
+   "title": "lambskin mid jacket",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/lambskin-mid-jacket-brown-men",
+   "price": 159500,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "L"
+     ],
+     "price": 159500,
+     "url": "https://amomento.jp/products/lambskin-mid-jacket-brown-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM04JKBR_M_1_ae6ba0d6-5807-4e1a-a1cf-a02f550d35b8.jpg?v=1787577781"
+    },
+    {
+     "name": "black",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 159500,
+     "url": "https://amomento.jp/products/lambskin-mid-jacket-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM04JKBK_M_1_5d33d3dd-07f2-472e-8e40-0c5f949def8d.jpg?v=1787577798"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t72.6\t54\t58.5\t60.9\nM\t74.6\t55.2\t61\t63.5\nL\t76.6\t56.4\t63.5\t65.1"
+  },
+  {
+   "key": "stripe-wool-straight-pants",
+   "title": "stripe wool straight pants",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/stripe-wool-straight-pants-beige-men",
+   "price": 44000,
+   "colors": [
+    {
+     "name": "beige",
+     "sizes": [
+      "L"
+     ],
+     "price": 44000,
+     "url": "https://amomento.jp/products/stripe-wool-straight-pants-beige-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM06PTBG_M_1_aee9b3c8-aacb-4915-ae55-262a23cea654.jpg?v=1787578216"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nL\t43.1\t56.1\t33.5\t76\t37.7\t26.9"
+  },
+  {
+   "key": "floral-basic-shirt",
+   "title": "floral basic shirt",
+   "kind": "shirt",
+   "url": "https://amomento.jp/products/floral-basic-shirt-grey-men",
+   "price": 33000,
+   "colors": [
+    {
+     "name": "grey",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 33000,
+     "url": "https://amomento.jp/products/floral-basic-shirt-grey-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM02SHGY_M_1.jpg?v=1787580183"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t69.8\t50.8\t59\t65.4\nL\t71.8\t52\t61.5\t66.9"
+  },
+  {
+   "key": "padded-cotton-nylon-jumper",
+   "title": "padded cotton nylon jumper",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/padded-cotton-nylon-jumper-black-men",
+   "price": 53900,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "L"
+     ],
+     "price": 53900,
+     "url": "https://amomento.jp/products/padded-cotton-nylon-jumper-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM07JPBK_M_1_bbe6f55b-35a9-42ed-b98a-d4e603dca242.jpg?v=1787577650"
+    },
+    {
+     "name": "ecru",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 53900,
+     "url": "https://amomento.jp/products/padded-cotton-nylon-jumper-ecru-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM07JPER_M_1_b93b532f-7abc-4817-af51-f8a45f14e5da.jpg?v=1787577662"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t63.7\t62.9\t64.8\t63.9\nM\t65.7\t64.1\t67.3\t65.4\nL\t67.7\t65.3\t69.8\t66.9"
+  },
+  {
+   "key": "ribbed-velvet-knit-top",
+   "title": "ribbed velvet knit top",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/ribbed-velvet-knit-top-charcoal-men",
+   "price": 35200,
+   "colors": [
+    {
+     "name": "charcoal",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 35200,
+     "url": "https://amomento.jp/products/ribbed-velvet-knit-top-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM08KNCH_P_1_ef8db7fc-1af6-4493-ab77-7a1c1632683b.jpg?v=1787577885"
+    },
+    {
+     "name": "beige",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 35200,
+     "url": "https://amomento.jp/products/ribbed-velvet-knit-top-beige-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM08KNBG_M_1_40777bc7-5bdd-47d7-9fbd-c287a10590cc.jpg?v=1787577876"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t66\t44.5\t48\t63\nL\t68\t46.5\t52\t65"
+  },
+  {
+   "key": "velvet-oversized-jacket",
+   "title": "velvet oversized jacket",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/velvet-oversized-jacket-khaki-men",
+   "price": 73700,
+   "colors": [
+    {
+     "name": "khaki",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 73700,
+     "url": "https://amomento.jp/products/velvet-oversized-jacket-khaki-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM02JKKH_M_1_4e940d44-846c-4e6f-8ecc-c491c3149515.jpg?v=1787577743"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t75.7\t50.5\t58.5\t63\nL\t77.7\t51.7\t61\t64.5"
+  },
+  {
+   "key": "cupro-ribbed-pullover",
+   "title": "cupro ribbed pullover",
+   "kind": "tshirt",
+   "url": "https://amomento.jp/products/cupro-ribbed-pullover-khaki-men",
+   "price": 33000,
+   "colors": [
+    {
+     "name": "khaki",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 33000,
+     "url": "https://amomento.jp/products/cupro-ribbed-pullover-khaki-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM01TOKH_M_1_77c73820-f3be-4445-a7f5-e42426fd5e23.jpg?v=1787578118"
+    },
+    {
+     "name": "grey",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 33000,
+     "url": "https://amomento.jp/products/cupro-ribbed-pullover-grey-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM01TOGY_P_1_30605405-f914-4ca2-a8e1-15c10ec66b10.jpg?v=1787578106"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t61.6\t52.1\t62.5\t61.9\nL\t63.6\t53.3\t65\t63.4"
+  },
+  {
+   "key": "cupro-shirt",
+   "title": "cupro shirt",
+   "kind": "shirt",
+   "url": "https://amomento.jp/products/cupro-shirt-charcoal-men",
+   "price": 36300,
+   "colors": [
+    {
+     "name": "charcoal",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/cupro-shirt-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM03SHCH_M_1_45572a89-7f81-4afa-b151-26d8139ce7e9.jpg?v=1787578043"
+    },
+    {
+     "name": "khaki",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/cupro-shirt-khaki-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM03SHKH_M_1_4de0c771-9288-4831-98a2-e941887ca6fe.jpg?v=1787578059"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t72.4\t48.2\t57.2\t53.3\nM\t76.8\t50.8\t60.3\t66\nL\t78.8\t52\t62.8\t67.5"
+  },
+  {
+   "key": "cupro-banding-pants",
+   "title": "cupro banding pants",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/cupro-banding-pants-grey-men",
+   "price": 36300,
+   "colors": [
+    {
+     "name": "grey",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/cupro-banding-pants-grey-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM10PTGY_P_1_41e5e7ae-7771-42a9-b89b-a5264c8ba5e1.jpg?v=1787578296"
+    },
+    {
+     "name": "charcoal",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/cupro-banding-pants-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM10PTCH_M_1_b09d9b37-b29a-4391-b80c-335a03cd727d.jpg?v=1787578288"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nS\t34.3\t51.4\t28.5\t75.6\t33.3\t25.3\nM\t38.1\t57.8\t32.4\t74.3\t35.5\t28.8\nL\t40.6\t60.3\t33.4\t75.3\t36.7\t31.3"
+  },
+  {
+   "key": "rounded-sleeve-cardigan",
+   "title": "rounded sleeve cardigan",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/rounded-sleeve-cardigan-charcoal-men",
+   "price": 47300,
+   "colors": [
+    {
+     "name": "charcoal",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 47300,
+     "url": "https://amomento.jp/products/rounded-sleeve-cardigan-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM02CDCH_M_1.jpg?v=1787580849"
+    },
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 47300,
+     "url": "https://amomento.jp/products/rounded-sleeve-cardigan-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM02CDBK_M_1.jpg?v=1787580844"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\nM\t64\t59\t76\nL\t66\t63\t78.5"
+  },
+  {
+   "key": "synthetic-leather-blouson",
+   "title": "synthetic leather blouson",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/synthetic-leather-blouson-black-men",
+   "price": 61600,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 61600,
+     "url": "https://amomento.jp/products/synthetic-leather-blouson-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM02JPBK_M_1_dcb2f99a-57f0-4b37-9de9-b0d3acf9d833.jpg?v=1787577693"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t63.1\t58.8\t62.3\t61.3\nM\t65.1\t60\t64.8\t62.8\nL\t67.1\t61.2\t67.3\t64.3"
+  },
+  {
+   "key": "stripe-button-up-cardigan",
+   "title": "stripe button up cardigan",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/stripe-button-up-cardigan-charcoal-men",
+   "price": 36300,
+   "colors": [
+    {
+     "name": "charcoal",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/stripe-button-up-cardigan-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01CDCH_P_1_276adf81-7b95-423c-9f8d-e7b5c8579067.jpg?v=1787577822"
+    },
+    {
+     "name": "brown",
+     "sizes": [
+      "L"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/stripe-button-up-cardigan-brown-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01CDBR_M_1_5b3d343c-a3e0-4794-90eb-ac90d75b21f2.jpg?v=1787577815"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t61\t47.5\t48\t62\nL\t63\t49.5\t52\t64"
+  },
+  {
+   "key": "ribbed-silky-blouson",
+   "title": "ribbed silky blouson",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/ribbed-silky-blouson-black-men",
+   "price": 67100,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 67100,
+     "url": "https://amomento.jp/products/ribbed-silky-blouson-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM06JPBK_P_1_5ac56f80-bc50-43ed-9fde-859a82650654.jpg?v=1787577616"
+    },
+    {
+     "name": "khaki",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 67100,
+     "url": "https://amomento.jp/products/ribbed-silky-blouson-khaki-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM06JPKH_M_1_e24e59c4-9567-494a-bf00-85c0e99e34d4.jpg?v=1787577636"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\nM\t60\t60\t94\nL\t62\t62.5\t96.5"
+  },
+  {
+   "key": "henley-neck-long-sleeve",
+   "title": "henley neck long sleeve",
+   "kind": "tshirt",
+   "url": "https://amomento.jp/products/henley-neck-long-sleeve-ivory-men",
+   "price": 19800,
+   "colors": [
+    {
+     "name": "ivory",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 19800,
+     "url": "https://amomento.jp/products/henley-neck-long-sleeve-ivory-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM01TLIV_M_1_db3fc524-02e4-4c1a-a8a8-27554f99675c.jpg?v=1787578131"
+    },
+    {
+     "name": "charcoal",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 19800,
+     "url": "https://amomento.jp/products/henley-neck-long-sleeve-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM01TLCH_P_1_120ffe86-117c-438e-bf76-9862c02708f2.jpg?v=1787578140"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t65\t51.1\t52\t66\nL\t67\t52.3\t54.5\t67.5"
+  },
+  {
+   "key": "neck-shirring-shirt",
+   "title": "neck shirring shirt",
+   "kind": "shirt",
+   "url": "https://amomento.jp/products/neck-shirring-shirt-black-men",
+   "price": 30800,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "S",
+      "M"
+     ],
+     "price": 30800,
+     "url": "https://amomento.jp/products/neck-shirring-shirt-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM05SHBK_M_1_f3836b9f-d335-4bf5-986c-ffbc6a9a488b.jpg?v=1787578086"
+    },
+    {
+     "name": "white",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 30800,
+     "url": "https://amomento.jp/products/neck-shirring-shirt-white-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM05SHWH_M_1_b9d82284-29ff-4582-ab52-e8bec2a23252.jpg?v=1787578098"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t74.2\t52.5\t62.6\t57.8\nM\t76.2\t53.7\t65.1\t59.3\nL\t78.2\t54.9\t67.6\t60.8"
+  },
+  {
+   "key": "cotton-curved-jumper",
+   "title": "cotton curved jumper",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/cotton-curved-jumper-black-men",
+   "price": 49500,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 49500,
+     "url": "https://amomento.jp/products/cotton-curved-jumper-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM04JPBK_M_1_824f933e-9f7e-497d-822e-c8b6ae200b62.jpg?v=1787577575"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t62.9\t52.4\t59.7\t66\nL\t64.9\t53.6\t62.2\t67.5"
+  },
+  {
+   "key": "shetland-wool-rollneck-sweater",
+   "title": "shetland wool rollneck sweater",
+   "kind": "knit",
+   "url": "https://amomento.jp/products/shetland-wool-rollneck-sweater-grey-men",
+   "price": 38500,
+   "colors": [
+    {
+     "name": "grey",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 38500,
+     "url": "https://amomento.jp/products/shetland-wool-rollneck-sweater-grey-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM06KNGY_M_1_541a4c4b-e5d6-4b87-aa96-dbfeb6ecf318.jpg?v=1787578005"
+    },
+    {
+     "name": "brown",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 38500,
+     "url": "https://amomento.jp/products/shetland-wool-rollneck-sweater-brown-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM06KNBR_P_1_5ec3e3bc-f3c0-4679-a40b-42f75c5d91f7.jpg?v=1787577994"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t67\t51\t57\t62.5\nL\t69\t53\t61\t64.5"
+  },
+  {
+   "key": "drawstring-wide-fatigue-pants",
+   "title": "drawstring wide fatigue pants",
+   "kind": "pants",
+   "url": "https://amomento.jp/products/drawstring-wide-fatigue-pants-khaki-men",
+   "price": 36300,
+   "colors": [
+    {
+     "name": "khaki",
+     "sizes": [
+      "L",
+      "XL"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/drawstring-wide-fatigue-pants-khaki-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01PTKH_M_1_ecb75692-0981-4a26-b5de-185488d8445d.jpg?v=1787578332"
+    },
+    {
+     "name": "black",
+     "sizes": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/drawstring-wide-fatigue-pants-black-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01PTBK_P_1_0338d872-2d7c-4166-b2ba-12b48ef244a4.jpg?v=1787578306"
+    },
+    {
+     "name": "ecru",
+     "sizes": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "price": 36300,
+     "url": "https://amomento.jp/products/drawstring-wide-fatigue-pants-ecru-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01PTER_M_1_366061af-43f8-4317-9178-0bd105b96cc0.jpg?v=1787578318"
+    }
+   ],
+   "text": "サイズ\tウエスト(平置き)\tヒップ(平置き)\t股上\t股下\tわたり幅\t裾幅\nM\t39.4\t65\t36.2\t73.5\t45.1\t31.8\nL\t41.9\t67.5\t37.2\t74.5\t46.3\t34.3\nXL\t44.4\t70\t38.2\t75.5\t47.5\t36.8"
+  },
+  {
+   "key": "cotton-silk-pocket-shirt",
+   "title": "cotton silk pocket shirt",
+   "kind": "shirt",
+   "url": "https://amomento.jp/products/cotton-silk-pocket-shirt-ivory-men",
+   "price": 33000,
+   "colors": [
+    {
+     "name": "ivory",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "price": 33000,
+     "url": "https://amomento.jp/products/cotton-silk-pocket-shirt-ivory-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01SHIV_P_1_fc102e2d-63ec-4d5c-b475-7820e26b8025.jpg?v=1787578066"
+    },
+    {
+     "name": "navy",
+     "sizes": [
+      "M"
+     ],
+     "price": 33000,
+     "url": "https://amomento.jp/products/cotton-silk-pocket-shirt-navy-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01SHNY_P_1_38a134f0-2705-4a63-be6b-4193b999c91a.jpg?v=1787578074"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nM\t69.8\t49.5\t58.3\t64.7\nL\t71.8\t50.7\t60.8\t66.2"
+  },
+  {
+   "key": "lambskin-leather-blouson",
+   "title": "lambskin leather blouson",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/lambskin-leather-blouson-brown-men",
+   "price": 187000,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 187000,
+     "url": "https://amomento.jp/products/lambskin-leather-blouson-brown-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM01JPBR_M_1_e2015e7a-5e28-4fac-90c4-279a1a09b942.jpg?v=1787577680"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t67.8\t49.6\t54\t63.2\nM\t69.8\t50.8\t56.5\t64.7\nL\t71.8\t52\t59\t66.2"
+  },
+  {
+   "key": "racoon-hoodie-knit",
+   "title": "racoon hoodie knit",
+   "kind": "hoodie",
+   "url": "https://amomento.jp/products/racoon-hoodie-knit-brown-men",
+   "price": 47300,
+   "colors": [
+    {
+     "name": "brown",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 47300,
+     "url": "https://amomento.jp/products/racoon-hoodie-knit-brown-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM02KNBR_P_1_01bd1f92-5414-4ba5-b8d8-d586d98def83.jpg?v=1787577950"
+    },
+    {
+     "name": "beige",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 47300,
+     "url": "https://amomento.jp/products/racoon-hoodie-knit-beige-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM02KNBG_P_1_51f2aef6-ed39-44c2-a87b-d5268e10607d.jpg?v=1787577941"
+    },
+    {
+     "name": "grey",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 47300,
+     "url": "https://amomento.jp/products/racoon-hoodie-knit-grey-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM02KNGY_P_1_f8a07aaf-a713-4f11-b09d-6db812b8cdfc.jpg?v=1787577971"
+    },
+    {
+     "name": "charcoal",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 47300,
+     "url": "https://amomento.jp/products/racoon-hoodie-knit-charcoal-men",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AMCOPMM02KNCH_M_1_e87837c8-4c52-4108-b96b-782302f1b8d8.jpg?v=1787577962"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\nS\t60.5\t54.5\t72\nM\t65.5\t59.5\t78\nL\t67.5\t63.5\t80.5"
+  },
+  {
+   "key": "goose-down-reversible-jumper",
+   "title": "goose down reversible jumper",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/goose-down-reversible-jumper-grey-men-26fw-2",
+   "price": 89100,
+   "colors": [
+    {
+     "name": "grey",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 89100,
+     "url": "https://amomento.jp/products/goose-down-reversible-jumper-grey-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM02JPGY_M_1.jpg?v=1791873333"
+    },
+    {
+     "name": "black",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 89100,
+     "url": "https://amomento.jp/products/goose-down-reversible-jumper-black-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM02JPBK_M_1.jpg?v=1791873346"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\nS\t59\t60.4\t91.8\nM\t61\t62.9\t94\nL\t63\t65.4\t96.2"
+  },
+  {
+   "key": "mid-down-puffer",
+   "title": "mid down puffer",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/mid-down-puffer-blue-men-26fw-2",
+   "price": 89100,
+   "colors": [
+    {
+     "name": "blue",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 89100,
+     "url": "https://amomento.jp/products/mid-down-puffer-blue-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM03JPBL_M_1.jpg?v=1791873469"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t69.1\t64.2\t64.8\t62.6\nM\t71.1\t65.4\t67.3\t64.1\nL\t73.1\t66.6\t69.8\t65.6"
+  },
+  {
+   "key": "synthetic-leather-mid-puffer",
+   "title": "synthetic leather mid puffer",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/synthetic-leather-mid-puffer-black-men-26fw-2",
+   "price": 97900,
+   "colors": [
+    {
+     "name": "black",
+     "sizes": [
+      "S",
+      "M",
+      "L"
+     ],
+     "price": 97900,
+     "url": "https://amomento.jp/products/synthetic-leather-mid-puffer-black-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM14JPBK_M_1.jpg?v=1791873484"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t69.1\t64.2\t64.8\t62.6\nM\t71.1\t65.4\t67.3\t64.1\nL\t73.1\t66.6\t69.8\t65.6"
+  },
+  {
+   "key": "lambskin-shearling-jumper",
+   "title": "lambskin shearling jumper",
+   "kind": "jacket",
+   "url": "https://amomento.jp/products/lambskin-shearling-jumper-khaki-men-26fw-2",
+   "price": 334400,
+   "colors": [
+    {
+     "name": "khaki",
+     "sizes": [
+      "S",
+      "M"
+     ],
+     "price": 334400,
+     "url": "https://amomento.jp/products/lambskin-shearling-jumper-khaki-men-26fw-2",
+     "image": "https://cdn.shopify.com/s/files/1/0786/3805/5724/files/AM26FWM13JPKH_M_1.jpg?v=1791873660"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nS\t63.4\t58.5\t61\t58.8\nM\t65.4\t59.7\t63.5\t60.3"
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 // オフラインでも開けるように、アプリのファイルを端末に保存しておく
 // ファイルを変えたら VERSION を上げる（古い保存を入れ替える）
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `pitari-${VERSION}`;
 const SHELL = [
   './', './index.html', './css/app.css', './manifest.webmanifest',
   './js/main.js', './js/nav.js', './js/store.js', './js/db.js', './js/parts.js', './js/parse.js', './js/match.js',
-  './js/actions.js', './js/samples.js', './js/image.js', './js/figure2d.js', './js/ocr.js',
+  './js/actions.js', './js/samples.js', './js/image.js', './js/figure2d.js', './js/ocr.js', './js/catalog.js',
   './js/ui/components.js', './js/ui/sheet.js', './js/ui/home.js', './js/ui/onboarding.js', './js/ui/wardrobe.js', './js/ui/ref.js',
   './js/ui/check.js', './js/ui/confirm.js', './js/ui/result.js', './js/ui/fit.js', './js/ui/history.js', './js/ui/me.js', './js/ui/poster.js', './js/ui/photo.js',
   './assets/fonts/anton-400.woff2', './assets/fonts/fraunces-300.woff2', './assets/fonts/fraunces-400.woff2', './assets/fonts/fraunces-400-italic.woff2',
@@ -14,6 +14,7 @@ const SHELL = [
   './assets/img/fabric-oxford.jpg', './assets/img/fabric-jersey.jpg', './assets/img/fabric-rib.jpg', './assets/img/fabric-fleece.jpg',
   './assets/img/fabric-twill.jpg', './assets/img/fabric-wool.jpg', './assets/img/fabric-crepe.jpg',
   './icons/icon-192.png', './icons/apple-touch-icon.png',
+  './catalog/index.json', './catalog/jieda.json', './catalog/amomento.json',
 ];
 
 self.addEventListener('install', (e) => {

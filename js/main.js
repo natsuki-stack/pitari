@@ -14,6 +14,12 @@ import * as fit from './ui/fit.js';
 import * as history from './ui/history.js';
 import * as me from './ui/me.js';
 
+// 取り込んだ商品の画像が読めないとき（オフラインなど）は、壊れた画像のしるしを出さずに消す
+document.addEventListener('error', (e) => {
+  const t = e.target;
+  if (t instanceof HTMLImageElement && t.closest('.ix-ph, .item-ph')) t.style.visibility = 'hidden';
+}, true);
+
 // 基準の服の着用イメージ（#wear-<服のid>）は、着用イメージの画面を基準の服で開く
 const wear = { render: (root, p) => fit.render(root, { ...p, wear: true }) };
 const routes = { home, onboarding, wardrobe, ref, check, confirm, result, fit, wear, history, me };

@@ -2,7 +2,8 @@
 import { store, getCheck, saveCheck, deleteCheck, saveRef, setDraft } from '../store.js';
 import { PARTS, KINDS, FITS, LENGTHS, LINES, LINE_KEYS, groupOf, fmt, fmtDiff, fitName, RATINGS } from '../parts.js';
 import { judge, linePreset, candidatesFor, referenceFromChart } from '../match.js';
-import { esc, icon, crops, no, ymd, ruler, fitIcon, lineIcon, toast, fabricAttrs, luminance, defaultColor, countUp, safeUrl, hydrate } from './components.js';
+import { esc, icon, crops, no, ymd, ruler, fitIcon, lineIcon, toast, fabricAttrs, luminance, defaultColor, countUp, safeUrl, hydrate, photoOf, photoImg, yen } from './components.js';
+import { processPhoto } from '../image.js';
 import { openSheet, confirmSheet } from './sheet.js';
 import { go } from '../nav.js';
 import { newId } from '../db.js';
@@ -15,6 +16,57 @@ export function render(root, { id }) {
   }
   let sel = null;
   let first = true;
+  let colorIdx = 0; // 写真を見せている色
+
+  // 商品の写真・ブランド・値段・色（取り込んだ商品は色ごとの在庫のあるサイズも）
+  function itemCard() {
+    const ph = photoOf(check, colorIdx);
+    const cols = Array.isArray(check.colors) ? check.colors.filter((c) => c.name) : [];
+    const col = cols[colorIdx] || null;
+    const price = col?.price ?? check.price;
+    const link = safeUrl(col?.url || check.url);
+    return `<section class="item" aria-label="商品">
+      <div class="item-ph">${ph ? photoImg(check, { width: 480, cls: 'item-img', alt: `${check.title || KINDS[check.kind].name}の写真`, colorIdx }) : `<span class="item-noph">${icon('camera')}<span>写真なし</span></span>`}</div>
+      <div class="item-info">
+        <span class="meta">Brand</span>
+        <b class="item-brand">${check.brand ? esc(check.brand) : '<span class="dim">ブランド未設定</span>'}</b>
+        ${price != null ? `<span class="item-price">${yen(price)}<small> 税込</small></span>` : ''}
+        ${cols.length ? `<div class="item-colors" role="group" aria-label="色">${cols.map((c, i) => `<button class="item-color" aria-pressed="${i === colorIdx}" data-color-i="${i}"><b>${esc(c.name)}</b><small>在庫 ${esc(c.sizes.join(' / ') || 'なし')}</small></button>`).join('')}</div>` : ''}
+        ${check.catalog ? `<p class="small dim item-src">${esc(check.catalog.at)} 時点のサイト情報（在庫のあるサイズだけで判定）。写真はブランドのサイトの画像を表示しています。</p>` : ''}
+        <div class="item-acts">
+          <button class="btn-text" data-act="item-photo">${icon('camera')}${ph?.own ? '写真を変える' : '写真をつける'}</button>
+          ${ph?.own ? '<button class="btn-text danger" data-act="item-photo-del">写真を外す</button>' : ''}
+          <button class="btn-text" data-act="item-brand">ブランドを${check.brand ? '変える' : '入れる'}</button>
+          ${link ? `<a class="btn-text" href="${esc(link)}" target="_blank" rel="noopener noreferrer">商品ページ</a>` : ''}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function openBrand() {
+    const list = [...new Set(store.checks.map((c) => c.brand).filter(Boolean))];
+    openSheet({
+      title: 'ブランド',
+      body: `<label class="field"><span class="field-label">ブランド名</span>
+          <input class="uline" id="brand-in" list="brand-list2" value="${esc(check.brand || '')}" maxlength="40" autocomplete="off" placeholder="例：JIEDA"></label>
+        <datalist id="brand-list2">${list.map((b) => `<option value="${esc(b)}">`).join('')}</datalist>
+        <p class="small dim">判定の記録で、ブランドごとに分けて見られます。</p>
+        <div class="btn-row" style="margin-top:18px"><button class="btn btn-ink" data-ok style="justify-content:center">保存する</button></div>`,
+      onMount: (el, close) => {
+        const inp = el.querySelector('#brand-in');
+        const ok = async () => {
+          check.brand = inp.value.trim().slice(0, 40);
+          close();
+          draw();
+          await saveCheck(check);
+          toast(check.brand ? `ブランドを「${check.brand}」にしました` : 'ブランドを外しました');
+        };
+        el.querySelector('[data-ok]').addEventListener('click', ok);
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') ok(); });
+        setTimeout(() => inp.focus(), 50);
+      },
+    });
+  }
 
   const compute = () => judge({ chart: check.chart, kind: check.kind, refs: store.refs, profile: store.profile, settings: check.settings });
 
@@ -93,6 +145,8 @@ export function render(root, { id }) {
       </div>
     </section>
 
+    ${itemCard()}
+
     <p class="comment">${esc(res.comment.headline)}${esc(res.comment.body)}</p>
     ${res.comment.extra || res.comment.tie ? `<p class="comment-sub">${esc(res.comment.extra)}${esc(res.comment.tie)}</p>` : ''}
     ${res.lineAdvice ? `<p class="comment-sub"><b>${esc(LINES[st.line].name)}</b> ・ ${esc(res.lineAdvice)}</p>` : ''}
@@ -149,7 +203,6 @@ export function render(root, { id }) {
     </div>
     <div class="result-foot">
       <button class="btn-text" data-act="edit-chart">サイズ表を直す</button>
-      ${safeUrl(check.url) ? `<a class="btn-text" href="${esc(safeUrl(check.url))}" target="_blank" rel="noopener noreferrer">商品ページ</a>` : ''}
       <button class="btn-text danger" data-act="delete">削除</button>
     </div>`;
 
@@ -242,6 +295,14 @@ export function render(root, { id }) {
   }
 
   root.addEventListener('click', async (e) => {
+    const colBtn = e.target.closest('[data-color-i]');
+    if (colBtn) {
+      colorIdx = Number(colBtn.dataset.colorI) || 0;
+      const card = root.querySelector('.item');
+      if (card) card.outerHTML = itemCard();
+      root.querySelector(`[data-color-i="${colorIdx}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     const lineBtn = e.target.closest('[data-line]');
     if (lineBtn) {
       const L = lineBtn.dataset.line || null;
@@ -265,8 +326,35 @@ export function render(root, { id }) {
       const { openPoster } = await import('./poster.js');
       openPoster(check, compute());
     }
+    if (act === 'item-photo') {
+      const input = document.getElementById('file-photo');
+      input.value = '';
+      input.onchange = async () => {
+        const file = input.files?.[0];
+        if (!file) return;
+        try {
+          const out = await processPhoto(file);
+          check.photo = out.dataUrl;
+          draw();
+          await saveCheck(check);
+          toast('写真をつけました（端末の中だけに保存されます）');
+        } catch {
+          toast('写真を読み込めませんでした');
+        }
+      };
+      input.click();
+      return;
+    }
+    if (act === 'item-photo-del') {
+      check.photo = null;
+      draw();
+      await saveCheck(check);
+      toast(check.image ? '写真を外しました（商品の画像に戻します）' : '写真を外しました');
+      return;
+    }
+    if (act === 'item-brand') { openBrand(); return; }
     if (act === 'edit-chart') {
-      setDraft({ kind: check.kind, text: check.rawText, title: check.title, url: check.url, chart: check.chart, manual: !check.rawText, editing: check.id });
+      setDraft({ kind: check.kind, text: check.rawText, title: check.title, brand: check.brand || '', url: check.url, chart: check.chart, manual: !check.rawText, editing: check.id });
       go('#confirm');
     }
     if (act === 'delete') {

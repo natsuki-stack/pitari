@@ -145,6 +145,30 @@ function cleanCheck(c) {
     title: String(c.title || '').slice(0, 120),
     url: /^https?:\/\//i.test(c.url || '') ? c.url : '',
     chart: { ...c.chart, sizes: c.chart.sizes.map((s) => String(s).slice(0, 12)), rows },
+    ...cleanItem(c),
+  };
+}
+
+// 判定につける商品の情報（ブランド・写真・値段・色・取り込んだカタログ）
+const httpsUrl = (v) => (typeof v === 'string' && /^https:\/\/[^\s"'<>]+$/i.test(v) ? v.slice(0, 600) : null);
+export function cleanItem(c) {
+  return {
+    brand: String(c.brand || '').trim().slice(0, 40),
+    photo: typeof c.photo === 'string' && c.photo.startsWith('data:image/') ? c.photo : null,
+    image: httpsUrl(c.image),
+    price: finite(c.price) && c.price >= 0 ? c.price : null,
+    colors: Array.isArray(c.colors)
+      ? c.colors.slice(0, 16).map((x) => ({
+        name: String(x?.name || '').slice(0, 40),
+        sizes: Array.isArray(x?.sizes) ? x.sizes.slice(0, 12).map((v) => String(v).slice(0, 12)) : [],
+        image: httpsUrl(x?.image),
+        url: httpsUrl(x?.url),
+        price: finite(x?.price) ? x.price : null,
+      }))
+      : null,
+    catalog: c.catalog && okId(c.catalog.id) && typeof c.catalog.key === 'string'
+      ? { id: c.catalog.id, key: c.catalog.key.slice(0, 80), at: String(c.catalog.at || '').slice(0, 20) }
+      : null,
   };
 }
 

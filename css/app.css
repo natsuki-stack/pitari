@@ -209,6 +209,10 @@ textarea.uline { resize: vertical; min-height: 72px; line-height: 1.7; }
   min-height: 68px; padding: 10px 0; border-bottom: 1px solid var(--rule); text-decoration: none;
 }
 .ix-no { font: 500 11px/1 var(--f-mono); color: var(--ink-2); letter-spacing: .04em; }
+.ix.has-ph { grid-template-columns: 46px 52px minmax(0, 1fr) auto 34px; }
+.ix-ph { width: 52px; height: 64px; background: var(--paper-2); overflow: hidden; }
+.ix-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ix-rank { font: 400 26px/1 var(--f-display); color: var(--ink); letter-spacing: 0; }
 .ix-main { display: flex; flex-direction: column; line-height: 1.4; }
 .ix-main b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ix-main small { font-size: 12px; color: var(--ink-2); }
@@ -572,3 +576,42 @@ body.theme-night { background: var(--night); color: var(--night-ink); }
 /* 基準の服：着用イメージを開くボタン */
 .wear-link { margin-top: 16px; gap: 8px; }
 .wear-link .i { width: 18px; height: 18px; }
+
+/* ---- 判定の商品（写真・ブランド・値段・色） ---- */
+.item { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; margin: 22px 0 6px; padding: 16px 0; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.item-ph { aspect-ratio: 3 / 4; background: var(--paper-2, #E6E1D8); overflow: hidden; display: grid; place-items: center; }
+.item-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item-noph { display: grid; justify-items: center; gap: 6px; font: 500 10px/1 var(--f-mono); letter-spacing: .08em; color: var(--ink-2); }
+.item-noph .i { width: 22px; height: 22px; }
+.item-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.item-brand { font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+.item-price { font: 500 15px/1.4 var(--f-mono); }
+.item-price small { font: 400 11px var(--f-jp); color: var(--ink-2); }
+.item-colors { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.item-color { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); text-align: left; }
+.item-color b { font-size: 12px; }
+.item-color small { font: 500 10px/1.2 var(--f-mono); color: var(--ink-2); }
+.item-color[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.item-src { margin: 4px 0 0; }
+.item-acts { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 6px; }
+.item-acts .i { width: 16px; height: 16px; }
+
+/* ---- 判定の記録：ブランドで分ける・並べ方・まとめて追加 ---- */
+.hist-import { margin-top: 16px; gap: 8px; }
+.hist-import .i { width: 18px; height: 18px; }
+.hist-tools { display: grid; gap: 12px; margin: 4px 0 14px; }
+.hchip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.hchip small { font: 500 11px/1 var(--f-mono); color: var(--ink-2); }
+.hchip[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.hchip[aria-pressed='true'] small { color: rgba(241, 238, 232, .75); }
+.hist-sort { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cat-list { display: grid; gap: 10px; }
+.cat-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 14px 16px; border: 1.5px solid var(--ink); text-align: left; min-height: 64px; }
+.cat-name { display: flex; flex-direction: column; gap: 2px; }
+.cat-name b { font: 400 24px/1 var(--f-display); letter-spacing: .02em; }
+.cat-name small { font-size: 12px; color: var(--ink-2); }
+.cat-meta { display: flex; align-items: baseline; gap: 4px; }
+.cat-meta b { font: 400 26px/1 var(--f-display); }
+.cat-meta small { font: 500 11px var(--f-mono); color: var(--ink-2); }
+.cat-state { grid-column: 1 / -1; font-size: 12px; font-weight: 700; color: var(--red-ink); }
+#cat-prog { margin-top: 14px; }

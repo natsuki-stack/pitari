@@ -13,13 +13,15 @@ const slim = (chart) => ({
   skipped: chart.skipped || [],
 });
 
-export async function createCheck({ kind, title = '', url = '', rawText = '', chart, editingId = null }) {
+export async function createCheck({ kind, title = '', url = '', brand = '', rawText = '', chart, editingId = null }) {
   const existing = editingId ? store.checks.find((c) => c.id === editingId) : null;
+  const b = String(brand || '').trim().slice(0, 40);
   const check = existing
-    ? { ...existing, kind, title, url, rawText, chart: slim(chart) }
+    ? { ...existing, kind, title, url, brand: b, rawText, chart: slim(chart) }
     : {
-      id: newId('c'), no: nextNo(), createdAt: Date.now(), kind, title, url, rawText, chart: slim(chart),
+      id: newId('c'), no: nextNo(), createdAt: Date.now(), kind, title, url, brand: b, rawText, chart: slim(chart),
       settings: { fit: null, length: 0, line: null, refIds: null }, result: null, purchased: null,
+      photo: null, image: null, price: null, colors: null, catalog: null,
     };
   saveSettings({ lastKind: kind });
   return saveCheck(check);
