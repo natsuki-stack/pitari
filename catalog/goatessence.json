@@ -1,0 +1,1267 @@
+{
+ "app": "pitari-catalog",
+ "version": 1,
+ "id": "goatessence",
+ "brand": "GOAT ESSENCE",
+ "scope": "トップス・パンツ・アウター",
+ "source": "https://goatessence.com/collections/tops ・ https://goatessence.com/collections/bottoms ・ https://goatessence.com/collections/outer",
+ "collectedAt": "2026-12-18",
+ "note": "公式オンラインストアの商品説明の寸法表（cm）。身幅は平置き（ダウンの「身幅 114」のような一周の値は胸囲として読む）、肩幅がなく裄丈と袖丈の両方がある服は裄丈で比べる。ベスト・肩に掛けるニット・寸法の載っていない服は除く。服だけ、在庫のあるサイズだけ。",
+ "items": [
+  {
+   "key": "curved-zip-hoodie",
+   "title": "CURVED-ZIP HOODIE",
+   "kind": "hoodie",
+   "url": "https://goatessence.com/products/curved-zip-hoodie-ge0069",
+   "price": 25200,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "3"
+     ],
+     "price": 25200,
+     "url": "https://goatessence.com/products/curved-zip-hoodie-ge0069",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260829_01.jpg?v=1788255385"
+    },
+    {
+     "name": "CHARCOAL",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 25200,
+     "url": "https://goatessence.com/products/curved-zip-hoodie-ge0069",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260829_05.jpg?v=1788255385"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\n2\t65\t69.5\t89\n3\t67\t72.3\t92"
+  },
+  {
+   "key": "layered-curved-cardigan",
+   "title": "LAYERED CURVED CARDIGAN",
+   "kind": "knit",
+   "url": "https://goatessence.com/products/layered-curved-cardigan-ge0072",
+   "price": 19800,
+   "colors": [
+    {
+     "name": "RED",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/layered-curved-cardigan-ge0072",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260829_13.jpg?v=1789458463"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/layered-curved-cardigan-ge0072",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260829_09.jpg?v=1789458463"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/layered-curved-cardigan-ge0072",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260829_15.jpg?v=1789458463"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n2\t58\t40\t47\t64\n3\t61\t42\t50\t65"
+  },
+  {
+   "key": "fencer-knit-l-s",
+   "title": "FENCER KNIT L/S",
+   "kind": "knit",
+   "url": "https://goatessence.com/products/fencer-knit-l-s-ge0070",
+   "price": 17600,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "2"
+     ],
+     "price": 17600,
+     "url": "https://goatessence.com/products/fencer-knit-l-s-ge0070",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260816_06.jpg?v=1786946363"
+    },
+    {
+     "name": "RED",
+     "sizes": [
+      "2"
+     ],
+     "price": 17600,
+     "url": "https://goatessence.com/products/fencer-knit-l-s-ge0070",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260816_09.jpg?v=1786946363"
+    },
+    {
+     "name": "BLACK x WHITE",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 17600,
+     "url": "https://goatessence.com/products/fencer-knit-l-s-ge0070",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260816_04.jpg?v=1786946363"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n2\t60\t44\t48\t68\n3\t63\t46\t51\t69"
+  },
+  {
+   "key": "zip-hoodie",
+   "title": "ZIP HOODIE",
+   "kind": "hoodie",
+   "url": "https://goatessence.com/products/zip-hoodie-ge0045",
+   "price": 19800,
+   "colors": [
+    {
+     "name": "RED",
+     "sizes": [
+      "1"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/zip-hoodie-ge0045",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_46.jpg?v=1764128499"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/zip-hoodie-ge0045",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_49.jpg?v=1764128499"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/zip-hoodie-ge0045",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_43_39c0bc54-71df-4a2b-89bf-63b4c8b02569.png?v=1763643598"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\n1\t50\t59\t93\n2\t53\t61\t95"
+  },
+  {
+   "key": "alpaca-v-neck-knit-sweater",
+   "title": "ALPACA V-NECK KNIT SWEATER",
+   "kind": "knit",
+   "url": "https://goatessence.com/products/alpaca-v-neck-knit-sweater-ge0029",
+   "price": 46200,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 46200,
+     "url": "https://goatessence.com/products/alpaca-v-neck-knit-sweater-ge0029",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_250928_09.jpg?v=1761040395"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 46200,
+     "url": "https://goatessence.com/products/alpaca-v-neck-knit-sweater-ge0029",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_250928_07.jpg?v=1761040395"
+    },
+    {
+     "name": "BROWN",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 46200,
+     "url": "https://goatessence.com/products/alpaca-v-neck-knit-sweater-ge0029",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_250928_11.jpg?v=1761040395"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n2\t63\t58.5\t64\t62\n3\t65\t60\t67\t63"
+  },
+  {
+   "key": "mohair-knit-polo-shirt",
+   "title": "MOHAIR KNIT POLO SHIRT",
+   "kind": "knit",
+   "url": "https://goatessence.com/products/mohair-knit-polo-shirt-ge0033",
+   "price": 23100,
+   "colors": [
+    {
+     "name": "LIGHT BLUE",
+     "sizes": [
+      "3"
+     ],
+     "price": 23100,
+     "url": "https://goatessence.com/products/mohair-knit-polo-shirt-ge0033",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_250928_01.jpg?v=1761843425"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "3"
+     ],
+     "price": 23100,
+     "url": "https://goatessence.com/products/mohair-knit-polo-shirt-ge0033",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_250928_03.jpg?v=1761843425"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 23100,
+     "url": "https://goatessence.com/products/mohair-knit-polo-shirt-ge0033",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_250928_05.jpg?v=1761040307"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n2\t56\t50\t54\t59\n3\t59\t52\t57\t60"
+  },
+  {
+   "key": "knit-polo-shirt",
+   "title": "KNIT POLO SHIRT",
+   "kind": "knit",
+   "url": "https://goatessence.com/products/knit-polo-shirt-ge0024",
+   "price": 17600,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 17600,
+     "url": "https://goatessence.com/products/knit-polo-shirt-ge0024",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/250418_GS_039.jpg"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n2\t60\t42\t48.5\t21\n3\t63\t43\t51.5\t22"
+  },
+  {
+   "key": "open-collar-shirt",
+   "title": "OPEN COLLAR SHIRT",
+   "kind": "shirt",
+   "url": "https://goatessence.com/products/open-collar-shirt-ge0027",
+   "price": 19800,
+   "colors": [
+    {
+     "name": "WHITE",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/open-collar-shirt-ge0027",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/IMG_3263.jpg"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/open-collar-shirt-ge0027",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/IMG_3261.jpg"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n2\t64\t45.5\t55\t24\n3\t67\t47.5\t57\t26"
+  },
+  {
+   "key": "layered-shirt",
+   "title": "LAYERED SHIRT",
+   "kind": "shirt",
+   "url": "https://goatessence.com/products/layered-shirt-ge0018",
+   "price": 22000,
+   "colors": [
+    {
+     "name": "WHITE",
+     "sizes": [
+      "3"
+     ],
+     "price": 22000,
+     "url": "https://goatessence.com/products/layered-shirt-ge0018",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/250418_GS_007.jpg"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n3\t70\t51\t64\t62"
+  },
+  {
+   "key": "curved-shirt",
+   "title": "CURVED SHIRT",
+   "kind": "shirt",
+   "url": "https://goatessence.com/products/curved-shirts-ge0076",
+   "price": 19800,
+   "colors": [
+    {
+     "name": "BLUE",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/curved-shirts-ge0076",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_1006_16.jpg"
+    },
+    {
+     "name": "WHITE",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/curved-shirts-ge0076",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_1006_13.jpg"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 19800,
+     "url": "https://goatessence.com/products/curved-shirts-ge0076",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_1006_10.jpg"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n1\t61\t43\t53\t57\n2\t64\t45\t55\t59\n3\t67\t47\t57\t61"
+  },
+  {
+   "key": "denim-jacket",
+   "title": "DENIM JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/denim-jacket-ge0048",
+   "price": 58300,
+   "colors": [
+    {
+     "name": "NAVY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 58300,
+     "url": "https://goatessence.com/products/denim-jacket-ge0048",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/250925_GS_001_deb27535-41ac-4f53-8efd-5e718e452656.jpg?v=1761039953"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n1\t61\t52\t61\t59\n2\t64\t54\t63\t61"
+  },
+  {
+   "key": "bomber-jacket",
+   "title": "BOMBER JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/bomber-jacket-ge0042",
+   "price": 38500,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1"
+     ],
+     "price": 38500,
+     "url": "https://goatessence.com/products/bomber-jacket-ge0042",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_70.jpg?v=1763121992"
+    },
+    {
+     "name": "FUR",
+     "sizes": [
+      "1"
+     ],
+     "price": 38500,
+     "url": "https://goatessence.com/products/bomber-jacket-ge0042",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_66.jpg?v=1763356633"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n1\t60.5\t49.5\t63\t76"
+  },
+  {
+   "key": "cropped-jacket",
+   "title": "CROPPED JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/cropped-jacket-ge0037",
+   "price": 39600,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 39600,
+     "url": "https://goatessence.com/products/cropped-jacket-ge0037",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_75.jpg?v=1761885313"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 39600,
+     "url": "https://goatessence.com/products/cropped-jacket-ge0037",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_78.jpg?v=1761885313"
+    },
+    {
+     "name": "BEIGE",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 39600,
+     "url": "https://goatessence.com/products/cropped-jacket-ge0037",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_72.png?v=1761885313"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n1\t59\t48\t54\t60.5\n2\t62\t50\t56\t62.5\n3\t65\t52\t58\t64.5"
+  },
+  {
+   "key": "stand-collar-jacket",
+   "title": "STAND COLLAR JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/stand-collar-jacket-ge0036",
+   "price": 39600,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 39600,
+     "url": "https://goatessence.com/products/stand-collar-jacket-ge0036",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_01.jpg?v=1761814459"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 39600,
+     "url": "https://goatessence.com/products/stand-collar-jacket-ge0036",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_03.jpg?v=1761814459"
+    }
+   ],
+   "text": "サイズ\t着丈\t身幅\t裄丈\n1\t56\t50\t86\n2\t59\t52\t88\n3\t62\t54\t90"
+  },
+  {
+   "key": "motorcycle-knit-jacket",
+   "title": "MOTORCYCLE KNIT JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/motorcycle-knit-jacket-ge0030",
+   "price": 47300,
+   "colors": [
+    {
+     "name": "KHAKI",
+     "sizes": [
+      "F"
+     ],
+     "price": 47300,
+     "url": "https://goatessence.com/products/motorcycle-knit-jacket-ge0030",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_62.jpg?v=1764128545"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "F"
+     ],
+     "price": 47300,
+     "url": "https://goatessence.com/products/motorcycle-knit-jacket-ge0030",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_58.jpg?v=1764128545"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "F"
+     ],
+     "price": 47300,
+     "url": "https://goatessence.com/products/motorcycle-knit-jacket-ge0030",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_60.jpg?v=1764128545"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nF\t60\t66\t63\t47"
+  },
+  {
+   "key": "knit-jacket",
+   "title": "KNIT JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/knit-jacket-ge0013",
+   "price": 26990,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "F"
+     ],
+     "price": 26990,
+     "url": "https://goatessence.com/products/knit-jacket-ge0013",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/241208_GS_01.jpg?v=1748242595"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nF\t60\t55\t61.5\t61"
+  },
+  {
+   "key": "blend-jacket",
+   "title": "BLEND JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/jacket-ge0014",
+   "price": 26900,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "3"
+     ],
+     "price": 26900,
+     "url": "https://goatessence.com/products/jacket-ge0014",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/241225_GS_01.jpg?v=1756197413"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n3\t67\t59\t65\t62"
+  },
+  {
+   "key": "melton-long-coat",
+   "title": "MELTON LONG COAT",
+   "kind": "coat",
+   "url": "https://goatessence.com/products/wool-long-coat-ge0012",
+   "price": 75000,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "F"
+     ],
+     "price": 75000,
+     "url": "https://goatessence.com/products/wool-long-coat-ge0012",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/7.1_FLAGSTUFF6486.jpg?v=1748242624"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\nF\t124\t47\t57.5\t67.5"
+  },
+  {
+   "key": "short-jacket",
+   "title": "SHORT JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/short-jacket-ge0010",
+   "price": 21990,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "2"
+     ],
+     "price": 21990,
+     "url": "https://goatessence.com/products/short-jacket-ge0010",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/7.1_FLAGSTUFF6509.jpg?v=1756197572"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n2\t50\t50\t64\t55"
+  },
+  {
+   "key": "cotton-jacket",
+   "title": "COTTON JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/cotton-jacket-ge0059",
+   "price": 38500,
+   "colors": [
+    {
+     "name": "WHITE",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 38500,
+     "url": "https://goatessence.com/products/cotton-jacket-ge0059",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260307_01.jpg?v=1776332653"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 38500,
+     "url": "https://goatessence.com/products/cotton-jacket-ge0059",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260307_04.jpg?v=1776332653"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t袖丈\n1\t60.5\t52.5\t60\n2\t62.5\t54\t61\n3\t64.3\t56.4\t62.5"
+  },
+  {
+   "key": "knit-rider-jacket",
+   "title": "KNIT RIDER JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/knit-rider-jacket-ge0065",
+   "price": 39600,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 39600,
+     "url": "https://goatessence.com/products/knit-rider-jacket-ge0065",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_1006_07.jpg?v=1791280194"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "2"
+     ],
+     "price": 39600,
+     "url": "https://goatessence.com/products/knit-rider-jacket-ge0065",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_1006_01.jpg?v=1791280194"
+    },
+    {
+     "name": "RED",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 39600,
+     "url": "https://goatessence.com/products/knit-rider-jacket-ge0065",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_1006_04.jpg?v=1791280195"
+    }
+   ],
+   "text": "サイズ\t着丈\t肩幅\t身幅\t袖丈\n2\t58\t46\t55\t52.5\n3\t61\t48\t58\t54.5"
+  },
+  {
+   "key": "double-zip-hooded-down-jacket",
+   "title": "DOUBLE-ZIP HOODED DOWN JACKET",
+   "kind": "jacket",
+   "url": "https://goatessence.com/products/double-zip-hooded-down-jacket-ge0063",
+   "price": 49500,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "3"
+     ],
+     "price": 49500,
+     "url": "https://goatessence.com/products/double-zip-hooded-down-jacket-ge0063",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/261201_01.jpg?v=1796708101"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 49500,
+     "url": "https://goatessence.com/products/double-zip-hooded-down-jacket-ge0063",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/261201_06.jpg?v=1796708101"
+    }
+   ],
+   "text": "サイズ\t着丈\t胸囲\t裄丈\n1\t63\t114\t86.5\n2\t65\t118\t89\n3\t67\t122\t91.5"
+  },
+  {
+   "key": "layered-waist-flare-denim-pants",
+   "title": "LAYERED WAIST FLARE DENIM PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/layered-waist-flare-denim-pants-ge0067",
+   "price": 34100,
+   "colors": [
+    {
+     "name": "BLUE",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 34100,
+     "url": "https://goatessence.com/products/layered-waist-flare-denim-pants-ge0067",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260829_17.jpg?v=1788249481"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 34100,
+     "url": "https://goatessence.com/products/layered-waist-flare-denim-pants-ge0067",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260829_20.jpg?v=1788249481"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t76.5\t28.5\t74.8\t33.5\n2\t80\t29\t77\t35\n3\t83.5\t29.5\t78.5\t35.5"
+  },
+  {
+   "key": "tuck-curve-wide-shorts",
+   "title": "TUCK CURVE WIDE SHORTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/tuck-curve-wide-shorts-ge0056",
+   "price": 31900,
+   "colors": [
+    {
+     "name": "BEIGE",
+     "sizes": [
+      "2"
+     ],
+     "price": 31900,
+     "url": "https://goatessence.com/products/tuck-curve-wide-shorts-ge0056",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_020.jpg?v=1776332734"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 31900,
+     "url": "https://goatessence.com/products/tuck-curve-wide-shorts-ge0056",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_017.jpg?v=1776332734"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 31900,
+     "url": "https://goatessence.com/products/tuck-curve-wide-shorts-ge0056",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_023.jpg?v=1776332734"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t75.4\t31.5\t42.5\t35\n2\t79.5\t32\t43.7\t36"
+  },
+  {
+   "key": "tuck-curve-wide-pants",
+   "title": "TUCK CURVE WIDE PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/tuck-curve-wide-pants-ge0055",
+   "price": 34100,
+   "colors": [
+    {
+     "name": "BEIGE",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 34100,
+     "url": "https://goatessence.com/products/tuck-curve-wide-pants-ge0055",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_029.jpg?v=1776332766"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t75\t31.5\t69.4\t33\n2\t80\t32\t71.6\t34.3"
+  },
+  {
+   "key": "double-pocket-baggy-shorts",
+   "title": "DOUBLE POCKET BAGGY SHORTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/double-pocket-baggy-shorts-ge0054",
+   "price": 31900,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 31900,
+     "url": "https://goatessence.com/products/double-pocket-baggy-shorts-ge0054",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_043.jpg?v=1773054805"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 31900,
+     "url": "https://goatessence.com/products/double-pocket-baggy-shorts-ge0054",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_040.jpg?v=1773054805"
+    },
+    {
+     "name": "BEIGE",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 31900,
+     "url": "https://goatessence.com/products/double-pocket-baggy-shorts-ge0054",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_035.jpg?v=1773054805"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t75\t31.5\t38.5\t35.8\n2\t80\t32\t40\t36.8\n3\t84\t32.8\t41\t37.8"
+  },
+  {
+   "key": "double-pocket-wide-pants",
+   "title": "DOUBLE POCKET WIDE PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/double-pockets-wide-pants-ge0053",
+   "price": 34100,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 34100,
+     "url": "https://goatessence.com/products/double-pockets-wide-pants-ge0053",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_054.jpg?v=1773054780"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 34100,
+     "url": "https://goatessence.com/products/double-pockets-wide-pants-ge0053",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_046.jpg?v=1773054780"
+    },
+    {
+     "name": "BEIGE",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 34100,
+     "url": "https://goatessence.com/products/double-pockets-wide-pants-ge0053",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_051.jpg?v=1773054780"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t75.8\t31.5\t69.5\t33\n2\t80\t32\t71.5\t34\n3\t84\t32.5\t74\t35"
+  },
+  {
+   "key": "cotton-baggy-shorts",
+   "title": "COTTON BAGGY SHORTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/cotton-baggy-shorts-ge0058",
+   "price": 29700,
+   "colors": [
+    {
+     "name": "WHITE",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 29700,
+     "url": "https://goatessence.com/products/cotton-baggy-shorts-ge0058",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260307_13.jpg?v=1776332676"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 29700,
+     "url": "https://goatessence.com/products/cotton-baggy-shorts-ge0058",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260307_16.jpg?v=1776332676"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t81\t34\t46\t38\n2\t86\t34.5\t47.5\t39\n3\t89\t35\t48\t40"
+  },
+  {
+   "key": "cotton-baggy-pants",
+   "title": "COTTON BAGGY PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/cotton-baggy-pants-ge0057",
+   "price": 33000,
+   "colors": [
+    {
+     "name": "WHITE",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 33000,
+     "url": "https://goatessence.com/products/cotton-baggy-pants-ge0057",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260307_07.jpg?v=1773031401"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 33000,
+     "url": "https://goatessence.com/products/cotton-baggy-pants-ge0057",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260307_12.jpg?v=1773031401"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t80\t30\t71\t34\n2\t84\t30.5\t73.5\t35\n3\t88\t31\t75\t36"
+  },
+  {
+   "key": "denim-shorts",
+   "title": "DENIM SHORTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/denim-shorts-ge0047",
+   "price": 37400,
+   "colors": [
+    {
+     "name": "NAVY",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 37400,
+     "url": "https://goatessence.com/products/denim-shorts-ge0047",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/250925_GS_007.jpg?v=1761039913"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t81\t30.5\t47.5\t39\n2\t82\t31\t50\t39.5\n3\t83\t31.5\t52.5\t40"
+  },
+  {
+   "key": "denim-pants",
+   "title": "DENIM PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/denim-pants-ge0046",
+   "price": 41800,
+   "colors": [
+    {
+     "name": "NAVY",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 41800,
+     "url": "https://goatessence.com/products/denim-pants-ge0046",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/250925_GS_004.jpg?v=1761040009"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t84\t30.5\t73.5\t35\n2\t86\t31\t76\t35.5\n3\t88\t31.5\t78.5\t36"
+  },
+  {
+   "key": "balloon-pants",
+   "title": "BALLOON PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/balloon-pants-ge0043",
+   "price": 29700,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 29700,
+     "url": "https://goatessence.com/products/balloon-pants-ge0043",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_057.jpg?v=1771404682"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 29700,
+     "url": "https://goatessence.com/products/balloon-pants-ge0043",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_063.jpg?v=1771404682"
+    },
+    {
+     "name": "BEIGE",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 29700,
+     "url": "https://goatessence.com/products/balloon-pants-ge0043",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_260212_01_060.jpg?v=1771404682"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t78\t33\t71\t32\n2\t80\t33.5\t73.5\t32.5\n3\t82\t34\t76\t33"
+  },
+  {
+   "key": "slacks-shorts",
+   "title": "SLACKS (SHORTS)",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/slacks-shorts-ge0039",
+   "price": 35200,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 35200,
+     "url": "https://goatessence.com/products/slacks-shorts-ge0039",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_36.jpg?v=1761885843"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 35200,
+     "url": "https://goatessence.com/products/slacks-shorts-ge0039",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_39.jpg?v=1761885843"
+    },
+    {
+     "name": "BEIGE",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 35200,
+     "url": "https://goatessence.com/products/slacks-shorts-ge0039",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_31.png?v=1761885843"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t78\t29.5\t47\t39\n2\t80\t30\t49.5\t39.5\n3\t82\t30.5\t52\t40"
+  },
+  {
+   "key": "slacks-baggy",
+   "title": "SLACKS (BAGGY)",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/slacks-baggy-ge0038",
+   "price": 38500,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 38500,
+     "url": "https://goatessence.com/products/slacks-baggy-ge0038",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_11.jpg?v=1761814079"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "2"
+     ],
+     "price": 38500,
+     "url": "https://goatessence.com/products/slacks-baggy-ge0038",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_15.jpg?v=1761968658"
+    },
+    {
+     "name": "BEIGE",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 38500,
+     "url": "https://goatessence.com/products/slacks-baggy-ge0038",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_07.png?v=1761885949"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t78\t33\t74\t34\n2\t80\t33.5\t76.5\t34.5\n3\t82\t34\t79\t35"
+  },
+  {
+   "key": "slacks-flare",
+   "title": "SLACKS (FLARE)",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/slacks-flare-ge0040",
+   "price": 38500,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "3"
+     ],
+     "price": 38500,
+     "url": "https://goatessence.com/products/slacks-flare-ge0040",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_23.jpg?v=1761843510"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 38500,
+     "url": "https://goatessence.com/products/slacks-flare-ge0040",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_27.jpg?v=1761843510"
+    },
+    {
+     "name": "BEIGE",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 38500,
+     "url": "https://goatessence.com/products/slacks-flare-ge0040",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/GS_2000_2400_251030_19.png?v=1761885586"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t78\t31\t76\t33\n2\t80\t31.5\t78.5\t33.5\n3\t82\t32\t81\t34"
+  },
+  {
+   "key": "tuck-side-pocket-pants",
+   "title": "TUCK SIDE POCKET PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/tuck-side-pocket-pants-ge0016",
+   "price": 26990,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "2"
+     ],
+     "price": 26990,
+     "url": "https://goatessence.com/products/tuck-side-pocket-pants-ge0016",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/241225_GS_016.jpg?v=1757658214"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1"
+     ],
+     "price": 26990,
+     "url": "https://goatessence.com/products/tuck-side-pocket-pants-ge0016",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/241225_GS_021.jpg?v=1756194640"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t78\t33.5\t73.5\t34.5\n2\t80\t34\t76\t35"
+  },
+  {
+   "key": "tuck-wide-denim-pants",
+   "title": "TUCK WIDE DENIM PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/tuck-wide-denim-pants-ge0005",
+   "price": 24000,
+   "colors": [
+    {
+     "name": "BLUE",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 24000,
+     "url": "https://goatessence.com/products/tuck-wide-denim-pants-ge0005",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/7.1_FLAGSTUFF6531.jpg?v=1756194916"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n2\t76\t34\t76\t35\n3\t80\t34.5\t78.5\t36"
+  },
+  {
+   "key": "tuck-wide-pants",
+   "title": "TUCK WIDE PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/tuck-wide-pants-ge0001",
+   "price": 22000,
+   "colors": [
+    {
+     "name": "BROWN",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 22000,
+     "url": "https://goatessence.com/products/tuck-wide-pants-ge0001",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/022A3652_a7f2f7b9-68bd-4710-a92f-9a1cc1486cff.jpg?v=1757664509"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n2\t76\t34\t76\t35\n3\t80\t34.5\t78.5\t36"
+  },
+  {
+   "key": "tuck-flare-pants",
+   "title": "TUCK FLARE PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/tuck-flare-pants-ge0004",
+   "price": 22000,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "2",
+      "3"
+     ],
+     "price": 22000,
+     "url": "https://goatessence.com/products/tuck-flare-pants-ge0004",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/7.1FLAGSTUFF6528.jpg?v=1770873878"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n2\t80\t30\t77\t33\n3\t84\t30.5\t79.5\t34"
+  },
+  {
+   "key": "side-slit-wide-pants",
+   "title": "SIDE SLIT WIDE PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/side-slit-wide-pants-ge0017",
+   "price": 25300,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 25300,
+     "url": "https://goatessence.com/products/side-slit-wide-pants-ge0017",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/250418_GS_013.jpg?v=1757658183"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t80\t30.5\t73.5\t35\n2\t82\t31\t76\t35.5\n3\t84\t31.5\t78.5\t36"
+  },
+  {
+   "key": "tuck-curved-wide-pants-aw26",
+   "title": "(AW26) TUCK CURVED WIDE PANTS",
+   "kind": "pants",
+   "url": "https://goatessence.com/products/tuck-curved-wide-pants-ge0068",
+   "price": 36300,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 36300,
+     "url": "https://goatessence.com/products/tuck-curved-wide-pants-ge0068",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/261204_04.jpg?v=1796875538"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2",
+      "3"
+     ],
+     "price": 36300,
+     "url": "https://goatessence.com/products/tuck-curved-wide-pants-ge0068",
+     "image": "https://cdn.shopify.com/s/files/1/0624/2480/9609/files/261204_01.jpg?v=1796875538"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\t裾幅\n1\t76\t31.5\t69.5\t33\n2\t79\t32\t72\t34\n3\t84\t32.5\t73.5\t35"
+  }
+ ]
+}

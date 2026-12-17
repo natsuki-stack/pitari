@@ -58,7 +58,7 @@ export function render(root) {
   </section>
 
   <section class="about" aria-label="このアプリについて">
-    <p class="meta" style="margin:0 0 6px">PITARI ・ v1.4 ・ Demo</p>
+    <p class="meta" style="margin:0 0 6px">PITARI ・ v1.5 ・ Demo</p>
     <p style="margin:0">写真・サイズ・判定の記録は、すべてこの端末の中だけに保存され、どこにも送られません。スクショの文字の読み取りも端末の中で行います。判定や着用イメージは目安です。ブランドによって測り方が違うことがあります。</p>
     <p style="margin:8px 0 0">フォント：<a href="licenses/Anton-OFL.txt" target="_blank" rel="noopener">Anton</a>・<a href="licenses/Fraunces-OFL.txt" target="_blank" rel="noopener">Fraunces</a>・<a href="licenses/IBMPlexMono-OFL.txt" target="_blank" rel="noopener">IBM Plex Mono</a>（SIL Open Font License）／3D：<a href="licenses/three.js-MIT.txt" target="_blank" rel="noopener">three.js</a>（MIT License）／写真の文字の読み取り：<a href="licenses/tesseract.js-Apache-2.0.txt" target="_blank" rel="noopener">Tesseract.js・Tesseract OCR</a>（Apache License 2.0）</p>
   </section>`;

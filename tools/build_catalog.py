@@ -1,11 +1,11 @@
-# 使い方：python3 tools/build_catalog.py（catalog/ の3つのファイルを作り直す。データを集め直したら、この中の数値と在庫を書きかえる）
+# 使い方：python3 tools/build_catalog.py（catalog/ のファイルを作り直す。データを集め直したら、この中の数値と在庫、tools/catalog_data/ を書きかえる）
 # ブランドのカタログ（catalog/*.json）を作る。データは各ブランドの公式オンラインストア（Shopify）から 2026-12-18 に集めたもの
 # ・服だけ（靴・バッグ・小物・ベストは除く）、在庫のあるサイズだけ。全サイズ売り切れの商品は入れない
 # ・同じ服の色違いは1つにまとめ、色ごとに在庫のあるサイズ・値段・商品ページ・画像を持つ
 import json, pathlib
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'catalog'
 AT = '2026-12-18'
-ORDER = ['S', 'M', 'L', 'XL', '1', '2', '3']
+ORDER = ['S', 'M', 'L', 'XL', 'F', '0', '1', '2', '3', '4', '30', '32', '34', '36', '38']
 
 def table(cols, sizes, keep):
     head = 'サイズ\t' + '\t'.join(cols)
@@ -19,7 +19,8 @@ def item(key, title, kind, cols, sizes, colors, shop, img):
     keep = set()
     out_colors = []
     for name, handle, price, image, avail in colors:
-        avail = [s for s in avail if s in sizes]
+        lost = [s for s in avail if s not in sizes]
+        assert not lost, (key, name, lost)  # 在庫のあるサイズは必ず寸法表にある
         if not avail:
             continue
         keep |= set(avail)
@@ -69,6 +70,60 @@ jieda = [
       ('BROWN CHECK', 'engineered-tairoled-jacket-brown-check', 46200, '7B5A7973.jpg?v=1785750130', ['1', '2'])]),
     ('jieda-oar-engineered-denim-jacket', 'JIEDA×OAR ENGINEERED DENIM JACKET', 'jacket', T3, {'1': [64.5, 56, 88], '2': [65, 60, 90]},
      [('INDIGO', 'jieda-oar-enginered-denim-jacket', 55000, 'IMG_5714_4c2deceb-ca6b-446b-b381-4c87840ead3e.jpg?v=1772674416', ['1', '2'])]),
+]
+
+# ---- JIEDA のボトムス（https://jieda.jp/collections/bottoms） ----
+# 「腿幅」はわたり幅。「ウエスト68cm~」のようなゴムのウエスト（のびる）は、ウエストを比べない
+PJ = ['ウエスト', '股上', '股下', 'わたり幅', '裾幅']
+PJE = ['股上', '股下', 'わたり幅', '裾幅']
+jieda_bottoms = [
+    ('draping-chino-pants', 'DRAPING CHINO PANTS', 'pants', PJ, {'1': [78, 33, 72, 33, 27], '2': [82, 34, 75, 34, 27.5]},
+     [('BLACK', 'draping-chino-pants', 33000, 'image_60c60e42-be83-4170-90d4-5672b07a8d7f.jpg?v=1789017592', ['1']),
+      ('BEIGE', 'draping-chino-pants-4', 33000, 'image_771ec8c0-0b26-48ec-a0c3-90a2fbf98892.jpg?v=1789017991', ['1']),
+      ('BROWN', 'draping-chino-pants-3', 33000, 'image_5d2c2d88-3b23-4d8d-bb00-69c6931824eb.jpg?v=1789017649', ['1'])]),
+    ('draping-tuck-slacks', 'DRAPING TUCK SLACKS', 'pants', PJ, {'1': [80, 31.5, 71, 33, 24], '2': [84, 32, 73, 34, 26]},
+     [('GRAY', 'draping-tuck-slacks-2', 41800, 'image_106b06fb-11d3-4f17-804f-5212b3aeb7ee.jpg?v=1789018611', ['1', '2']),
+      ('BROWN', 'draping-tuck-slacks-1', 41800, 'image_9f2696df-ef2d-4b0c-b9f6-8c36fa8a4749.jpg?v=1789018572', ['2']),
+      ('BLACK', 'draping-tuck-slacks', 41800, 'image_4bec4e3f-4a34-403f-9867-6c26cb469f62.jpg?v=1789018511', ['1', '2'])]),
+    ('engineered-draping-flare-corduroy-pants', 'ENGINEERED DRAPING FLARE CORDUROY PANTS', 'pants', PJ, {'1': [78, 32.5, 75, 31, 27.5], '2': [82, 33, 77, 33, 29.5]},
+     [('GRAY', 'engineered-draping-flare-corduroy-pants-1', 37400, 'image_8c0ac134-b4c9-4f2e-84dd-cc46c7f78ed0.jpg?v=1789018428', ['1', '2']),
+      ('DARK GRAY', 'engineered-draping-flare-corduroy-pants', 37400, 'image_40fccbce-a903-469c-91d8-42cb71aab0d5.jpg?v=1789018390', ['2'])]),
+    ('used-wash-engineered-draped-flare-denim-pants', 'USED WASH ENGINEERED DRAPED FLARE DENIM PANTS', 'pants', PJ, {'1': [76, 32, 72, 31, 28], '2': [80, 33, 74, 33, 30]},
+     [('INDIGO', 'used-wash-engineered-draped-flare-denim-pants-1', 44000, 'image_de5ecf74-11e2-45bc-98e3-e2bc380348d8.jpg?v=1789018280', ['1']),
+      ('BLACK', 'used-wash-engineered-draped-flare-denim-pants', 44000, 'image_6a26aaa2-90b5-4bee-8148-8ec26d490488.jpg?v=1789018233', ['1', '2'])]),
+    ('engineered-draping-flare-denim-pants', 'ENGINEERED DRAPING FLARE DENIM PANTS', 'pants', PJ, {'1': [76, 33.5, 76, 32, 29], '2': [80, 35, 79, 33.5, 29.5]},
+     [('INDIGO', 'engineered-draping-flare-denim-pants-1', 33000, '7B5A9129_f79f0f78-279f-4869-953e-93cfa110c0eb.png?v=1789957238', ['1'])]),
+    ('vintage-feel-draped-denim-pants', 'VINTAGE-FEEL DRAPED DENIM PANTS', 'pants', PJ, {'1': [78, 34, 74, 33.5, 27], '2': [82, 34, 77, 34, 27]},
+     [('INDIGO', 'vintage-feel-draped-denim-pants-1', 37400, 'image_9d79e765-3082-4551-a84f-36f62992788e.jpg?v=1789017521', ['1', '2']),
+      ('BLACK', 'vintage-feel-draped-denim-pants', 37400, 'image_835306c1-b5d6-4834-bd40-7355e35530ad.jpg?v=1789017476', ['1', '2'])]),
+    ('draping-denim-pants', 'DRAPING DENIM PANTS', 'pants', PJ, {'1': [80, 34, 76, 33.5, 27.5], '2': [84, 35, 78, 34, 28.5]},
+     [('INDIGO', 'draping-denim-pants-3', 33000, 'image_0f2fe81d-9330-4296-ac6b-3c9acce488c3.jpg?v=1789017399', ['1', '2']),
+      ('BLACK', 'draping-denim-pants-2', 33000, 'image_6bcbf8ea-a182-4013-b526-07bb88a713bc.jpg?v=1789017355', ['1', '2'])]),
+    ('cut-off-double-knee-denim-pants', 'CUT OFF DOUBLE KNEE DENIM PANTS', 'pants', PJ, {'1': [80, 34, 73, 33, 28], '2': [84, 35, 75, 34, 29]},
+     [('INDIGO', 'cut-off-double-knee-denim-pants-1', 33000, 'image_48e3b48f-13a0-4af8-9007-41060f1a67e2.jpg?v=1789017260', ['2']),
+      ('BLACK', 'cut-off-double-knee-denim-pants', 33000, 'image_9cb4cb22-ee42-4b7c-9bd5-8f14a97ff74a.jpg?v=1789017222', ['1', '2'])]),
+    ('3d-easy-slacks', '3D EASY SLACKS', 'pants', PJE, {'1': [36, 69, 34, 29], '2': [37, 70, 35, 30]},
+     [('BLACK STRIPE', '3d-easy-slacks', 33000, '7B5A8136.jpg?v=1787818046', ['1', '2']),
+      ('BROWN CHECK', '3d-easy-slacks-brown-check', 33000, '7B5A8129.jpg?v=1787818742', ['1', '2'])]),
+    ('3d-stripe-cutting-pants', '3D STRIPE CUTTING PANTS', 'pants', PJ, {'1': [84, 27, 76, 34, 26], '2': [86, 27, 78, 35, 26], '3': [88, 28, 80, 36, 27]},
+     [('BLACK', '3d-stripe-cutting-pants-2', 27500, 'image_81f391e2-84ef-4ee2-98c9-b94a31e2e33f.jpg?v=1786432916', ['1', '2']),
+      ('NAVY', '3d-stripe-cutting-pants-1', 27500, 'image_b57266e7-a821-4eae-8059-a87e3977bf12.jpg?v=1786432868', ['2']),
+      ('GRAY', '3d-stripe-cutting-pants', 27500, 'image_3ef120c8-dc54-4e69-8b0b-78def7cc0f82.jpg?v=1786432810', ['2'])]),
+    ('3d-cutting-pants', '3D CUTTING PANTS', 'pants', PJ, {'1': [84, 27, 76, 34, 26], '2': [86, 27, 78, 35, 26], '3': [88, 28, 80, 36, 27]},
+     [('GRAY', '3d-cutting-pants-2', 27500, 'image_ee5f49fd-ce83-4e7b-802b-a8116eb5d143.jpg?v=1786432688', ['1', '2'])]),
+    ('3d-cutting-denim-pants', '3D CUTTING DENIM PANTS', 'pants', PJ, {'1': [80, 27, 76, 34, 25], '2': [84, 28, 78, 35, 26], '3': [88, 28, 80, 36, 27]},
+     [('BLACK', '3d-cutting-denim-pants-3', 29700, 'image_11752182-a621-4d8d-a571-633d30a9e688.jpg?v=1786432454', ['3']),
+      ('INDIGO', '3d-cutting-denim-pants-2', 29700, 'image_0c142ccf-7eaf-4ba6-9e60-66f6d551371c.jpg?v=1786432380', ['1', '2'])]),
+    ('tengu-trousers', 'Tengu Trousers', 'pants', PJ, {'30': [82, 30, 68, 32, 30], '32': [86, 31, 69, 33, 31], '34': [90, 32, 70, 34, 32], '36': [94, 33, 71, 35, 33], '38': [98, 34, 72, 36, 34]},
+     [('GRAY', 'tengu-trousers', 19800, 'eoe114.png?v=1782792453', ['30', '32', '34', '36'])]),
+    ('raijin-utility-short', 'Raijin Utility Short', 'pants', PJ, {'30': [84, 36, 36, 35, 31], '32': [88, 37, 37, 36, 32], '34': [92, 38, 38, 37, 33], '36': [96, 39, 39, 38, 34], '38': [100, 40, 40, 39, 35]},
+     [('NAVY', 'raijin-utility-short', 17600, 'eoe16.png?v=1782791906', ['30', '32', '34', '36'])]),
+    ('3d-3-4-fade-pique-pants', '3D 3/4 FADE PIQUE PANTS', 'pants', PJ, {'1': [80, 35, 37, 35, 32], '2': [84, 36, 38, 36, 34]},
+     [('OFF WHITE', '3d-3-4-fade-pique-pants', 17160, '0I3A9864.jpg?v=1772674211', ['1'])]),
+    ('jieda-oar-3d-denim', 'JIEDA×OAR 3D DENIM', 'pants', PJ, {'1': [78, 29, 77, 29, 29], '2': [80, 30, 79, 31, 30]},
+     [('INDIGO', 'jieda-oar-3d-denim', 27500, 'IMG_5392.jpg?v=1772674519', ['1', '2'])]),
+    ('stripe-wide-one-tuck-pants', 'STRIPE WIDE ONE TUCK PANTS', 'pants', PJ, {'1': [82, 29, 68, 35, 30], '2': [84, 30, 69, 36, 31]},
+     [('NAVY', 'stripe-wide-one-tuck-pants-nav', 26400, 'DSCF7122.jpg?v=1765432978', ['2'])]),
 ]
 
 # ---- amomento（https://amomento.jp/collections/men） ----
@@ -233,6 +288,144 @@ amomento = [
      [('khaki', 'lambskin-shearling-jumper-khaki-men-26fw-2', 334400, 'AM26FWM13JPKH_M_1.jpg?v=1791873660', ['S', 'M'])]),
 ]
 
+# ---- GOAT ESSENCE（https://goatessence.com/collections/tops ・ /bottoms ・ /outer） ----
+# 商品説明の寸法表（cm）。身幅は平置き。ダウンジャケットの「身幅 114〜」は一周の値なので胸囲として読む。
+# 肩幅がなく裄丈と袖丈の両方がある服（ZIP HOODIE）は裄丈で比べる。除外：ベスト・肩に掛けるニット・寸法の載っていない服・全サイズ売り切れ
+GS, GI = 'https://goatessence.com/products/', 'https://cdn.shopify.com/s/files/1/0624/2480/9609/files/'
+GT4 = ['着丈', '肩幅', '身幅', '袖丈']
+GTY = ['着丈', '身幅', '裄丈']
+GTC = ['着丈', '胸囲', '裄丈']
+GT3S = ['着丈', '肩幅', '袖丈']
+GP = ['ウエスト', '股上', '股下', '裾幅']
+def g(key, title, kind, cols, sizes, handle, price, colors):
+    return (key, title, kind, cols, sizes, [(n, handle, price, img, av) for n, img, av in colors])
+goat = [
+    # tops
+    g('curved-zip-hoodie', 'CURVED-ZIP HOODIE', 'hoodie', GTY, {'1': [63.5, 67, 87], '2': [65, 69.5, 89], '3': [67, 72.3, 92]}, 'curved-zip-hoodie-ge0069', 25200,
+      [('GRAY', 'GS_2000_2400_260829_01.jpg?v=1788255385', ['3']), ('CHARCOAL', 'GS_2000_2400_260829_05.jpg?v=1788255385', ['2', '3'])]),
+    g('layered-curved-cardigan', 'LAYERED CURVED CARDIGAN', 'knit', GT4, {'2': [58, 40, 47, 64], '3': [61, 42, 50, 65]}, 'layered-curved-cardigan-ge0072', 19800,
+      [('RED', 'GS_2000_2400_260829_13.jpg?v=1789458463', ['2', '3']), ('GRAY', 'GS_2000_2400_260829_09.jpg?v=1789458463', ['2', '3']), ('BLACK', 'GS_2000_2400_260829_15.jpg?v=1789458463', ['2', '3'])]),
+    g('fencer-knit-l-s', 'FENCER KNIT L/S', 'knit', GT4, {'2': [60, 44, 48, 68], '3': [63, 46, 51, 69]}, 'fencer-knit-l-s-ge0070', 17600,
+      [('GRAY', 'GS_2000_2400_260816_06.jpg?v=1786946363', ['2']), ('RED', 'GS_2000_2400_260816_09.jpg?v=1786946363', ['2']), ('BLACK x WHITE', 'GS_2000_2400_260816_04.jpg?v=1786946363', ['2', '3'])]),
+    g('zip-hoodie', 'ZIP HOODIE', 'hoodie', GTY, {'1': [50, 59, 93], '2': [53, 61, 95], '3': [56, 63, 97]}, 'zip-hoodie-ge0045', 19800,
+      [('RED', 'GS_2000_2400_251030_46.jpg?v=1764128499', ['1']), ('GRAY', 'GS_2000_2400_251030_49.jpg?v=1764128499', ['1', '2']), ('BLACK', 'GS_2000_2400_251030_43_39c0bc54-71df-4a2b-89bf-63b4c8b02569.png?v=1763643598', ['1'])]),
+    g('alpaca-v-neck-knit-sweater', 'ALPACA V-NECK KNIT SWEATER', 'knit', GT4, {'2': [63, 58.5, 64, 62], '3': [65, 60, 67, 63]}, 'alpaca-v-neck-knit-sweater-ge0029', 46200,
+      [('GRAY', 'GS_2000_2400_250928_09.jpg?v=1761040395', ['2', '3']), ('BLACK', 'GS_2000_2400_250928_07.jpg?v=1761040395', ['2', '3']), ('BROWN', 'GS_2000_2400_250928_11.jpg?v=1761040395', ['2', '3'])]),
+    g('mohair-knit-polo-shirt', 'MOHAIR KNIT POLO SHIRT', 'knit', GT4, {'2': [56, 50, 54, 59], '3': [59, 52, 57, 60]}, 'mohair-knit-polo-shirt-ge0033', 23100,
+      [('LIGHT BLUE', 'GS_2000_2400_250928_01.jpg?v=1761843425', ['3']), ('GRAY', 'GS_2000_2400_250928_03.jpg?v=1761843425', ['3']), ('BLACK', 'GS_2000_2400_250928_05.jpg?v=1761040307', ['2', '3'])]),
+    g('knit-polo-shirt', 'KNIT POLO SHIRT', 'knit', GT4, {'2': [60, 42, 48.5, 21], '3': [63, 43, 51.5, 22]}, 'knit-polo-shirt-ge0024', 17600,
+      [('BLACK', '250418_GS_039.jpg', ['2', '3'])]),
+    g('open-collar-shirt', 'OPEN COLLAR SHIRT', 'shirt', GT4, {'2': [64, 45.5, 55, 24], '3': [67, 47.5, 57, 26]}, 'open-collar-shirt-ge0027', 19800,
+      [('WHITE', 'IMG_3263.jpg', ['2', '3']), ('BLACK', 'IMG_3261.jpg', ['2', '3'])]),
+    g('layered-shirt', 'LAYERED SHIRT', 'shirt', GT4, {'2': [67, 49, 62, 60], '3': [70, 51, 64, 62]}, 'layered-shirt-ge0018', 22000,
+      [('WHITE', '250418_GS_007.jpg', ['3'])]),
+    g('curved-shirt', 'CURVED SHIRT', 'shirt', GT4, {'1': [61, 43, 53, 57], '2': [64, 45, 55, 59], '3': [67, 47, 57, 61]}, 'curved-shirts-ge0076', 19800,
+      [('BLUE', 'GS_2000_2400_1006_16.jpg', ['2', '3']), ('WHITE', 'GS_2000_2400_1006_13.jpg', ['1', '2']), ('BLACK', 'GS_2000_2400_1006_10.jpg', ['1', '2', '3'])]),
+    # outer
+    g('denim-jacket', 'DENIM JACKET', 'jacket', GT4, {'1': [61, 52, 61, 59], '2': [64, 54, 63, 61], '3': [67, 56, 65, 63]}, 'denim-jacket-ge0048', 58300,
+      [('NAVY', '250925_GS_001_deb27535-41ac-4f53-8efd-5e718e452656.jpg?v=1761039953', ['1', '2'])]),
+    g('bomber-jacket', 'BOMBER JACKET', 'jacket', GT4, {'1': [60.5, 49.5, 63, 76], '2': [63.5, 51.5, 65, 78], '3': [66.5, 53.5, 67, 80]}, 'bomber-jacket-ge0042', 38500,
+      [('GRAY', 'GS_2000_2400_251030_70.jpg?v=1763121992', ['1']), ('FUR', 'GS_2000_2400_251030_66.jpg?v=1763356633', ['1'])]),
+    g('cropped-jacket', 'CROPPED JACKET', 'jacket', GT4, {'1': [59, 48, 54, 60.5], '2': [62, 50, 56, 62.5], '3': [65, 52, 58, 64.5]}, 'cropped-jacket-ge0037', 39600,
+      [('BLACK', 'GS_2000_2400_251030_75.jpg?v=1761885313', ['1', '2', '3']), ('GRAY', 'GS_2000_2400_251030_78.jpg?v=1761885313', ['1', '2', '3']), ('BEIGE', 'GS_2000_2400_251030_72.png?v=1761885313', ['1', '2', '3'])]),
+    g('stand-collar-jacket', 'STAND COLLAR JACKET', 'jacket', GTY, {'1': [56, 50, 86], '2': [59, 52, 88], '3': [62, 54, 90]}, 'stand-collar-jacket-ge0036', 39600,
+      [('BLACK', 'GS_2000_2400_251030_01.jpg?v=1761814459', ['1', '2', '3']), ('GRAY', 'GS_2000_2400_251030_03.jpg?v=1761814459', ['1', '2'])]),
+    g('motorcycle-knit-jacket', 'MOTORCYCLE KNIT JACKET', 'jacket', GT4, {'F': [60, 66, 63, 47]}, 'motorcycle-knit-jacket-ge0030', 47300,
+      [('KHAKI', 'GS_2000_2400_251030_62.jpg?v=1764128545', ['F']), ('GRAY', 'GS_2000_2400_251030_58.jpg?v=1764128545', ['F']), ('BLACK', 'GS_2000_2400_251030_60.jpg?v=1764128545', ['F'])]),
+    g('knit-jacket', 'KNIT JACKET', 'jacket', GT4, {'F': [60, 55, 61.5, 61]}, 'knit-jacket-ge0013', 26990,
+      [('BLACK', '241208_GS_01.jpg?v=1748242595', ['F'])]),
+    g('blend-jacket', 'BLEND JACKET', 'jacket', GT4, {'2': [64, 57, 63, 60], '3': [67, 59, 65, 62]}, 'jacket-ge0014', 26900,
+      [('BLACK', '241225_GS_01.jpg?v=1756197413', ['3'])]),
+    g('melton-long-coat', 'MELTON LONG COAT', 'coat', GT4, {'F': [124, 47, 57.5, 67.5]}, 'wool-long-coat-ge0012', 75000,
+      [('BLACK', '7.1_FLAGSTUFF6486.jpg?v=1748242624', ['F'])]),
+    g('short-jacket', 'SHORT JACKET', 'jacket', GT4, {'2': [50, 50, 64, 55], '3': [53, 54, 66, 57]}, 'short-jacket-ge0010', 21990,
+      [('GRAY', '7.1_FLAGSTUFF6509.jpg?v=1756197572', ['2'])]),
+    g('cotton-jacket', 'COTTON JACKET', 'jacket', GT3S, {'1': [60.5, 52.5, 60], '2': [62.5, 54, 61], '3': [64.3, 56.4, 62.5]}, 'cotton-jacket-ge0059', 38500,
+      [('WHITE', 'GS_2000_2400_260307_01.jpg?v=1776332653', ['1', '2', '3']), ('BLACK', 'GS_2000_2400_260307_04.jpg?v=1776332653', ['1', '2', '3'])]),
+    g('knit-rider-jacket', 'KNIT RIDER JACKET', 'jacket', GT4, {'2': [58, 46, 55, 52.5], '3': [61, 48, 58, 54.5]}, 'knit-rider-jacket-ge0065', 39600,
+      [('BLACK', 'GS_2000_2400_1006_07.jpg?v=1791280194', ['2', '3']), ('GRAY', 'GS_2000_2400_1006_01.jpg?v=1791280194', ['2']), ('RED', 'GS_2000_2400_1006_04.jpg?v=1791280195', ['2', '3'])]),
+    g('double-zip-hooded-down-jacket', 'DOUBLE-ZIP HOODED DOWN JACKET', 'jacket', GTC, {'1': [63, 114, 86.5], '2': [65, 118, 89], '3': [67, 122, 91.5]}, 'double-zip-hooded-down-jacket-ge0063', 49500,
+      [('GRAY', '261201_01.jpg?v=1796708101', ['1', '3']), ('BLACK', '261201_06.jpg?v=1796708101', ['1', '2'])]),
+    # bottoms
+    g('layered-waist-flare-denim-pants', 'LAYERED WAIST FLARE DENIM PANTS', 'pants', GP, {'1': [76.5, 28.5, 74.8, 33.5], '2': [80, 29, 77, 35], '3': [83.5, 29.5, 78.5, 35.5]}, 'layered-waist-flare-denim-pants-ge0067', 34100,
+      [('BLUE', 'GS_2000_2400_260829_17.jpg?v=1788249481', ['1', '2']), ('BLACK', 'GS_2000_2400_260829_20.jpg?v=1788249481', ['1', '2', '3'])]),
+    g('tuck-curve-wide-shorts', 'TUCK CURVE WIDE SHORTS', 'pants', GP, {'1': [75.4, 31.5, 42.5, 35], '2': [79.5, 32, 43.7, 36], '3': [84, 32.5, 44.8, 37]}, 'tuck-curve-wide-shorts-ge0056', 31900,
+      [('BEIGE', 'GS_2000_2400_260212_01_020.jpg?v=1776332734', ['2']), ('GRAY', 'GS_2000_2400_260212_01_017.jpg?v=1776332734', ['1', '2']), ('BLACK', 'GS_2000_2400_260212_01_023.jpg?v=1776332734', ['1', '2'])]),
+    g('tuck-curve-wide-pants', 'TUCK CURVE WIDE PANTS', 'pants', GP, {'1': [75, 31.5, 69.4, 33], '2': [80, 32, 71.6, 34.3], '3': [84, 32.5, 73.8, 35]}, 'tuck-curve-wide-pants-ge0055', 34100,
+      [('BEIGE', 'GS_2000_2400_260212_01_029.jpg?v=1776332766', ['1', '2'])]),
+    g('double-pocket-baggy-shorts', 'DOUBLE POCKET BAGGY SHORTS', 'pants', GP, {'1': [75, 31.5, 38.5, 35.8], '2': [80, 32, 40, 36.8], '3': [84, 32.8, 41, 37.8]}, 'double-pocket-baggy-shorts-ge0054', 31900,
+      [('GRAY', 'GS_2000_2400_260212_01_043.jpg?v=1773054805', ['1', '2', '3']), ('BLACK', 'GS_2000_2400_260212_01_040.jpg?v=1773054805', ['1', '2']), ('BEIGE', 'GS_2000_2400_260212_01_035.jpg?v=1773054805', ['1', '2', '3'])]),
+    g('double-pocket-wide-pants', 'DOUBLE POCKET WIDE PANTS', 'pants', GP, {'1': [75.8, 31.5, 69.5, 33], '2': [80, 32, 71.5, 34], '3': [84, 32.5, 74, 35]}, 'double-pockets-wide-pants-ge0053', 34100,
+      [('BLACK', 'GS_2000_2400_260212_01_054.jpg?v=1773054780', ['2', '3']), ('GRAY', 'GS_2000_2400_260212_01_046.jpg?v=1773054780', ['1', '2']), ('BEIGE', 'GS_2000_2400_260212_01_051.jpg?v=1773054780', ['1', '2', '3'])]),
+    g('cotton-baggy-shorts', 'COTTON BAGGY SHORTS', 'pants', GP, {'1': [81, 34, 46, 38], '2': [86, 34.5, 47.5, 39], '3': [89, 35, 48, 40]}, 'cotton-baggy-shorts-ge0058', 29700,
+      [('WHITE', 'GS_2000_2400_260307_13.jpg?v=1776332676', ['1', '2', '3']), ('BLACK', 'GS_2000_2400_260307_16.jpg?v=1776332676', ['1', '2', '3'])]),
+    g('cotton-baggy-pants', 'COTTON BAGGY PANTS', 'pants', GP, {'1': [80, 30, 71, 34], '2': [84, 30.5, 73.5, 35], '3': [88, 31, 75, 36]}, 'cotton-baggy-pants-ge0057', 33000,
+      [('WHITE', 'GS_2000_2400_260307_07.jpg?v=1773031401', ['1', '2', '3']), ('BLACK', 'GS_2000_2400_260307_12.jpg?v=1773031401', ['1', '2', '3'])]),
+    g('denim-shorts', 'DENIM SHORTS', 'pants', GP, {'1': [81, 30.5, 47.5, 39], '2': [82, 31, 50, 39.5], '3': [83, 31.5, 52.5, 40]}, 'denim-shorts-ge0047', 37400,
+      [('NAVY', '250925_GS_007.jpg?v=1761039913', ['1', '2', '3'])]),
+    g('denim-pants', 'DENIM PANTS', 'pants', GP, {'1': [84, 30.5, 73.5, 35], '2': [86, 31, 76, 35.5], '3': [88, 31.5, 78.5, 36]}, 'denim-pants-ge0046', 41800,
+      [('NAVY', '250925_GS_004.jpg?v=1761040009', ['1', '2', '3'])]),
+    g('balloon-pants', 'BALLOON PANTS', 'pants', GP, {'1': [78, 33, 71, 32], '2': [80, 33.5, 73.5, 32.5], '3': [82, 34, 76, 33]}, 'balloon-pants-ge0043', 29700,
+      [('BLACK', 'GS_2000_2400_260212_01_057.jpg?v=1771404682', ['1', '2', '3']), ('GRAY', 'GS_2000_2400_260212_01_063.jpg?v=1771404682', ['1', '2', '3']), ('BEIGE', 'GS_2000_2400_260212_01_060.jpg?v=1771404682', ['1', '2', '3'])]),
+    g('slacks-shorts', 'SLACKS (SHORTS)', 'pants', GP, {'1': [78, 29.5, 47, 39], '2': [80, 30, 49.5, 39.5], '3': [82, 30.5, 52, 40]}, 'slacks-shorts-ge0039', 35200,
+      [('BLACK', 'GS_2000_2400_251030_36.jpg?v=1761885843', ['1', '2', '3']), ('GRAY', 'GS_2000_2400_251030_39.jpg?v=1761885843', ['1', '2', '3']), ('BEIGE', 'GS_2000_2400_251030_31.png?v=1761885843', ['1', '2'])]),
+    g('slacks-baggy', 'SLACKS (BAGGY)', 'pants', GP, {'1': [78, 33, 74, 34], '2': [80, 33.5, 76.5, 34.5], '3': [82, 34, 79, 35]}, 'slacks-baggy-ge0038', 38500,
+      [('BLACK', 'GS_2000_2400_251030_11.jpg?v=1761814079', ['1', '2']), ('GRAY', 'GS_2000_2400_251030_15.jpg?v=1761968658', ['2']), ('BEIGE', 'GS_2000_2400_251030_07.png?v=1761885949', ['1', '2', '3'])]),
+    g('slacks-flare', 'SLACKS (FLARE)', 'pants', GP, {'1': [78, 31, 76, 33], '2': [80, 31.5, 78.5, 33.5], '3': [82, 32, 81, 34]}, 'slacks-flare-ge0040', 38500,
+      [('BLACK', 'GS_2000_2400_251030_23.jpg?v=1761843510', ['3']), ('GRAY', 'GS_2000_2400_251030_27.jpg?v=1761843510', ['1', '2', '3']), ('BEIGE', 'GS_2000_2400_251030_19.png?v=1761885586', ['1', '2', '3'])]),
+    g('tuck-side-pocket-pants', 'TUCK SIDE POCKET PANTS', 'pants', GP, {'1': [78, 33.5, 73.5, 34.5], '2': [80, 34, 76, 35], '3': [82, 34.5, 78.5, 35.5]}, 'tuck-side-pocket-pants-ge0016', 26990,
+      [('BLACK', '241225_GS_016.jpg?v=1757658214', ['2']), ('GRAY', '241225_GS_021.jpg?v=1756194640', ['1'])]),
+    g('tuck-wide-denim-pants', 'TUCK WIDE DENIM PANTS', 'pants', GP, {'1': [72, 33.5, 73.5, 34], '2': [76, 34, 76, 35], '3': [80, 34.5, 78.5, 36]}, 'tuck-wide-denim-pants-ge0005', 24000,
+      [('BLUE', '7.1_FLAGSTUFF6531.jpg?v=1756194916', ['2', '3'])]),
+    g('tuck-wide-pants', 'TUCK WIDE PANTS', 'pants', GP, {'2': [76, 34, 76, 35], '3': [80, 34.5, 78.5, 36]}, 'tuck-wide-pants-ge0001', 22000,
+      [('BROWN', '022A3652_a7f2f7b9-68bd-4710-a92f-9a1cc1486cff.jpg?v=1757664509', ['2', '3'])]),
+    g('tuck-flare-pants', 'TUCK FLARE PANTS', 'pants', GP, {'1': [76, 29.5, 74.5, 32], '2': [80, 30, 77, 33], '3': [84, 30.5, 79.5, 34]}, 'tuck-flare-pants-ge0004', 22000,
+      [('GRAY', '7.1FLAGSTUFF6528.jpg?v=1770873878', ['2', '3'])]),
+    g('side-slit-wide-pants', 'SIDE SLIT WIDE PANTS', 'pants', GP, {'1': [80, 30.5, 73.5, 35], '2': [82, 31, 76, 35.5], '3': [84, 31.5, 78.5, 36]}, 'side-slit-wide-pants-ge0017', 25300,
+      [('BLACK', '250418_GS_013.jpg?v=1757658183', ['1', '2', '3'])]),
+    g('tuck-curved-wide-pants-aw26', '(AW26) TUCK CURVED WIDE PANTS', 'pants', GP, {'1': [76, 31.5, 69.5, 33], '2': [79, 32, 72, 34], '3': [84, 32.5, 73.5, 35]}, 'tuck-curved-wide-pants-ge0068', 36300,
+      [('GRAY', '261204_04.jpg?v=1796875538', ['1', '2', '3']), ('BLACK', '261204_01.jpg?v=1796875538', ['1', '2', '3'])]),
+]
+
+# ---- sacai（https://www.sacai.jp/collections/men-clothing） ----
+# 在庫と色は tools/catalog_data/sacai_styles.txt、寸法は sacai_meas.txt（各商品ページの「サイズ実寸」）から読む
+import re
+SS, SI = 'https://www.sacai.jp/products/', 'https://cdn.shopify.com/s/files/1/0705/2335/5171/files/'
+DATA = pathlib.Path(__file__).resolve().parent / 'catalog_data'
+SACAI_COLS = {'T': ['着丈', '肩幅', '身幅', '袖丈'], 'Y': ['着丈', '身幅', '裄丈'], 'C': ['着丈', '肩幅', '胸囲', '袖丈'],
+              'P': ['ウエスト', 'ヒップ', '股上', '股下', 'わたり幅', '裾幅'], 'Q': ['ウエスト', 'ヒップ', '股上', '股下', 'わたり幅']}
+SACAI_KIND = {'pullover': 'hoodie'}  # 編みもの以外のプルオーバー（スウェット）はパーカーと比べる
+def sacai():
+    meas = {}
+    for line in (DATA / 'sacai_meas.txt').read_text(encoding='utf-8').splitlines():
+        line = line.split('#')[0].strip()
+        if not line:
+            continue
+        style, typ, rest = line.split(' ', 2)
+        sizes = {}
+        for size, vals in re.findall(r'(\w+)\[([^\]]+)\]', rest):
+            v = [float(x) for x in vals.split(',')]
+            sizes[size] = v[1:] if typ == 'Q' else v  # Q の総丈は使わない
+        meas[style] = (SACAI_COLS[typ], sizes)
+    styles = []
+    for line in (DATA / 'sacai_styles.txt').read_text(encoding='utf-8').splitlines():
+        if line.startswith('#') or not line.strip():
+            continue
+        style, title, kind, cols = [x.strip() for x in line.split('|')]
+        colors = []
+        for seg in cols.split(';'):
+            m = re.match(r'^(?P<name>.+?) (?P<handle>[a-z0-9_\-]+) \[(?P<sizes>[^\]]*)\] (?P<price>\d+) (?P<image>\S+)$', seg.strip())
+            assert m, seg
+            colors.append((m['name'], m['handle'], int(m['price']), m['image'], [x for x in m['sizes'].split(',') if x]))
+        styles.append((style, title, SACAI_KIND.get(kind, kind), colors))
+    dup = {t for t in [s[1] for s in styles] if [s[1] for s in styles].count(t) > 1}
+    rows = []
+    for style, title, kind, colors in styles:
+        cols, sizes = meas[style]
+        name = f'{title}（{style}）' if title in dup else title  # 同じ名前の服は品番で見分ける
+        rows.append((style.lower(), name, kind, cols, sizes, colors))
+    return rows
+
 def build(cid, brand, scope, source, rows, shop, img, note):
     items = [item(*r, shop, img) for r in rows]
     keys = [i['key'] for i in items]
@@ -243,10 +436,14 @@ def build(cid, brand, scope, source, rows, shop, img, note):
     return {'id': cid, 'brand': brand, 'scope': scope, 'count': len(items), 'colors': sum(len(i['colors']) for i in items), 'collectedAt': AT}
 
 idx = [
-    build('jieda', 'JIEDA', 'シャツ・ジャケット', 'https://jieda.jp/collections/shirts ・ https://jieda.jp/collections/downjackets', jieda, JS, JI,
-          '公式オンラインストアの商品説明にある平置きの寸法（SIZE 1 (着丈…cm …)）。在庫のあるサイズだけ。'),
+    build('jieda', 'JIEDA', 'シャツ・ジャケット・パンツ', 'https://jieda.jp/collections/shirts ・ https://jieda.jp/collections/downjackets ・ https://jieda.jp/collections/bottoms', jieda + jieda_bottoms, JS, JI,
+          '公式オンラインストアの商品説明にある平置きの寸法（SIZE 1 (着丈…cm …)）。パンツの「腿幅」はわたり幅、「ウエスト68cm~」のようなゴムのウエストは比べない。在庫のあるサイズだけ。'),
     build('amomento', 'amomento', 'メンズの服', 'https://amomento.jp/collections/men', amomento, AS, AI,
           '公式オンラインストアの商品ページの寸法表（cm）。Chest は平置きの身幅、CB Sleeve Length と肩幅のない 75cm 超の袖は裄丈、Waist・Hip は平置き、股下は総丈−股上で計算。服だけ（靴・バッグ・小物・ベストは除く）、在庫のあるサイズだけ。'),
+    build('sacai', 'sacai', 'メンズの服', 'https://www.sacai.jp/collections/men-clothing', sacai(), SS, SI,
+          '公式オンラインストアの商品ページの「サイズ実寸」（cm）。CHEST は平置きの身幅（中わたの 129cm のような一周の値は胸囲として読む）、肩幅がなく 75cm を超える SLEEVE は裄丈、WAIST・HIP は一周、WIDTH OF THIGH はわたり幅、LEG OPENING は裾幅。表の明らかな誤記（ヒップ 11.5、身幅 53）は前後のサイズから直した。服だけ、在庫のあるサイズだけ。'),
+    build('goatessence', 'GOAT ESSENCE', 'トップス・パンツ・アウター', 'https://goatessence.com/collections/tops ・ https://goatessence.com/collections/bottoms ・ https://goatessence.com/collections/outer', goat, GS, GI,
+          '公式オンラインストアの商品説明の寸法表（cm）。身幅は平置き（ダウンの「身幅 114」のような一周の値は胸囲として読む）、肩幅がなく裄丈と袖丈の両方がある服は裄丈で比べる。ベスト・肩に掛けるニット・寸法の載っていない服は除く。服だけ、在庫のあるサイズだけ。'),
 ]
 (OUT / 'index.json').write_text(json.dumps({'app': 'pitari-catalog-index', 'version': 1, 'catalogs': idx}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 for c in idx:

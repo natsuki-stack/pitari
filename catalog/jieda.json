@@ -3,10 +3,10 @@
  "version": 1,
  "id": "jieda",
  "brand": "JIEDA",
- "scope": "シャツ・ジャケット",
- "source": "https://jieda.jp/collections/shirts ・ https://jieda.jp/collections/downjackets",
+ "scope": "シャツ・ジャケット・パンツ",
+ "source": "https://jieda.jp/collections/shirts ・ https://jieda.jp/collections/downjackets ・ https://jieda.jp/collections/bottoms",
  "collectedAt": "2026-12-18",
- "note": "公式オンラインストアの商品説明にある平置きの寸法（SIZE 1 (着丈…cm …)）。在庫のあるサイズだけ。",
+ "note": "公式オンラインストアの商品説明にある平置きの寸法（SIZE 1 (着丈…cm …)）。パンツの「腿幅」はわたり幅、「ウエスト68cm~」のようなゴムのウエストは比べない。在庫のあるサイズだけ。",
  "items": [
   {
    "key": "hoodie-shirt",
@@ -359,6 +359,467 @@
     }
    ],
    "text": "サイズ\t着丈\t身幅\t裄丈\n1\t64.5\t56\t88\n2\t65\t60\t90"
+  },
+  {
+   "key": "draping-chino-pants",
+   "title": "DRAPING CHINO PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/draping-chino-pants",
+   "price": 33000,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1"
+     ],
+     "price": 33000,
+     "url": "https://jieda.jp/products/draping-chino-pants",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_60c60e42-be83-4170-90d4-5672b07a8d7f.jpg?v=1789017592"
+    },
+    {
+     "name": "BEIGE",
+     "sizes": [
+      "1"
+     ],
+     "price": 33000,
+     "url": "https://jieda.jp/products/draping-chino-pants-4",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_771ec8c0-0b26-48ec-a0c3-90a2fbf98892.jpg?v=1789017991"
+    },
+    {
+     "name": "BROWN",
+     "sizes": [
+      "1"
+     ],
+     "price": 33000,
+     "url": "https://jieda.jp/products/draping-chino-pants-3",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_5d2c2d88-3b23-4d8d-bb00-69c6931824eb.jpg?v=1789017649"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t78\t33\t72\t33\t27"
+  },
+  {
+   "key": "draping-tuck-slacks",
+   "title": "DRAPING TUCK SLACKS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/draping-tuck-slacks-2",
+   "price": 41800,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 41800,
+     "url": "https://jieda.jp/products/draping-tuck-slacks-2",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_106b06fb-11d3-4f17-804f-5212b3aeb7ee.jpg?v=1789018611"
+    },
+    {
+     "name": "BROWN",
+     "sizes": [
+      "2"
+     ],
+     "price": 41800,
+     "url": "https://jieda.jp/products/draping-tuck-slacks-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_9f2696df-ef2d-4b0c-b9f6-8c36fa8a4749.jpg?v=1789018572"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 41800,
+     "url": "https://jieda.jp/products/draping-tuck-slacks",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_4bec4e3f-4a34-403f-9867-6c26cb469f62.jpg?v=1789018511"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t80\t31.5\t71\t33\t24\n2\t84\t32\t73\t34\t26"
+  },
+  {
+   "key": "engineered-draping-flare-corduroy-pants",
+   "title": "ENGINEERED DRAPING FLARE CORDUROY PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/engineered-draping-flare-corduroy-pants-1",
+   "price": 37400,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 37400,
+     "url": "https://jieda.jp/products/engineered-draping-flare-corduroy-pants-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_8c0ac134-b4c9-4f2e-84dd-cc46c7f78ed0.jpg?v=1789018428"
+    },
+    {
+     "name": "DARK GRAY",
+     "sizes": [
+      "2"
+     ],
+     "price": 37400,
+     "url": "https://jieda.jp/products/engineered-draping-flare-corduroy-pants",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_40fccbce-a903-469c-91d8-42cb71aab0d5.jpg?v=1789018390"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t78\t32.5\t75\t31\t27.5\n2\t82\t33\t77\t33\t29.5"
+  },
+  {
+   "key": "used-wash-engineered-draped-flare-denim-pants",
+   "title": "USED WASH ENGINEERED DRAPED FLARE DENIM PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/used-wash-engineered-draped-flare-denim-pants-1",
+   "price": 44000,
+   "colors": [
+    {
+     "name": "INDIGO",
+     "sizes": [
+      "1"
+     ],
+     "price": 44000,
+     "url": "https://jieda.jp/products/used-wash-engineered-draped-flare-denim-pants-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_de5ecf74-11e2-45bc-98e3-e2bc380348d8.jpg?v=1789018280"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 44000,
+     "url": "https://jieda.jp/products/used-wash-engineered-draped-flare-denim-pants",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_6a26aaa2-90b5-4bee-8148-8ec26d490488.jpg?v=1789018233"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t76\t32\t72\t31\t28\n2\t80\t33\t74\t33\t30"
+  },
+  {
+   "key": "engineered-draping-flare-denim-pants",
+   "title": "ENGINEERED DRAPING FLARE DENIM PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/engineered-draping-flare-denim-pants-1",
+   "price": 33000,
+   "colors": [
+    {
+     "name": "INDIGO",
+     "sizes": [
+      "1"
+     ],
+     "price": 33000,
+     "url": "https://jieda.jp/products/engineered-draping-flare-denim-pants-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A9129_f79f0f78-279f-4869-953e-93cfa110c0eb.png?v=1789957238"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t76\t33.5\t76\t32\t29"
+  },
+  {
+   "key": "vintage-feel-draped-denim-pants",
+   "title": "VINTAGE-FEEL DRAPED DENIM PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/vintage-feel-draped-denim-pants-1",
+   "price": 37400,
+   "colors": [
+    {
+     "name": "INDIGO",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 37400,
+     "url": "https://jieda.jp/products/vintage-feel-draped-denim-pants-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_9d79e765-3082-4551-a84f-36f62992788e.jpg?v=1789017521"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 37400,
+     "url": "https://jieda.jp/products/vintage-feel-draped-denim-pants",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_835306c1-b5d6-4834-bd40-7355e35530ad.jpg?v=1789017476"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t78\t34\t74\t33.5\t27\n2\t82\t34\t77\t34\t27"
+  },
+  {
+   "key": "draping-denim-pants",
+   "title": "DRAPING DENIM PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/draping-denim-pants-3",
+   "price": 33000,
+   "colors": [
+    {
+     "name": "INDIGO",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 33000,
+     "url": "https://jieda.jp/products/draping-denim-pants-3",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_0f2fe81d-9330-4296-ac6b-3c9acce488c3.jpg?v=1789017399"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 33000,
+     "url": "https://jieda.jp/products/draping-denim-pants-2",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_6bcbf8ea-a182-4013-b526-07bb88a713bc.jpg?v=1789017355"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t80\t34\t76\t33.5\t27.5\n2\t84\t35\t78\t34\t28.5"
+  },
+  {
+   "key": "cut-off-double-knee-denim-pants",
+   "title": "CUT OFF DOUBLE KNEE DENIM PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/cut-off-double-knee-denim-pants-1",
+   "price": 33000,
+   "colors": [
+    {
+     "name": "INDIGO",
+     "sizes": [
+      "2"
+     ],
+     "price": 33000,
+     "url": "https://jieda.jp/products/cut-off-double-knee-denim-pants-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_48e3b48f-13a0-4af8-9007-41060f1a67e2.jpg?v=1789017260"
+    },
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 33000,
+     "url": "https://jieda.jp/products/cut-off-double-knee-denim-pants",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_9cb4cb22-ee42-4b7c-9bd5-8f14a97ff74a.jpg?v=1789017222"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t80\t34\t73\t33\t28\n2\t84\t35\t75\t34\t29"
+  },
+  {
+   "key": "3d-easy-slacks",
+   "title": "3D EASY SLACKS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/3d-easy-slacks",
+   "price": 33000,
+   "colors": [
+    {
+     "name": "BLACK STRIPE",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 33000,
+     "url": "https://jieda.jp/products/3d-easy-slacks",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A8136.jpg?v=1787818046"
+    },
+    {
+     "name": "BROWN CHECK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 33000,
+     "url": "https://jieda.jp/products/3d-easy-slacks-brown-check",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/7B5A8129.jpg?v=1787818742"
+    }
+   ],
+   "text": "サイズ\t股上\t股下\tわたり幅\t裾幅\n1\t36\t69\t34\t29\n2\t37\t70\t35\t30"
+  },
+  {
+   "key": "3d-stripe-cutting-pants",
+   "title": "3D STRIPE CUTTING PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/3d-stripe-cutting-pants-2",
+   "price": 27500,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 27500,
+     "url": "https://jieda.jp/products/3d-stripe-cutting-pants-2",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_81f391e2-84ef-4ee2-98c9-b94a31e2e33f.jpg?v=1786432916"
+    },
+    {
+     "name": "NAVY",
+     "sizes": [
+      "2"
+     ],
+     "price": 27500,
+     "url": "https://jieda.jp/products/3d-stripe-cutting-pants-1",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_b57266e7-a821-4eae-8059-a87e3977bf12.jpg?v=1786432868"
+    },
+    {
+     "name": "GRAY",
+     "sizes": [
+      "2"
+     ],
+     "price": 27500,
+     "url": "https://jieda.jp/products/3d-stripe-cutting-pants",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_3ef120c8-dc54-4e69-8b0b-78def7cc0f82.jpg?v=1786432810"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t84\t27\t76\t34\t26\n2\t86\t27\t78\t35\t26"
+  },
+  {
+   "key": "3d-cutting-pants",
+   "title": "3D CUTTING PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/3d-cutting-pants-2",
+   "price": 27500,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 27500,
+     "url": "https://jieda.jp/products/3d-cutting-pants-2",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_ee5f49fd-ce83-4e7b-802b-a8116eb5d143.jpg?v=1786432688"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t84\t27\t76\t34\t26\n2\t86\t27\t78\t35\t26"
+  },
+  {
+   "key": "3d-cutting-denim-pants",
+   "title": "3D CUTTING DENIM PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/3d-cutting-denim-pants-3",
+   "price": 29700,
+   "colors": [
+    {
+     "name": "BLACK",
+     "sizes": [
+      "3"
+     ],
+     "price": 29700,
+     "url": "https://jieda.jp/products/3d-cutting-denim-pants-3",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_11752182-a621-4d8d-a571-633d30a9e688.jpg?v=1786432454"
+    },
+    {
+     "name": "INDIGO",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 29700,
+     "url": "https://jieda.jp/products/3d-cutting-denim-pants-2",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/image_0c142ccf-7eaf-4ba6-9e60-66f6d551371c.jpg?v=1786432380"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t80\t27\t76\t34\t25\n2\t84\t28\t78\t35\t26\n3\t88\t28\t80\t36\t27"
+  },
+  {
+   "key": "tengu-trousers",
+   "title": "Tengu Trousers",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/tengu-trousers",
+   "price": 19800,
+   "colors": [
+    {
+     "name": "GRAY",
+     "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+     ],
+     "price": 19800,
+     "url": "https://jieda.jp/products/tengu-trousers",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/eoe114.png?v=1782792453"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n30\t82\t30\t68\t32\t30\n32\t86\t31\t69\t33\t31\n34\t90\t32\t70\t34\t32\n36\t94\t33\t71\t35\t33"
+  },
+  {
+   "key": "raijin-utility-short",
+   "title": "Raijin Utility Short",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/raijin-utility-short",
+   "price": 17600,
+   "colors": [
+    {
+     "name": "NAVY",
+     "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+     ],
+     "price": 17600,
+     "url": "https://jieda.jp/products/raijin-utility-short",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/eoe16.png?v=1782791906"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n30\t84\t36\t36\t35\t31\n32\t88\t37\t37\t36\t32\n34\t92\t38\t38\t37\t33\n36\t96\t39\t39\t38\t34"
+  },
+  {
+   "key": "3d-3-4-fade-pique-pants",
+   "title": "3D 3/4 FADE PIQUE PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/3d-3-4-fade-pique-pants",
+   "price": 17160,
+   "colors": [
+    {
+     "name": "OFF WHITE",
+     "sizes": [
+      "1"
+     ],
+     "price": 17160,
+     "url": "https://jieda.jp/products/3d-3-4-fade-pique-pants",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/0I3A9864.jpg?v=1772674211"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t80\t35\t37\t35\t32"
+  },
+  {
+   "key": "jieda-oar-3d-denim",
+   "title": "JIEDA×OAR 3D DENIM",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/jieda-oar-3d-denim",
+   "price": 27500,
+   "colors": [
+    {
+     "name": "INDIGO",
+     "sizes": [
+      "1",
+      "2"
+     ],
+     "price": 27500,
+     "url": "https://jieda.jp/products/jieda-oar-3d-denim",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/IMG_5392.jpg?v=1772674519"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n1\t78\t29\t77\t29\t29\n2\t80\t30\t79\t31\t30"
+  },
+  {
+   "key": "stripe-wide-one-tuck-pants",
+   "title": "STRIPE WIDE ONE TUCK PANTS",
+   "kind": "pants",
+   "url": "https://jieda.jp/products/stripe-wide-one-tuck-pants-nav",
+   "price": 26400,
+   "colors": [
+    {
+     "name": "NAVY",
+     "sizes": [
+      "2"
+     ],
+     "price": 26400,
+     "url": "https://jieda.jp/products/stripe-wide-one-tuck-pants-nav",
+     "image": "https://cdn.shopify.com/s/files/1/0519/1778/3189/files/DSCF7122.jpg?v=1765432978"
+    }
+   ],
+   "text": "サイズ\tウエスト\t股上\t股下\tわたり幅\t裾幅\n2\t84\t30\t69\t36\t31"
   }
  ]
 }

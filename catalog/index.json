@@ -5,9 +5,9 @@
   {
    "id": "jieda",
    "brand": "JIEDA",
-   "scope": "シャツ・ジャケット",
-   "count": 13,
-   "colors": 22,
+   "scope": "シャツ・ジャケット・パンツ",
+   "count": 30,
+   "colors": 52,
    "collectedAt": "2026-12-18"
   },
   {
@@ -16,6 +16,22 @@
    "scope": "メンズの服",
    "count": 52,
    "colors": 97,
+   "collectedAt": "2026-12-18"
+  },
+  {
+   "id": "sacai",
+   "brand": "sacai",
+   "scope": "メンズの服",
+   "count": 77,
+   "colors": 134,
+   "collectedAt": "2026-12-18"
+  },
+  {
+   "id": "goatessence",
+   "brand": "GOAT ESSENCE",
+   "scope": "トップス・パンツ・アウター",
+   "count": 41,
+   "colors": 84,
    "collectedAt": "2026-12-18"
   }
  ]
